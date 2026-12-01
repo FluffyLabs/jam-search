@@ -85,3 +85,8 @@ Our client is now up to date with GP v0.7.2, the docker image has been updated.
 ## Comment by @philoniare
 
 @davxy Thanks for flagging, updated the handshake
+
+
+## Comment by @philoniare
+
+@davxy the latest JamForge docker image now supports v0.8.1 along with the fuzz spec: https://github.com/jam-conformance/jam-fuzzing/pull/224

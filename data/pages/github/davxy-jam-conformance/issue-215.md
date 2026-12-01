@@ -20,18 +20,19 @@ The `fuzz` dedicated spec keeps a validator set that can change size and makes t
 ### Parameters
 
 `fuzz` is `full` with these changes:
-
-| Parameter | `fuzz` | `full` |
-|---|---:|---:|
-| C (cores) | 85 | 341 |
-| E (epoch length) | 60 | 600 |
-| Y (ticket contest length) | 50 | 500 |
-| R (core rotation period) | 5 | 10 |
-| K (max tickets per block) | 4 | 16 |
-| G_T (block accumulate gas) | 875,000,000 | 3,500,000,000 |
-| G_R (refine gas) | 1,250,000,000 | 5,000,000,000 |
-| D (preimage expunge period) | 900 | 19,200 |
-| L (max lookup anchor age) | 600 | 14,400 |
+| Parameter                            |        `tiny` |        `fuzz` |         `full` |
+|--------------------------------------|--------------:|--------------:|---------------:|
+| Cores (C)                            |             2 |            85 |            341 |
+| Epoch length in slots (E)            |            12 |            60 |            600 |
+| Ticket contest length in slots (Y)   |            10 |            50 |            500 |
+| Core rotation period in slots (R)    |             4 |             5 |             10 |
+| Tickets per block (K)                |             3 |             4 |             16 |
+| Preimage expunge period in slots (D) |            32 |           900 |         19,200 |
+| Lookup anchor age in slots (L)       |            24 |           600 |         14,400 |
+| Block gas limit (G_T)                |    20,000,000 | 4,112,500,000 | 16,450,000,000 |
+| Refine gas limit (G_R)               | 1,000,000,000 | 5,875,000,000 | 23,500,000,000 |
+| Accumulate gas limit (G_A)           |    10,000,000 |    47,000,000 |     47,000,000 |
+| Is-Authorized gas limit (G_I)        |    50,000,000 |   235,000,000 |    235,000,000 |
 
 All the other parameters keep their `full` values. The genesis set has 255 validators (3C). 
 Designates can resize it to any size in {6, 9, ..., 255}, as GP 0.8.0 `eq:valcount` allows. 
@@ -66,3 +67,18 @@ I updated pbnjam as well to include this mode
 ## Comment by @philoniare
 
 Added the mode to JamForge
+
+
+## Comment by @davxy
+
+FYI @jam-conformance/implementers 
+
+
+## Comment by @dakk
+
+Jampy implements this spec
+
+
+## Comment by @davxy
+
+please review https://github.com/jam-conformance/jam-fuzzing/pull/225 values
