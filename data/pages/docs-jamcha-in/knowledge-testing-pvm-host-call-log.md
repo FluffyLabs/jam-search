@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/knowledge/testing/pvm/host-call-log'
 title: host-call-log | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-11-27T03:02:34.579Z'
-last_modified: '2026-11-27T03:02:34.579Z'
+created_at: '2026-12-01T03:02:10.395Z'
+last_modified: '2026-12-01T03:02:10.395Z'
 ---
 (fetched from [here](https://github.com/polkadot-fellows/JIPs/blob/main/JIP-1.md) on 2026-11-16)
 

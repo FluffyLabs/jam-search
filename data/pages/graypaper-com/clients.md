@@ -3,8 +3,8 @@ type: page
 url: 'https://graypaper.com/clients/'
 title: JAM Clients
 site: graypaper.com
-created_at: '2026-11-27T03:02:40.792Z'
-last_modified: '2026-11-27T03:02:40.792Z'
+created_at: '2026-12-01T03:02:17.269Z'
+last_modified: '2026-12-01T03:02:17.269Z'
 ---
 ## Clients
 
