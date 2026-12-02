@@ -61,3 +61,28 @@ Can you please open a PR to add the target to https://github.com/jam-conformance
 
 Done: #222
 
+
+
+## Comment by @davxy
+
+@ascrivener jam-lean image ba49c15f682b (latest) fails minifuzz at the handshake:
+
+```bash
+python minifuzz/minifuzz.py -d examples/0.8.1/no_forks --target-sock <sock>
+```
+
+Unexpected Fuzzer features enabled by jam lean: 0x00000007
+Bit 0x4 is not a defined feature.
+
+
+## Comment by @ascrivener
+
+Thanks. The target's PeerInfo reply advertised all the features it supports, including 0x4. We had added that bit for a refine extension that never landed in the protocol. The target now replies with the intersection with the fuzzer's features, so it never sets a bit the fuzzer didn't offer. With image `15f6305` (also `latest`), `minifuzz.py -d examples/0.8.1/no_forks` passes 102/102, and so does `forks`.
+
+
+## Comment by @ascrivener
+
+Update: the jam-lean target has moved from the jam-lean-target repository into jam-lean itself (`target/`), and its image is now `ghcr.io/ascrivener/jam-lean:latest` (also tagged by jam-lean's short commit SHA). Otherwise it is unchanged: same entry point, same `JAM_FUZZ` / `JAM_FUZZ_SPEC` / `JAM_FUZZ_DATA_PATH` / `JAM_FUZZ_SOCK_PATH` packaging, linux/amd64, GP 0.8.1. Each build is checked through the socket with the official 0.8.1 example sessions (forks and no_forks, 102/102 each).
+
+The old name `ghcr.io/ascrivener/jam-lean-target` keeps receiving the same tags for a transition period, so existing setups keep working. #227 switches `targets.json` to the new name. Docs: https://github.com/ascrivener/jam-lean/blob/main/docs/fuzz-target.md
+
