@@ -678,3 +678,9 @@ JAMDUNA's GP 0.8.0 Docker image is now available
 
 @davxy Thanks for catching this, and sorry for the broken image. 
 Could you please pull it again and confirm it works on your runner?
+
+
+## Comment by @shwchg2325
+
+Hi @davxy 
+JAMDUNA's GP 0.8.1 image is ready to test
