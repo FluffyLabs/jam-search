@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/dao/code_of_conduct'
 title: Code of Conduct for JAM Implementers DAO | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-01T03:02:05.193Z'
-last_modified: '2026-12-01T03:02:05.193Z'
+created_at: '2026-12-04T03:02:29.068Z'
+last_modified: '2026-12-04T03:02:29.068Z'
 ---
 _Note: This is only be taken as a draft and _NOT_ considered final._
 

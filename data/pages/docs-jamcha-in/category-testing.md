@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/category/testing'
 title: Testing | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-01T03:02:03.929Z'
-last_modified: '2026-12-01T03:02:03.929Z'
+created_at: '2026-12-04T03:02:27.853Z'
+last_modified: '2026-12-04T03:02:27.853Z'
 ---
 [
 

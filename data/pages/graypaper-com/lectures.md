@@ -3,8 +3,8 @@ type: page
 url: 'https://graypaper.com/lectures/'
 title: JAM Lectures
 site: graypaper.com
-created_at: '2026-12-01T03:02:18.610Z'
-last_modified: '2026-12-01T03:02:18.610Z'
+created_at: '2026-12-04T03:02:41.524Z'
+last_modified: '2026-12-04T03:02:41.524Z'
 ---
 ## Lectures
 

@@ -3,8 +3,8 @@ type: page
 url: 'https://graypaper.com/news/'
 title: JAM News
 site: graypaper.com
-created_at: '2026-12-01T03:02:15.856Z'
-last_modified: '2026-12-01T03:02:15.856Z'
+created_at: '2026-12-04T03:02:38.912Z'
+last_modified: '2026-12-04T03:02:38.912Z'
 ---
 ## News
 
