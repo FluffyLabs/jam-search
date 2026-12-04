@@ -82,3 +82,13 @@ Jampy implements this spec
 ## Comment by @davxy
 
 please review https://github.com/jam-conformance/jam-fuzzing/pull/225 values
+
+
+## Comment by @daiagi
+
+Jamixir supports `JAM_FUZZ_SPEC=fuzz` from image `ghcr.io/jamixir/jamixir:0.8.0` (GP 0.8.0).
+
+
+## Comment by @emielsebastiaan
+
+PyJAMaz has `JAM_FUZZ_SPEC=fuzz` support with the updated constants for `GP-0.8.1` in `v0.4.0-gp0.8.1` and `latest`.

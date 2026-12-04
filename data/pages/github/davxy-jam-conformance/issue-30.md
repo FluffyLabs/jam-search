@@ -636,3 +636,13 @@ The previous image worked
 
 should be fixed now, thx
 
+
+
+## Comment by @dakk
+
+Hi @davxy , now Jampy supports 0.8.1 on its latest docker release
+
+
+## Comment by @davxy
+
+@dakk pls open a PR to update targets.json

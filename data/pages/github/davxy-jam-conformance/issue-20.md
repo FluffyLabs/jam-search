@@ -423,3 +423,15 @@ We have GP-0.8.0 conformance in our new PyJAMaz release.
 Could you please check and bump our label.
 
 DockerHub: `latest` or [v0.3.3-gp0.8.0](https://hub.docker.com/layers/jamdottech/pyjamaz/v0.3.3-gp0.8.0/images/sha256-6d73e2b1244345a27616dbe2bc8bb6004229cf1ff5620d3465a6346bf82e97bf)
+
+
+## Comment by @davxy
+
+@jam-conformance/pyjamaz please open a PR to change targets.json (https://github.com/jam-conformance/jam-fuzzing/pull/228#issuecomment-7380528640)
+
+
+## Comment by @emielsebastiaan
+
+> [@jam-conformance/pyjamaz](https://github.com/orgs/jam-conformance/teams/pyjamaz) please open a PR to change targets.json ([#228 (comment)](https://github.com/jam-conformance/jam-fuzzing/pull/228#issuecomment-7380528640))
+
+#233 

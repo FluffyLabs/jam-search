@@ -739,8 +739,6 @@ Fixed. Made public
 Didn't receive it...
 
 
-## Comment by @davxy
+## Comment by @daiagi
 
-@daiagi  IIRC you should receive the invitation in your mail 
-
-<img width="1155" height="692" alt="Screenshot from 2026-11-17 10-40-25" src="https://github.com/user-attachments/assets/d8f82c7e-297e-478d-a1fa-36f770bfb1c6" />
+@davxy New image for GP 0.8.0: `ghcr.io/jamixir/jamixir:0.8.0`
