@@ -329,3 +329,8 @@ The r8 being set to 0 as pointed on the test vectors repo's issue. I rolled back
 ## Comment by @mikirov
 
 @davxy  quiche related build issues. I got it patched, thanks for noticing. 
+
+
+## Comment by @mikirov
+
+@davxy Good evening. I just updated our implementation to conform to 0.8.1 
