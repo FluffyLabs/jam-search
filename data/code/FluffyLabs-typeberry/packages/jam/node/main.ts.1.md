@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/node/main.ts#L98-L215
 title: packages/jam/node/main.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 1
 chunk_total: 4
 content_sha: 691a4089ed169673d9cdccf0dbbfa5e51a43aa893c33d58199d11a380d29b7a8

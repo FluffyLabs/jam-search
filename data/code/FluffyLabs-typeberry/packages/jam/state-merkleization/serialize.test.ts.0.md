@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/state-merkleization/serialize.test.ts#L1-L93
 title: packages/jam/state-merkleization/serialize.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 28ad7451216cda6470fbcd8cd65a538d56876cd8da34f3eae32795248f63b795

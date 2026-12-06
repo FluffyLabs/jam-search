@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/importer/importer.ts#L195-L284
 title: packages/workers/importer/importer.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 2
 chunk_total: 3
 content_sha: 29224070cbad312cf539f2f53d2e09bf01f2b9eb18b5addde9c8b85f35161dc2

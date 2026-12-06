@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/vectors-test-suites.yml#L1-L121
 title: .github/workflows/vectors-test-suites.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 0
 chunk_total: 2
 content_sha: 5fe7331a6faaed8579ce76ed54491f8543fa2d6fff1d9202f2ac92b21a13600f

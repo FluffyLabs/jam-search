@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/.github/workflows/pages-deploy.yml#L1-L52
 title: .github/workflows/pages-deploy.yml
 site: github.com/tomusdrw/anan-as
-created_at: '2026-11-11T12:44:20+01:00'
-last_modified: '2026-11-11T12:44:20+01:00'
+created_at: '2026-12-04T08:57:51+01:00'
+last_modified: '2026-12-04T08:57:51+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: 7c77e63bd18628891b4fad98db8ffdbe51d8d8878e6d4d67f537e912b6762bf9
+content_sha: e736be3cc76384041f9cc8495c557d1f84f4a5f1c43c256ceb4f5d6607838852
 language: yaml
 ---
 `.github/workflows/pages-deploy.yml` (lines 1–52)
@@ -46,9 +46,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: "npm"
@@ -59,12 +59,12 @@ jobs:
       - name: Update version
         run: npm run update-version
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "./web"
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 ```

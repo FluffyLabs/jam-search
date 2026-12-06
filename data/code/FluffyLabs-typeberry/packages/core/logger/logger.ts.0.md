@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/core/logger/logger.ts#L1-L116
 title: packages/core/logger/logger.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 0
 chunk_total: 2
 content_sha: 55b17706f037433cbc8464835263f4c0aa36bda5debc357d8e792a75477d8b9a

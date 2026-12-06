@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/as-lan/blob/main/docs/src/testing.md#L464-L576'
 title: docs/src/testing.md
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 4
 chunk_total: 5
 content_sha: aefdad810e9e28b51fc932c9e4b49a50fcaa8fba470d8d9712e79d9b01f1d4d5

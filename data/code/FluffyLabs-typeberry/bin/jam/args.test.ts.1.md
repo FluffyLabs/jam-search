@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/bin/jam/args.test.ts#L158-L278
 title: bin/jam/args.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 1
 chunk_total: 2
 content_sha: 566c807a390f173859563f4a697e85b4d01313b6bd22e5ece8b76b423530d11b

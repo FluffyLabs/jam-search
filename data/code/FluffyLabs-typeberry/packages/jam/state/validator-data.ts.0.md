@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/state/validator-data.ts#L1-L55
 title: packages/jam/state/validator-data.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: f3f94322877192bd7e80d3d6b1e520a4804de7565a4080e77dcb5e895b2fed0a

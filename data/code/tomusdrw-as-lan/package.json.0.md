@@ -4,11 +4,11 @@ content_kind: code
 url: 'https://github.com/tomusdrw/as-lan/blob/main/package.json#L1-L27'
 title: package.json
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: 77effa8b6de0a7fcc813afa14b285df237305d4c0322cf7bc7635a973e15b78a
+content_sha: 7d5ff23e955d8767756c88e107e029355a853858c403009f01faf35151616440
 language: json
 ---
 `package.json` (lines 1–27)
@@ -37,7 +37,7 @@ language: json
   "license": "MPL-2.0",
   "devDependencies": {
     "@biomejs/biome": "^2.5.4",
-    "assemblyscript": "^0.28.19"
+    "assemblyscript": "^0.28.20"
   },
   "type": "module"
 }

@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/package.json#L1-L104'
 title: package.json
 site: github.com/tomusdrw/anan-as
-created_at: '2026-11-11T12:44:20+01:00'
-last_modified: '2026-11-11T12:44:20+01:00'
+created_at: '2026-12-04T08:57:51+01:00'
+last_modified: '2026-12-04T08:57:51+01:00'
 chunk_index: 0
 chunk_total: 2
 content_sha: 6ea2cfe55665c506ab58a5702487fd5fb3d5aa7bde7a88d5500d11d6a52213ba

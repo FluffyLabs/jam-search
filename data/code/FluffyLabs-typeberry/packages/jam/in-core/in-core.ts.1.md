@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/in-core.ts#L93-L213
 title: packages/jam/in-core/in-core.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 1
 chunk_total: 3
 content_sha: 02f4057ec3dfa3f014f19842f6e7f33ff42c7d180190d1734d654a80fab94687

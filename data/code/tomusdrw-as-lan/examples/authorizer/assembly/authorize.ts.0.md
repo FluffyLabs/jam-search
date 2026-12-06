@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/examples/authorizer/assembly/authorize.ts#L1-L35
 title: examples/authorizer/assembly/authorize.ts
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 0
 chunk_total: 1
 content_sha: 944a4f395629e1083983759e8a07b339a4f305ed5107373efb39a7fd50074b16

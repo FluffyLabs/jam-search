@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/as-lan/blob/main/sdk/jam/types.ts#L1-L80'
 title: sdk/jam/types.ts
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 0
 chunk_total: 1
 content_sha: 0d12f59b11387e934edad2e767815d2dad81067e74a461a587a9a6b05dc3bcf3

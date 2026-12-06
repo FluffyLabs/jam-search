@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/sdk/jam/work-package.test.ts#L112-L205
 title: sdk/jam/work-package.test.ts
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 1
 chunk_total: 4
 content_sha: c032d9ba3b9cd6c2cf8dcf201b585af87194ef3473a336a0eaf3781ca5840510

@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/.github/workflows/pages.yml#L1-L38
 title: .github/workflows/pages.yml
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: ace55bff09c30e65c5b0ef29387bbe16b9a3ac2eb4b3d5c3a257a4f4c98d7fca
+content_sha: c9464b2a3b8c88ca01159817c53ed0d6b7fa96e4187adbeaf1781823e3092dd9
 language: yaml
 ---
 `.github/workflows/pages.yml` (lines 1–38)
@@ -37,7 +37,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: jontze/action-mdbook@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/sdk/test/test-ecalli/transfer.ts#L1-L12
 title: sdk/test/test-ecalli/transfer.ts
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 0
 chunk_total: 1
 content_sha: 796897e8a0a63cce093b3a0aac44694d72cf86464bef1f1a48cc2e99b36e4ace

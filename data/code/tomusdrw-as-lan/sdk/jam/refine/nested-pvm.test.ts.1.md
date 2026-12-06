@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/sdk/jam/refine/nested-pvm.test.ts#L93-L180
 title: sdk/jam/refine/nested-pvm.test.ts
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 1
 chunk_total: 3
 content_sha: 6048f7ab3759054ae2e67decabdb28c09f43a3854d0d66920fb0662175300149

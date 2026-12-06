@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/.github/workflows/sizes.yml#L1-L128
 title: .github/workflows/sizes.yml
 site: github.com/tomusdrw/as-lan
-created_at: '2026-11-27T11:22:45+01:00'
-last_modified: '2026-11-27T11:22:45+01:00'
+created_at: '2026-12-04T08:40:17+01:00'
+last_modified: '2026-12-04T08:40:17+01:00'
 chunk_index: 0
 chunk_total: 2
-content_sha: d22d74f9494baaa7f8c542dedacafd0259ed13a79d6d11837f687efa7e0173bb
+content_sha: bfecdde99d933201860fa13825412be9edba90c772918dfdad14502e7ad5c305
 language: yaml
 ---
 `.github/workflows/sizes.yml` (lines 1–128)
@@ -31,13 +31,13 @@ jobs:
   report-sizes:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
       with:
         ref: ${{ github.event.pull_request.head.sha }}
         fetch-depth: 0
 
     - name: Use Node.js ${{ env.NODE_VERSION }}
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ env.NODE_VERSION }}
         cache: 'npm'
@@ -49,7 +49,7 @@ jobs:
 
     - name: Cache wasm-pvm binary
       id: cache-wasm-pvm
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ~/.cargo/bin/wasm-pvm
         key: wasm-pvm-cli-0.9.0

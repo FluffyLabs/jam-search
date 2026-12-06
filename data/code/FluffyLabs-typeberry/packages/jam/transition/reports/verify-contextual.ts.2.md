@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/verify-contextual.ts#L194-L305
 title: packages/jam/transition/reports/verify-contextual.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-08-14T15:27:42+02:00'
-last_modified: '2026-08-14T15:27:42+02:00'
+created_at: '2026-12-05T16:08:01Z'
+last_modified: '2026-12-05T16:08:01Z'
 chunk_index: 2
 chunk_total: 4
 content_sha: 846cafa85b32102ca4d872af14eafaeccd62c354c70ed6d3f713070dbb48dd2b

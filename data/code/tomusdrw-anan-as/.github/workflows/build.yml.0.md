@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/.github/workflows/build.yml#L1-L102
 title: .github/workflows/build.yml
 site: github.com/tomusdrw/anan-as
-created_at: '2026-11-11T12:44:20+01:00'
-last_modified: '2026-11-11T12:44:20+01:00'
+created_at: '2026-12-04T08:57:51+01:00'
+last_modified: '2026-12-04T08:57:51+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: 036fa0976ff3599951dd9ff57a08218a91f416de74173971a4dce8bf625f05d9
+content_sha: f0d26e346d361a07f13bb74de568d5cdd9052d759ff6233f4afebe9542d3e623
 language: yaml
 ---
 `.github/workflows/build.yml` (lines 1–102)
@@ -30,16 +30,16 @@ jobs:
   jamtestvectors:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Use Node.js ${{ env.NODE_VERSION }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
       - run: npm ci
       - run: npm run build
       - name: Checkout JAM test vectors
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: FluffyLabs/jamtestvectors
           path: "./jamtestvectors"
@@ -52,9 +52,9 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Use Node.js ${{ env.NODE_VERSION }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -70,9 +70,9 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Use Node.js ${{ env.NODE_VERSION }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
@@ -84,7 +84,7 @@ jobs:
       - run: npm run build
       # Checkout base branch for baseline
       - name: Checkout base branch for baseline
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.base_ref }}
           path: ./baseline
