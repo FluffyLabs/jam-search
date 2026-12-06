@@ -174,3 +174,10 @@ Hey @davxy, FastRoll v0.2.0 is released (`ghcr.io/fastroll-jam/fastroll:0.2.0`).
 Beyond those, it also implements three more 0.8.1 changes in GP ([#554](https://github.com/gavofyork/graypaper/pull/554), [#558](https://github.com/gavofyork/graypaper/pull/558), [#588](https://github.com/gavofyork/graypaper/pull/588)). Several 0.8.0 traces don't pass because of #558.
 
 #223 updates fastroll target to 0.8.0.
+
+
+## Comment by @0xjunha
+
+Hi @davxy , FastRoll v0.3.0 is release, which implements GP v0.8.1. It also supports `JAM_FUZZ_SPEC=fuzz`.
+
+#236 updates fastroll target to 0.8.1.
