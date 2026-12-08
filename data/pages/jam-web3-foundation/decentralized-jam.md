@@ -3,8 +3,8 @@ type: page
 url: 'https://jam.web3.foundation'
 title: Decentralized JAM
 site: jam.web3.foundation
-created_at: '2026-12-04T03:02:43.115Z'
-last_modified: '2026-12-04T03:02:43.115Z'
+created_at: '2026-12-08T03:02:15.739Z'
+last_modified: '2026-12-08T03:02:15.739Z'
 ---
 [Read the Rules](/rules) [Milestone Delivery](https://github.com/w3f/jam-milestone-delivery)
 
