@@ -684,3 +684,8 @@ Could you please pull it again and confirm it works on your runner?
 
 Hi @davxy 
 JAMDUNA's GP 0.8.1 image is ready to test
+
+
+## Comment by @davxy
+
+@shwchg2325 fuzz spec changed https://github.com/jam-conformance/jam-fuzzing/pull/237

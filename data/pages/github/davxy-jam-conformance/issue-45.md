@@ -181,3 +181,8 @@ Beyond those, it also implements three more 0.8.1 changes in GP ([#554](https://
 Hi @davxy , FastRoll v0.3.0 is release, which implements GP v0.8.1. It also supports `JAM_FUZZ_SPEC=fuzz`.
 
 #236 updates fastroll target to 0.8.1.
+
+
+## Comment by @davxy
+
+@0xjunha fuzz spec changed https://github.com/jam-conformance/jam-fuzzing/pull/237

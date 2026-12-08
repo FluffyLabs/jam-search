@@ -31,7 +31,7 @@ content_kind: pr
 I have read and hereby sign the JAM Prize Terms and Conditions.
 
 
-## Comment by @semuelle
+## Comment by @ess-emm-emm
 
 recheck
 

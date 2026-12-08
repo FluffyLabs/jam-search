@@ -92,3 +92,8 @@ Jamixir supports `JAM_FUZZ_SPEC=fuzz` from image `ghcr.io/jamixir/jamixir:0.8.0`
 ## Comment by @emielsebastiaan
 
 PyJAMaz has `JAM_FUZZ_SPEC=fuzz` support with the updated constants for `GP-0.8.1` in `v0.4.0-gp0.8.1` and `latest`.
+
+
+## Comment by @daiagi
+
+Jamixir follows the shrunk `fuzz` spec (#237) from image `ghcr.io/jamixir/jamixir:0.8.0-fuzz2` (GP 0.8.0).

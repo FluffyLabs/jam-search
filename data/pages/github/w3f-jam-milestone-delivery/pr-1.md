@@ -10,6 +10,6 @@ content_kind: pr
 
 # Update README.md
 
-## Pull Request by @semuelle
+## Pull Request by @ess-emm-emm
 
 Clean up README

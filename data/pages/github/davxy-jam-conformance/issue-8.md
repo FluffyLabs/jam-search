@@ -817,3 +817,10 @@ Please build the native library for generic x86-64, without target-cpu=native / 
 ## Comment by @davxy
 
 works . Ty
+
+
+## Comment by @davxy
+
+@jaymansfield https://github.com/jam-conformance/jam-fuzzing/pull/237
+
+Can I randomly pick you as the first team to check #237 ? :-D 

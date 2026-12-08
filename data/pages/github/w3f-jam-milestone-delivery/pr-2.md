@@ -10,7 +10,7 @@ content_kind: pr
 
 # Update README.md
 
-## Pull Request by @semuelle
+## Pull Request by @ess-emm-emm
 
 Clean up README
 
@@ -24,26 +24,26 @@ Thank you for your submission. Please note that you need to accept our [Terms an
    <sub>You can retrigger this bot by commenting **recheck** in this Pull Request. Posted by the **CLA Assistant Lite bot**.</sub>
 
 
-## Comment by @semuelle
+## Comment by @ess-emm-emm
 
 I have read and hereby sign the JAM Prize Terms and Conditions.
 
 
-## Comment by @semuelle
+## Comment by @ess-emm-emm
 
 recheck
 
 
-## Comment by @semuelle
+## Comment by @ess-emm-emm
 
 testing CLA
 
 
-## Comment by @semuelle
+## Comment by @ess-emm-emm
 
 recheck
 
 
-## Comment by @semuelle
+## Comment by @ess-emm-emm
 
 recheck

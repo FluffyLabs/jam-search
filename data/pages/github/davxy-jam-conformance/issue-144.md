@@ -334,3 +334,8 @@ The r8 being set to 0 as pointed on the test vectors repo's issue. I rolled back
 ## Comment by @mikirov
 
 @davxy Good evening. I just updated our implementation to conform to 0.8.1 
+
+
+## Comment by @davxy
+
+@mikirov fuzz spec changed https://github.com/jam-conformance/jam-fuzzing/pull/237

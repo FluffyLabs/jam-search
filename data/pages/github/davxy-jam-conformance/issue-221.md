@@ -86,3 +86,8 @@ Update: the jam-lean target has moved from the jam-lean-target repository into j
 
 The old name `ghcr.io/ascrivener/jam-lean-target` keeps receiving the same tags for a transition period, so existing setups keep working. #227 switches `targets.json` to the new name. Docs: https://github.com/ascrivener/jam-lean/blob/main/docs/fuzz-target.md
 
+
+
+## Comment by @davxy
+
+@ascrivener fuzz spec changed https://github.com/jam-conformance/jam-fuzzing/pull/237
