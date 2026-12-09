@@ -689,3 +689,9 @@ JAMDUNA's GP 0.8.1 image is ready to test
 ## Comment by @davxy
 
 @shwchg2325 fuzz spec changed https://github.com/jam-conformance/jam-fuzzing/pull/237
+
+
+## Comment by @shwchg2325
+
+@davxy 
+we're ready and also ready for refinement testing following #214. 
