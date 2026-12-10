@@ -91,3 +91,28 @@ The old name `ghcr.io/ascrivener/jam-lean-target` keeps receiving the same tags 
 ## Comment by @davxy
 
 @ascrivener fuzz spec changed https://github.com/jam-conformance/jam-fuzzing/pull/237
+
+
+## Comment by @davxy
+
+@ascrivener can we have this working with fuzz spec? https://github.com/jam-conformance/jam-fuzzing/blob/0.8.1-campaign/fuzz-reports/0.8.1/summaries/summary-table.md
+
+
+
+## Comment by @ascrivener
+
+Thanks for the heads-up. Both targets now use the fuzz spec as of #237 (1b85472): C = 17, E = 30, Y = 25, R = 5, K = 4, D = 32, L = 24, G_T = 800,000,000, 51 genesis validators, everything else as full. Both images pass the re-recorded 0.8.1 example sessions with minifuzz.py --spec fuzz (forks 102/102, no_forks 102/102):
+• jam-lean: ghcr.io/ascrivener/jam-lean:latest (also :34b2616), via ascrivener/jam-lean#394
+• jam-rs-verified: ghcr.io/ascrivener/jam-rs-verified:latest (also :e34dbe3), via ascrivener/jam-rs-verified#235
+
+The 💀 results came from our targets still using the pre-#237 fuzz values, so the initial state didn't decode.
+
+Replaying the 13 campaign traces locally, 5 pass fully. In the other 8, every rejection matches, but blocks the fuzzer accepted are rejected because a report's lookup anchor predates the session. jam-lean is meant to follow the GP exactly, so it always runs the GP's ancestor check (§11.4.1, v0.8.1 eq. 11.38), including when feature-ancestry isn't negotiated. With that one check skipped, all 51 steps match, state roots included.
+Two requests that would let paper-exact targets pass these:
+1. Enable feature-ancestry in campaigns. The README marks it [M1], but the campaign and example sessions offer only fuzz_features = 2 with an empty ancestry list.
+2. Send full headers as the ancestry items rather than (slot, hash). The GP check needs the anchor header and its child's prior state root. The last L headers (24 for fuzz) would be enough. If full headers are too heavy, adding the anchor's posterior state root (its child's prior state root) to each (slot, hash) item would also be enough for the check.
+
+
+## Comment by @ascrivener
+
+One more point on (2): full headers would be better than the extra-field fallback. With headers, a target recomputes each hash and verifies the ancestry itself; with (slot, hash, state root) items it has to trust the fuzzer's state root. Also, the README links the GP 0.7.1 form of this check; v0.8.1 additionally requires the anchor's child header (eq. 11.38: h′_P = H(h), h′_R = x's anchor post-state root), which is why (slot, hash) alone isn't enough.
