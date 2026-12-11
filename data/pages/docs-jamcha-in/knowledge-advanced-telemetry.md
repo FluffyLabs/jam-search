@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/knowledge/advanced/telemetry'
 title: Telemetry | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-08T03:02:04.305Z'
-last_modified: '2026-12-08T03:02:04.305Z'
+created_at: '2026-12-11T03:02:26.875Z'
+last_modified: '2026-12-11T03:02:26.875Z'
 ---
 We outline a protospec for using [OpenTelemetry](https://opentelemetry.io/docs/languages/) to instrument JAM implementations to open-source widely used systems like Prometheus.
 

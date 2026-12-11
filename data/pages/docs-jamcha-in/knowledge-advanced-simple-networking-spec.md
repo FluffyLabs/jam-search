@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/knowledge/advanced/simple-networking/spec'
 title: spec | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-08T03:02:03.680Z'
-last_modified: '2026-12-08T03:02:03.680Z'
+created_at: '2026-12-11T03:02:26.221Z'
+last_modified: '2026-12-11T03:02:26.221Z'
 ---
 (fetched from [here](https://github.com/zdave-parity/jam-np/blob/main/simple.md) on 2026-11-16)
 

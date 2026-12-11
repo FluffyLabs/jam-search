@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/testnets/jamduna-v0'
 title: JAM DUNA | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-08T03:02:08.706Z'
-last_modified: '2026-12-08T03:02:08.706Z'
+created_at: '2026-12-11T03:02:31.446Z'
+last_modified: '2026-12-11T03:02:31.446Z'
 ---
 A stage 0 testnet in the [tiny](/basics/chain-spec/tiny) configuration hosted by _Colorful Notion_.
 
