@@ -116,3 +116,8 @@ Two requests that would let paper-exact targets pass these:
 ## Comment by @ascrivener
 
 One more point on (2): full headers would be better than the extra-field fallback. With headers, a target recomputes each hash and verifies the ancestry itself; with (slot, hash, state root) items it has to trust the fuzzer's state root. Also, the README links the GP 0.7.1 form of this check; v0.8.1 additionally requires the anchor's child header (eq. 11.38: h′_P = H(h), h′_R = x's anchor post-state root), which is why (slot, hash) alone isn't enough.
+
+
+## Comment by @ascrivener
+
+Opened #241 for the ancestry/anchor-check part, with sessions
