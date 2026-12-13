@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/.github/workflows/pages-deploy.yml#L1-L52
 title: .github/workflows/pages-deploy.yml
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: e736be3cc76384041f9cc8495c557d1f84f4a5f1c43c256ceb4f5d6607838852

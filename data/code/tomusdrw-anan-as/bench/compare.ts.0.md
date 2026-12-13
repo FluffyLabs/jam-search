@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/bench/compare.ts#L1-L141'
 title: bench/compare.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 0
 chunk_total: 4
 content_sha: 836b4216e1710af1dcec5fb782c55edda891f8fadb56fe922f7eaf1d4fe8c686

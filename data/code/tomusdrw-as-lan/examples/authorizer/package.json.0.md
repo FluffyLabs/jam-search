@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/examples/authorizer/package.json#L1-L28
 title: examples/authorizer/package.json
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-04T08:40:17+01:00'
-last_modified: '2026-12-04T08:40:17+01:00'
+created_at: '2026-12-12T11:17:27+01:00'
+last_modified: '2026-12-12T11:17:27+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: a79d33d806040ce61f72f1b47cb1b4967bac15f0486e706905e37b451dcab661
+content_sha: 560b700d55947e0ed626ffbc16e7e7f7195a61a453f57b209b511587ae69bfca
 language: json
 ---
 `examples/authorizer/package.json` (lines 1–28)
@@ -33,7 +33,7 @@ language: json
   "license": "MPL-2.0",
   "devDependencies": {
     "@fluffylabs/as-lan": "file:../../sdk",
-    "assemblyscript": "^0.28.10",
+    "assemblyscript": "^0.28.21",
     "ecalli": "file:../../sdk-ecalli-mocks"
   },
   "exports": {

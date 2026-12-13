@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/assembly/instructions-exe.ts#L175-L269
 title: assembly/instructions-exe.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 1
 chunk_total: 2
 content_sha: adaf1c75bfb99439a66b79ab7f53df940eb1ccd4cc8e6730045f764f891690dc

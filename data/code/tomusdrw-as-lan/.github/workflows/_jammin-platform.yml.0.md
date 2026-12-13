@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/.github/workflows/_jammin-platform.yml#L1-L101
 title: .github/workflows/_jammin-platform.yml
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-04T08:40:17+01:00'
-last_modified: '2026-12-04T08:40:17+01:00'
+created_at: '2026-12-12T11:17:27+01:00'
+last_modified: '2026-12-12T11:17:27+01:00'
 chunk_index: 0
 chunk_total: 3
-content_sha: e31540a6be95864a9455124b81ae6d45cfd2ca2de2c882161da03da17de60c21
+content_sha: 8d6da7346660ac37396f5d86e8d6a00b5cea8e1126a1a592df2091dd0fc1310a
 language: yaml
 ---
 `.github/workflows/_jammin-platform.yml` (lines 1–101)
@@ -62,13 +62,13 @@ jobs:
     steps:
       - name: Checkout (release tag)
         if: github.event_name == 'release'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.release.tag_name }}
 
       - name: Checkout (branch or PR)
         if: github.event_name != 'release'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Normalize platform label
         id: platform

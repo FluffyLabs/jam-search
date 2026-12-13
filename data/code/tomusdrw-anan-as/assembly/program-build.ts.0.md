@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/assembly/program-build.ts#L1-L110
 title: assembly/program-build.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 763225467ea77180bd4ff3e3f7d8cb0eb0adafee35afbda95314acafc48428e6

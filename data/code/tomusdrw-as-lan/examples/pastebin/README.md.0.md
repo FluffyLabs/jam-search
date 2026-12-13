@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/tomusdrw/as-lan/blob/main/examples/pastebin/README.md#L1-L86
+  https://github.com/tomusdrw/as-lan/blob/main/examples/pastebin/README.md#L1-L81
 title: examples/pastebin/README.md
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-04T08:40:17+01:00'
-last_modified: '2026-12-04T08:40:17+01:00'
+created_at: '2026-12-12T11:17:27+01:00'
+last_modified: '2026-12-12T11:17:27+01:00'
 chunk_index: 0
-chunk_total: 1
-content_sha: 05634cc4709294d890a6d9f56984c5f076f238ebff3465180860e6da1011e5bc
+chunk_total: 2
+content_sha: 62f1ef9d23c1fcb4ce0eb24c42de2d61837e949ad050d01fd931c4291ef9c8dc
 language: markdown
 ---
-`examples/pastebin/README.md` (lines 1–86)
+`examples/pastebin/README.md` (lines 1–81)
 
 ```markdown
 # Pastebin example
@@ -39,13 +39,13 @@ expires pastes after `TTL_SLOTS` slots.
 
 ## Storage layout
 
-| Key | Value |
-|---|---|
-| `paste:<32-byte hash>` | `PasteEntry` (8 bytes: slot u32 LE ‖ length u32 LE) |
-| `recent:<u32 LE idx>` | Ring-buffer entry: `hash ‖ slot_LE` (36 bytes), `idx = head mod RECENT_N` |
-| `expiry:<u32 LE slot>` | Packed 32-byte hashes scheduled to expire at `slot` |
-| `meta:recent_head` | Ring-buffer head counter (u32 LE) |
-| `meta:cleanup_cursor` | Highest slot whose expiry bucket has been swept (u32 LE) |
+| Key                    | Value                                                                     |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `paste:<32-byte hash>` | `PasteEntry` (8 bytes: slot u32 LE ‖ length u32 LE)                       |
+| `recent:<u32 LE idx>`  | Ring-buffer entry: `hash ‖ slot_LE` (36 bytes), `idx = head mod RECENT_N` |
+| `expiry:<u32 LE slot>` | Packed 32-byte hashes scheduled to expire at `slot`                       |
+| `meta:recent_head`     | Ring-buffer head counter (u32 LE)                                         |
+| `meta:cleanup_cursor`  | Highest slot whose expiry bucket has been swept (u32 LE)                  |
 
 Constants live in `assembly/constants.ts`: `TTL_SLOTS = 1000`, `RECENT_N = 32`,
 `CLEANUP_SLOTS_PER_CALL = 8`.
@@ -96,9 +96,4 @@ points:
 
 ## Limitations (v1)
 
-- **No authentication**: anyone can submit. The service pays all storage
-  costs.
-- **No rate limit**: a flood can fill the recent-ring buffer in 32 slots.
-- **First-writer-wins idempotency**: re-submitting the same hash silently
-  preserves the original slot rather than refreshing the TTL.
 ```

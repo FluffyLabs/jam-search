@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/examples/pastebin/package.json#L1-L28
 title: examples/pastebin/package.json
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-04T08:40:17+01:00'
-last_modified: '2026-12-04T08:40:17+01:00'
+created_at: '2026-12-12T11:17:27+01:00'
+last_modified: '2026-12-12T11:17:27+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: 8679991fef1608853b91cf9b2ae11fe1faa7c8ce1ec4bfe4e8ab696362d61edd
+content_sha: 5c9f9ad173c36ed6be071761949c908c38a1be15ae4d385cceaf29bbc1469d62
 language: json
 ---
 `examples/pastebin/package.json` (lines 1–28)
@@ -33,7 +33,7 @@ language: json
   "license": "MPL-2.0",
   "devDependencies": {
     "@fluffylabs/as-lan": "file:../../sdk",
-    "assemblyscript": "^0.28.10",
+    "assemblyscript": "^0.28.21",
     "ecalli": "file:../../sdk-ecalli-mocks"
   },
   "exports": {

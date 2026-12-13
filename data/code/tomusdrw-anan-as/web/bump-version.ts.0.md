@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/web/bump-version.ts#L1-L10'
 title: web/bump-version.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 5f6085e38ceec8f6bfafa37cde8d2e292c3e109085db700a72ef525daeec05b1

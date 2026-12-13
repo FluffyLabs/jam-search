@@ -1,19 +1,20 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/tomusdrw/anan-as/blob/main/bench/run.ts#L130-L262'
+url: 'https://github.com/tomusdrw/anan-as/blob/main/bench/run.ts#L130-L263'
 title: bench/run.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: e46f837596293c78a4dbc6066de3dd1b23717687d59b780da4735967a19d90ba
+content_sha: d3ea746fcd0bcdc32d18b59612c3755d80706a9002c915c7c6d6d680a3bb451b
 language: typescript
 ---
-`bench/run.ts` (lines 130–262)
+`bench/run.ts` (lines 130–263)
 
 ```typescript
+  if (samples.length === 0) {
     throw new Error(`No samples collected for benchmark: ${name}`);
   }
 
@@ -138,7 +139,7 @@ function benchW3f(dir: string, pvm: PvmApi): BenchResult | null {
   const tests: W3fTest[] = [];
   for (const file of files) {
     const content = readFileSync(join(dir, file), "utf-8");
-    tests.push(JSON.parse(content));
+    tests.push(parseJson<W3fTest>(content));
   }
 
   const result = benchRun("w3f-all", () => {

@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/test/test-trace-format.ts#L203-L207
 title: test/test-trace-format.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 2
 chunk_total: 3
 content_sha: 6e212e138c2a02617c38a489f706c21f5dd89dd76f73d8c32fedb43177ee60ec

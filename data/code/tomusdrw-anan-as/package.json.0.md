@@ -4,11 +4,11 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/package.json#L1-L104'
 title: package.json
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 6ea2cfe55665c506ab58a5702487fd5fb3d5aa7bde7a88d5500d11d6a52213ba
+content_sha: d3889e51c3ad91732d0acb742b6cf15ac88f9440e31d12ba2d392f6126777428
 language: json
 ---
 `package.json` (lines 1–104)
@@ -69,12 +69,12 @@ language: json
 		"node": ">=18.3.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.6",
+		"@biomejs/biome": "^2.6.10",
 		"@typeberry/lib": "^0.11.0",
-		"@types/node": "^26.6.6",
-		"assemblyscript": "^0.28.20",
+		"@types/node": "^26.6.11",
+		"assemblyscript": "^0.28.21",
 		"esbuild": "^0.28.2",
-		"json-bigint-patch": "0.0.8",
+		"json-bigint-patch": "0.0.9",
 		"tsx": "^4.23.15",
 		"typescript": "^7.0.2"
 	},

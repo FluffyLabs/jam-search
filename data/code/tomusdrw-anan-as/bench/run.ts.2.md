@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/tomusdrw/anan-as/blob/main/bench/run.ts#L258-L377'
+url: 'https://github.com/tomusdrw/anan-as/blob/main/bench/run.ts#L259-L378'
 title: bench/run.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 2
 chunk_total: 3
 content_sha: 52cd0153eb65f6395464c8a6de5d9e19c3c6948f05110286a113ef99ec8f1c4c
 language: typescript
 ---
-`bench/run.ts` (lines 258–377)
+`bench/run.ts` (lines 259–378)
 
 ```typescript
     for (const data of tests) {

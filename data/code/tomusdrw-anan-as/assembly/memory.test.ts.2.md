@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/assembly/memory.test.ts#L196-L290
 title: assembly/memory.test.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 2
 chunk_total: 4
 content_sha: 445fdea7674640b46cf00df186c192b9632eafd5b2fa8e541939a2e13599bb8a

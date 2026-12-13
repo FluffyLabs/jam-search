@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/tomusdrw/anan-as/blob/main/bench/run.ts#L1-L137'
+url: 'https://github.com/tomusdrw/anan-as/blob/main/bench/run.ts#L1-L136'
 title: bench/run.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 0
 chunk_total: 3
-content_sha: f1ef290fc9dda0ec9f9ad39a686996f43507983410936b23638d637e2257b09b
+content_sha: fe9c308502c07d356a00adfff3109ca982713c569276c8ff078950b08247ab4f
 language: typescript
 ---
-`bench/run.ts` (lines 1–137)
+`bench/run.ts` (lines 1–136)
 
 ```typescript
 #!/usr/bin/env node
@@ -29,6 +29,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 import { parseArgs } from "node:util";
+import { parseJson } from "../bin/src/json-parse.js";
 import "json-bigint-patch";
 
 import type { PvmApi } from "../bin/src/trace-replay.js";
@@ -149,6 +150,4 @@ function benchRun(name: string, fn: () => void): BenchResult {
   const med = median(samples);
   const min = Math.min(...samples);
   const max = Math.max(...samples);
-  const p95 = percentile(samples, 95);
-
 ```

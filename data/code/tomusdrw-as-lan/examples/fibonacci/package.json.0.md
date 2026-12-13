@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/examples/fibonacci/package.json#L1-L28
 title: examples/fibonacci/package.json
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-04T08:40:17+01:00'
-last_modified: '2026-12-04T08:40:17+01:00'
+created_at: '2026-12-12T11:17:27+01:00'
+last_modified: '2026-12-12T11:17:27+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: 32c3102f073248fcce43c7f43f8a3598e2b3c63cd7f9486ef00424cd583e6e52
+content_sha: ac0b6abf84186c1a3fdfb6da2c135f265926a13ae6056ddec2c340393187c443
 language: json
 ---
 `examples/fibonacci/package.json` (lines 1–28)
@@ -33,7 +33,7 @@ language: json
   "license": "MPL-2.0",
   "devDependencies": {
     "@fluffylabs/as-lan": "file:../../sdk",
-    "assemblyscript": "^0.28.10",
+    "assemblyscript": "^0.28.21",
     "ecalli": "file:../../sdk-ecalli-mocks"
   },
   "exports": {

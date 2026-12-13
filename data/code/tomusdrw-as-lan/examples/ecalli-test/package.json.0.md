@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/examples/ecalli-test/package.json#L1-L28
 title: examples/ecalli-test/package.json
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-04T08:40:17+01:00'
-last_modified: '2026-12-04T08:40:17+01:00'
+created_at: '2026-12-12T11:17:27+01:00'
+last_modified: '2026-12-12T11:17:27+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: c35f63fcf5cb1cf415707400decad2c155c3ad3f20f82db3a51546becacb966e
+content_sha: 6b3170e640ef3b4e6b39b6c65a3766186498135463939499bc5344a9587fa238
 language: json
 ---
 `examples/ecalli-test/package.json` (lines 1–28)
@@ -33,7 +33,7 @@ language: json
   "license": "MPL-2.0",
   "devDependencies": {
     "@fluffylabs/as-lan": "file:../../sdk",
-    "assemblyscript": "^0.28.10",
+    "assemblyscript": "^0.28.21",
     "ecalli": "file:../../sdk-ecalli-mocks"
   },
   "exports": {

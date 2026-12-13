@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/.github/workflows/npm-publish.yml#L1-L81
 title: .github/workflows/npm-publish.yml
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 5296ecbddb3a490f49d3ae910ff1e23d923f9ce67d472c8f9c9bbf21000ee8f1

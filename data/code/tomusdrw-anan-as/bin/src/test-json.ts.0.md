@@ -1,21 +1,22 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/tomusdrw/anan-as/blob/main/bin/src/test-json.ts#L1-L153'
+url: 'https://github.com/tomusdrw/anan-as/blob/main/bin/src/test-json.ts#L1-L154'
 title: bin/src/test-json.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-04T08:57:51+01:00'
-last_modified: '2026-12-04T08:57:51+01:00'
+created_at: '2026-12-07T08:00:22Z'
+last_modified: '2026-12-07T08:00:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: a285a5d173be233deaffd46e3ff7de291ced96c5395de4970e54e8ac8dfd404d
+content_sha: 14e321bf805738a80cf6d374781599f9dd17e369d4cde3682bfd8b654319f985
 language: typescript
 ---
-`bin/src/test-json.ts` (lines 1–153)
+`bin/src/test-json.ts` (lines 1–154)
 
 ```typescript
 #!/usr/bin/env node
 
+import { parseJson } from "./json-parse.js";
 import "json-bigint-patch";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -126,7 +127,7 @@ function readFromStdin<T extends ProcessableData>(processJson: ProcessJsonFn<T>,
   process.stdin.on("data", (data) => {
     buffer += data;
     if (buffer.endsWith("\n\n")) {
-      const json = JSON.parse(buffer);
+      const json = parseJson<T>(buffer);
       const out = processJson(json, options, "-");
       // clear previous buffer
       buffer = "";
@@ -152,7 +153,7 @@ function processFile<T extends ProcessableData>(
     const fileContent = readFileSync(absolutePath, "utf-8");
 
     // Parse the JSON content
-    jsonData = JSON.parse(fileContent);
+    jsonData = parseJson<T>(fileContent);
   } catch (error) {
     status.fail.push({ filePath, name: "<unknown>" });
     console.error(`Error reading file: ${filePath}`);

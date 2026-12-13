@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/examples/nested-pvm-spi/package.json#L1-L29
 title: examples/nested-pvm-spi/package.json
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-04T08:40:17+01:00'
-last_modified: '2026-12-04T08:40:17+01:00'
+created_at: '2026-12-12T11:17:27+01:00'
+last_modified: '2026-12-12T11:17:27+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: e47f6285988210c920c3d5acec40b42fb48bd3eb4b31ef1639b220c7a5af5e29
+content_sha: b7be8c2e4dd356af18a95e19be9246721ce43031d39ca2ad81b12786903a0a80
 language: json
 ---
 `examples/nested-pvm-spi/package.json` (lines 1–29)
@@ -34,7 +34,7 @@ language: json
   "license": "MPL-2.0",
   "devDependencies": {
     "@fluffylabs/as-lan": "file:../../sdk",
-    "assemblyscript": "^0.28.10",
+    "assemblyscript": "^0.28.21",
     "ecalli": "file:../../sdk-ecalli-mocks"
   },
   "exports": {
