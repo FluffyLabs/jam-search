@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/'
 title: Welcome | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-11T03:02:32.098Z'
-last_modified: '2026-12-11T03:02:32.098Z'
+created_at: '2026-12-15T03:02:43.985Z'
+last_modified: '2026-12-15T03:02:43.985Z'
 ---
 There are currently [over 40 teams](https://jamcha.in/clients) registered to implement JAM and [over 17](https://github.com/davxy/jam-conformance/issues) actively participating in conformance testing. Joins us to build JAM together!
 

@@ -3,7 +3,7 @@ type: page
 url: 'https://docs.jamcha.in/knowledge/advanced/simple-networking'
 title: P2P Networking | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-11T03:02:24.018Z'
-last_modified: '2026-12-11T03:02:24.018Z'
+created_at: '2026-12-15T03:02:36.335Z'
+last_modified: '2026-12-15T03:02:36.335Z'
 ---
 The JAM networking spec defines a the [Simple Networking Protocol](/knowledge/advanced/simple-networking/spec) for testing. This version of the protocol will most likely not be formalized in the Graypaper. The Graypaper will only define the full version of the networking protocol once it is finalized.

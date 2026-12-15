@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/dao/opengov'
 title: Polkadot OpenGov Participation | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-11T03:02:23.368Z'
-last_modified: '2026-12-11T03:02:23.368Z'
+created_at: '2026-12-15T03:02:35.723Z'
+last_modified: '2026-12-15T03:02:35.723Z'
 ---
 Engaging in Polkadot OpenGov is one of the key functions of the DAO. Concerning this function, we have drafted this section and the _Code of Conduct_.
 
