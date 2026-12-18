@@ -41,3 +41,20 @@ The ask:
 - Drop the README's advice to skip the check.
 
 A target can then run eq. 11.38 as the paper states it, and sessions that start mid-chain stop rejecting valid blocks.
+
+
+## Comment by @ascrivener
+
+@davxy Any thoughts on this? Happy to put together a PR for the protocol changes if you agree with the proposed approach.
+
+
+## Comment by @ascrivener
+
+Since this was opened, two docs changed, and they now disagree about what a target skips without feature-ancestry:
+
+• protocol/README.md (after #242): skip "the lookup-anchor age check". That is GP v0.8.1 eq. 11.37 (x_lookupanchortime ≥ H_T − L). It needs no ancestry at all: both slots are in the block, so every target can always run it.
+• AGENTS.md (2e4d7f8): skip "the lookup-anchor check", so a target that rejects a block because it doesn't know the lookup-anchor header "has a fault". That is eq. 11.38, the ancestor-set condition (h, h′ ∈ A).
+
+I'd suggest neither. Both ask targets to accept blocks the Gray Paper rejects, and conformance testing should check conformance to the paper. The sessions linked above show what a skip lets through: a lookup anchor that is no header, and a wrong lookup-anchor state root.
+
+Every lookup-anchor condition in §11.4.1 can be checked if Initialize carries the full ancestor headers (the last L, or back to the oldest lookup anchor the session uses, plus that anchor's child). So the proposal stays as above: send full headers, enable the feature in sessions, and remove the skip rule from both docs. Happy to send that PR.
