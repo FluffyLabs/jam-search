@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/testnets'
 title: Testnets | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-15T03:02:42.759Z'
-last_modified: '2026-12-15T03:02:42.759Z'
+created_at: '2026-12-18T03:02:40.584Z'
+last_modified: '2026-12-18T03:02:40.584Z'
 ---
 Testnets here are categorized in three tiers, each successively becoming available once the prior tier is reached by a sufficient number of teams.
 

@@ -4,8 +4,8 @@ url: >-
   https://docs.jamcha.in/knowledge/advanced/simple-networking/Block%20Propagation%20Grid
 title: Block Propagation Grid | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-15T03:02:36.954Z'
-last_modified: '2026-12-15T03:02:36.954Z'
+created_at: '2026-12-18T03:02:34.942Z'
+last_modified: '2026-12-18T03:02:34.942Z'
 ---
 The SNP spec specifies that nodes need to announce their blocks only to specific peers - not to the whole network. Our interpretation of the SNP spec leads to the following grid for block propagation:
 

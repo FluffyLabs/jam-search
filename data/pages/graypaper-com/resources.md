@@ -3,8 +3,8 @@ type: page
 url: 'https://graypaper.com/resources/'
 title: JAM Resources
 site: graypaper.com
-created_at: '2026-12-15T03:02:45.992Z'
-last_modified: '2026-12-15T03:02:45.992Z'
+created_at: '2026-12-18T03:02:43.698Z'
+last_modified: '2026-12-18T03:02:43.698Z'
 ---
 ## Resources
 

@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/basics/chain-spec/full'
 title: Full | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-15T03:02:30.659Z'
-last_modified: '2026-12-15T03:02:30.659Z'
+created_at: '2026-12-18T03:02:28.808Z'
+last_modified: '2026-12-18T03:02:28.808Z'
 ---
 The full scale version that will be known as the "JAM Chain". All parameters here must match the Gray Paper.  
 It is named _full_ because it takes up the entire _JAM Toaster_.
