@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/database/serialized-states-db.test.ts#L1-L100
 title: packages/jam/database/serialized-states-db.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
 content_sha: 48aede245090214f1a2840163f308102936e000b25d5f3e5da50c203df9e4658

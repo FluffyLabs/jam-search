@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/sdk/jam/account-info.test.ts#L104-L215
 title: sdk/jam/account-info.test.ts
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-12T11:17:27+01:00'
-last_modified: '2026-12-12T11:17:27+01:00'
+created_at: '2026-12-14T10:22:38+01:00'
+last_modified: '2026-12-14T10:22:38+01:00'
 chunk_index: 1
 chunk_total: 3
 content_sha: fc188acaafcccefec9d665ee05e2775b58aa303541c9bf890abe5f25e0339808

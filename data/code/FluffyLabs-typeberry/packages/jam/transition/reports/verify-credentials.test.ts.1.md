@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/verify-credentials.test.ts#L105-L209
 title: packages/jam/transition/reports/verify-credentials.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 3
 content_sha: d5a300096eda4442f50c034a772fd6b6c05a07cc8cde4e50187bda77b5f10a41

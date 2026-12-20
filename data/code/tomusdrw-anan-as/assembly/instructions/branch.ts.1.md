@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/assembly/instructions/branch.ts#L125-L136
 title: assembly/instructions/branch.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 1
 chunk_total: 2
 content_sha: 988a61a98a2713547fcc0169081c73b30a65bcceb67dbf1f074accc2917c8368

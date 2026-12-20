@@ -2,19 +2,31 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.ts#L539-L652
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.ts#L544-L657
 title: packages/jam/safrole/safrole.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 5
-chunk_total: 6
-content_sha: 3c4890340f89bb1c6c0f8a177153f2c425f56119b8cb48f931bce9938ecedb29
+chunk_total: 7
+content_sha: 63916815dfc5ae5cabc261a5f1ef1db039c0c5a227bc2ce899941d99db4524ce
 language: typescript
 ---
-`packages/jam/safrole/safrole.ts` (lines 539–652)
+`packages/jam/safrole/safrole.ts` (lines 544–657)
 
 ```typescript
+  async blockAuthorshipTransition(
+    input: Omit<Input, "epochMarker" | "ticketsMarker">,
+  ): Promise<Result<Omit<OkResult, "stateUpdate"> & { sealingKeySeries: SafroleSealingKeys }, SafroleErrorCode>> {
+    const validatorKeysResult = await this.getValidatorKeys(input.slot, input.punishSet);
+
+    if (validatorKeysResult.isError) {
+      return Result.error(validatorKeysResult.error, validatorKeysResult.details);
+    }
+    const { currentValidatorData } = validatorKeysResult.ok;
+    const entropy = this.getEntropy(input.slot, input.entropy);
+    const sealingKeySeries = this.getSlotKeySequence(input.slot, currentValidatorData, entropy[2]);
+
     const epochMark = this.getEpochMark(input.slot, validatorKeysResult.ok.nextValidatorData);
     const ticketsMark = this.getTicketsMarker(input.slot);
     return Result.ok({ epochMark, ticketsMark, sealingKeySeries });
@@ -35,10 +47,6 @@ language: typescript
       );
     }
 
-    if (!this.areTicketAttemptsValid(input.extrinsic)) {
-      return Result.error(SafroleErrorCode.BadTicketAttempt, () => "Safrole: bad ticket attempt value in extrinsic");
-    }
-
     const validatorKeysResult = await this.getValidatorKeys(input.slot, input.punishSet);
 
     if (validatorKeysResult.isError) {
@@ -46,12 +54,17 @@ language: typescript
     }
 
     const { nextValidatorData, currentValidatorData, previousValidatorData, epochRoot } = validatorKeysResult.ok;
+
+    if (!this.areTicketAttemptsValid(input.extrinsic, this.getTicketsPerValidator(nextValidatorData))) {
+      return Result.error(SafroleErrorCode.BadTicketAttempt, () => "Safrole: bad ticket attempt value in extrinsic");
+    }
+
     const entropy = this.getEntropy(input.slot, input.entropy);
     const sealingKeySeries = this.getSlotKeySequence(input.slot, currentValidatorData, entropy[2]);
     const newTicketsAccumulatorResult = await this.getNewTicketAccumulator(
       input.slot,
       input.extrinsic,
-      this.state.nextValidatorData,
+      nextValidatorData,
       epochRoot,
       entropy[2],
     );
@@ -116,17 +129,4 @@ function compareWithEncoding<T, D extends DescriptorRecord<T>>(
   if (actual === null || expected === null) {
     // if one of them is `null`, both need to be.
     if (actual !== expected) {
-      return Result.error(error, () => `${SafroleErrorCode[error]} Expected: ${expected}, got: ${actual}`);
-    }
-    return Result.ok(OK);
-  }
-
-  // compare the literal encoding.
-  const encoded = Encoder.encodeObject(codec, actual, chainSpec);
-  if (!encoded.isEqualTo(expected.encoded())) {
-    return Result.error(error, () => `${SafroleErrorCode[error]} Expected: ${expected.encoded()}, got: ${encoded}`);
-  }
-
-  return Result.ok(OK);
-}
 ```

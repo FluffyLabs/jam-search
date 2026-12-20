@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/channel.ts#L1-L117
 title: packages/workers/api/channel.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
 content_sha: 54bcba556c05db2156fef863e5cfec90ec0e277e40706559fb682227f444f36b

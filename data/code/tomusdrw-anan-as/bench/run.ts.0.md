@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/bench/run.ts#L1-L136'
 title: bench/run.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 0
 chunk_total: 3
 content_sha: fe9c308502c07d356a00adfff3109ca982713c569276c8ff078950b08247ab4f

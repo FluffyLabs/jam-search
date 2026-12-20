@@ -2,19 +2,43 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L473-L605
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L467-L595
 title: packages/jam/safrole/safrole.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 5
 chunk_total: 9
-content_sha: ed933360adbc66b90a9e37bc310a44602cc4c3fcd9f59582a17fcd30d8f37b84
+content_sha: 1e265ae291073cee7a331ec289e654fab90960589f64cf0c0cbd4f17dc9864cd
 language: typescript
 ---
-`packages/jam/safrole/safrole.test.ts` (lines 473–605)
+`packages/jam/safrole/safrole.test.ts` (lines 467–595)
 
 ```typescript
+        attempt: tryAsTicketAttempt(0),
+        id: Bytes.fill(HASH_SIZE, 3),
+      }),
+      Ticket.create({
+        attempt: tryAsTicketAttempt(0),
+        id: Bytes.fill(HASH_SIZE, 10),
+      }),
+      Ticket.create({
+        attempt: tryAsTicketAttempt(0),
+        id: Bytes.fill(HASH_SIZE, 4),
+      }),
+      Ticket.create({
+        attempt: tryAsTicketAttempt(0),
+        id: Bytes.fill(HASH_SIZE, 9),
+      }),
+      Ticket.create({
+        attempt: tryAsTicketAttempt(0),
+        id: Bytes.fill(HASH_SIZE, 5),
+      }),
+      Ticket.create({
+        attempt: tryAsTicketAttempt(0),
+        id: Bytes.fill(HASH_SIZE, 8),
+      }),
+      Ticket.create({
         attempt: tryAsTicketAttempt(0),
         id: Bytes.fill(HASH_SIZE, 6),
       }),
@@ -120,32 +144,4 @@ language: typescript
     const extrinsic: TicketsExtrinsic = asKnownSize([
       {
         attempt: tryAsTicketAttempt(0),
-        signature: Bytes.zero(BANDERSNATCH_PROOF_BYTES).asOpaque(),
-      },
-    ]);
-
-    const input = {
-      slot: timeslot,
-      entropy,
-      extrinsic,
-      punishSet,
-      epochMarker: null,
-      ticketsMarker: null,
-    };
-
-    const result = await safrole.transition(input);
-
-    deepEqual(
-      result,
-      Result.ok({
-        // we are ignoring that result anyway, so safe to cast.
-        stateUpdate: {} as SafroleStateUpdate,
-        epochMark: null,
-        ticketsMark: null,
-      }),
-      { ignore: ["ok.stateUpdate"] },
-    );
-  });
-
-  it("should return epoch marker missing error when epoch changes but epochMarker is null", async () => {
 ```

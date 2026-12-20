@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/database/value-refs.ts#L193-L279
 title: packages/jam/database/value-refs.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
 chunk_total: 3
 content_sha: bbf0d3a41cf2bc58c112480a78f266600759244c19fc539f2ee9ef7d512bd2a0

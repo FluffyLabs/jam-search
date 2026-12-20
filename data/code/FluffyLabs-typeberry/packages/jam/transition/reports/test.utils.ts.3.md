@@ -2,19 +2,20 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/test.utils.ts#L316-L353
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/test.utils.ts#L317-L355
 title: packages/jam/transition/reports/test.utils.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 3
 chunk_total: 4
-content_sha: cc2ea0942570722261e938df3f5447ef9b68712f604e5cc73fc80fad34afe115
+content_sha: bf3c04f71bd76e02d41382c0f030f6abd3da66b0975f231101700a4cdf3183c7
 language: typescript
 ---
-`packages/jam/transition/reports/test.utils.ts` (lines 316–353)
+`packages/jam/transition/reports/test.utils.ts` (lines 317–355)
 
 ```typescript
+      bandersnatch: "0x48e5fcdce10e0b64ec4eebd0d9211c7bac2f27ce54bca6f7776ff6fee86ab3e3",
       ed25519: "0x5c7f34a4bd4f2d04076a8c6f9060a0c8d2c6bdd082ceb3eda7df381cb260faff",
     },
     {

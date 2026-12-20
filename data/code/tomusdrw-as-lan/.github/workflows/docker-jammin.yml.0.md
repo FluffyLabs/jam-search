@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/.github/workflows/docker-jammin.yml#L1-L100
 title: .github/workflows/docker-jammin.yml
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-12T11:17:27+01:00'
-last_modified: '2026-12-12T11:17:27+01:00'
+created_at: '2026-12-14T10:22:38+01:00'
+last_modified: '2026-12-14T10:22:38+01:00'
 chunk_index: 0
 chunk_total: 3
-content_sha: f1d919920bcc9d55e51b29c537dc78f215d240c86749504e93e69b00993c327f
+content_sha: bebd7b829920a112c29753b872524519de6778e5d78bcac97fe0974dec3f0020
 language: yaml
 ---
 `.github/workflows/docker-jammin.yml` (lines 1–100)
@@ -40,13 +40,13 @@ jobs:
     steps:
       - name: Checkout (release tag)
         if: github.event_name == 'release'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.release.tag_name }}
 
       - name: Checkout (branch or PR)
         if: github.event_name != 'release'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Compute image tags
         id: tags

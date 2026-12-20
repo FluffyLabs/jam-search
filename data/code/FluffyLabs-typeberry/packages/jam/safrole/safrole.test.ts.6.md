@@ -2,19 +2,44 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L598-L715
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L591-L714
 title: packages/jam/safrole/safrole.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 6
 chunk_total: 9
-content_sha: cae8cc016cbaebc1611cbb6a2155667b16073374889ae4e20d0afefba1ee95da
+content_sha: 0657a99bad25b0a3db748bb4dc3d5eadb2bf9a631a557020d55dc0f6bdea8f86
 language: typescript
 ---
-`packages/jam/safrole/safrole.test.ts` (lines 598–715)
+`packages/jam/safrole/safrole.test.ts` (lines 591–714)
 
 ```typescript
+    const timeslot = tryAsTimeSlot(2);
+    const entropy: EntropyHash = Bytes.zero(HASH_SIZE).asOpaque();
+    const extrinsic: TicketsExtrinsic = asKnownSize([
+      {
+        attempt: tryAsTicketAttempt(0),
+        signature: Bytes.zero(BANDERSNATCH_PROOF_BYTES).asOpaque(),
+      },
+    ]);
+
+    const input = {
+      slot: timeslot,
+      entropy,
+      extrinsic,
+      punishSet,
+      epochMarker: null,
+      ticketsMarker: null,
+    };
+
+    const result = await safrole.transition(input);
+
+    deepEqual(
+      result,
+      Result.ok({
+        // we are ignoring that result anyway, so safe to cast.
+        stateUpdate: {} as SafroleStateUpdate,
         epochMark: null,
         ticketsMark: null,
       }),
@@ -114,23 +139,4 @@ language: typescript
 
     assert.deepEqual(result.isError, true);
     if (result.isError) {
-      assert.deepEqual(result.error, SafroleErrorCode.EpochMarkerInvalid);
-    }
-  });
-
-  it("should return tickets mark missing error when tickets marker is required but missing", async () => {
-    const punishSet = SortedSet.fromArray<Ed25519Key>(hashComparator);
-    const state: SafroleState = {
-      timeslot: tryAsTimeSlot(9),
-      entropy: FixedSizeArray.new(
-        [
-          Bytes.zero(HASH_SIZE).asOpaque(),
-          Bytes.zero(HASH_SIZE).asOpaque(),
-          Bytes.zero(HASH_SIZE).asOpaque(),
-          Bytes.zero(HASH_SIZE).asOpaque(),
-        ],
-        4,
-      ),
-      previousValidatorData: validators,
-      currentValidatorData: validators,
 ```

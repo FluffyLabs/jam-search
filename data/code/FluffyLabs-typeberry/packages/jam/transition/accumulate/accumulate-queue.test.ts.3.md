@@ -2,19 +2,24 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-queue.test.ts#L249-L284
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-queue.test.ts#L247-L287
 title: packages/jam/transition/accumulate/accumulate-queue.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 3
 chunk_total: 4
-content_sha: 02bb0d5b969fb7333115d8c46fba09ddeaa713071aa4ba855ed032953f401ccf
+content_sha: a53d20013f0859aafeef2d13c2bdd73cd6a1978b71b2323e3dd74498a9108fa2
 language: typescript
 ---
-`packages/jam/transition/accumulate/accumulate-queue.test.ts` (lines 249–284)
+`packages/jam/transition/accumulate/accumulate-queue.test.ts` (lines 247–287)
 
 ```typescript
+      ];
+      const processedHashes: HashSet<WorkPackageHash> = HashSet.new();
+
+      const result = pruneQueue(reportsToAccumulate, processedHashes);
+
       deepEqual(result, reportsToAccumulate);
     });
 

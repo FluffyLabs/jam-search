@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/.github/workflows/build.yml#L1-L37
 title: .github/workflows/build.yml
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-12T11:17:27+01:00'
-last_modified: '2026-12-12T11:17:27+01:00'
+created_at: '2026-12-14T10:22:38+01:00'
+last_modified: '2026-12-14T10:22:38+01:00'
 chunk_index: 0
 chunk_total: 1
-content_sha: cd0644362702c290a3ed49336c4281cf2c04851bda1d05739399cd088aa46c84
+content_sha: 70a8ec214c3bce438fb40cc2793d1f5b996cc7a1efbfbf9bdce1fd3430a29d97
 language: yaml
 ---
 `.github/workflows/build.yml` (lines 1–37)
@@ -30,9 +30,9 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Use Node.js ${{ env.NODE_VERSION }}
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ env.NODE_VERSION }}
         cache: 'npm'
@@ -41,7 +41,7 @@ jobs:
     - uses: dtolnay/rust-toolchain@stable
     - name: Cache wasm-pvm binary
       id: cache-wasm-pvm
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ~/.cargo/bin/wasm-pvm
         key: wasm-pvm-cli-0.9.0

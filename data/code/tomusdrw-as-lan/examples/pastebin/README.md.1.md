@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/examples/pastebin/README.md#L75-L86
 title: examples/pastebin/README.md
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-12T11:17:27+01:00'
-last_modified: '2026-12-12T11:17:27+01:00'
+created_at: '2026-12-14T10:22:38+01:00'
+last_modified: '2026-12-14T10:22:38+01:00'
 chunk_index: 1
 chunk_total: 2
 content_sha: 313916ca0afa9067079706312f0a188370c468f951603805c63f253623ec985c

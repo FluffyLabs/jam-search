@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/.github/dependabot.yml#L1-L12'
 title: .github/dependabot.yml
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 71e8674e850059aba27ea8b44d46aafcc36bb2d3ebf58d93ecac03ff2c7a842f

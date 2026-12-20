@@ -5,16 +5,18 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/test.utils.ts#L103-L220
 title: packages/jam/transition/reports/test.utils.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 4
-content_sha: 44f8d68b9050e09f5d871c0cc95629e1208e9bad822dbcf5a196a3d94bc67b6d
+content_sha: 86b65113637bf03f2eb13ad00a87c5c0f887a2b5dbd407302d72d3a9cdb4274a
 language: typescript
 ---
 `packages/jam/transition/reports/test.utils.ts` (lines 103–220)
 
 ```typescript
+          payloadHash: x.payloadHash,
+          gas: x.gas,
           result: resultSize !== undefined ? WorkExecResult.ok(Bytes.fill(resultSize, 0)) : x.result,
           load: WorkRefineLoad.create({
             gasUsed: tryAsServiceGas(5),
@@ -131,6 +133,4 @@ function newReportsState({
         {
           headerHash: Bytes.parseBytes(
             "0xbed5792b7df998e5520dfbb8c91386cf2117b2c07b7837094c79d5c0b4de9de7",
-            HASH_SIZE,
-          ).asOpaque(),
 ```

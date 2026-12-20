@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/assembly/instructions/math.ts#L1-L116
 title: assembly/instructions/math.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 0
 chunk_total: 3
 content_sha: 0382c1b82e7a2b24a356162305ea672920c625e22509c9c9a2f32ea2f7d81667

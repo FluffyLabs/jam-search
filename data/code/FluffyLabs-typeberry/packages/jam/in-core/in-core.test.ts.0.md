@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/in-core.test.ts#L1-L102
 title: packages/jam/in-core/in-core.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 080cd8c44bd45b239ae0ae5d03ee6e6983c04045bd46970e2dee4fee1ef499bb
+content_sha: 1924ce8ade241862a1790d97fced35c0e226001390d5b93cafb3d285bad17096
 language: typescript
 ---
 `packages/jam/in-core/in-core.test.ts` (lines 1–102)
@@ -97,10 +97,12 @@ function createWorkPackage(
     authConfiguration: BytesBlob.empty(),
     context: RefineContext.create({
       anchor: anchorHash,
+      anchorSlot: tryAsTimeSlot(0),
       stateRoot,
       beefyRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       lookupAnchor: anchorHash,
       lookupAnchorSlot: tryAsTimeSlot(lookupAnchorSlot),
+      lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       prerequisites: [],
     }),
     items: FixedSizeArray.new([createWorkItem(authCodeHash)], tryAsWorkItemsCount(1)),
@@ -115,6 +117,4 @@ function hashWorkPackage(spec: ChainSpec, workPackage: WorkPackage): WithHash<Wo
 }
 
 describe("InCore", () => {
-  it("should return StateMissing error when anchor block state is not in DB", async () => {
-    const spec = tinyChainSpec;
 ```

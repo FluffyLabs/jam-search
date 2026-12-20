@@ -5,16 +5,25 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L284-L377
 title: packages/jam/transition/disputes/disputes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 3
-chunk_total: 5
-content_sha: f90c2ed9fc211a0cf57b4c739e9a93a00fb90a25fcb6b5dac0cc35c328570d33
+chunk_total: 6
+content_sha: e3fe15ef23617d284e62be0c75b5dc265fe3952f5ad58357b41d13e0174dcf16
 language: typescript
 ---
 `packages/jam/transition/disputes/disputes.ts` (lines 284–377)
 
 ```typescript
+        const c2 = disputes.culprits.findLast((x) => x.workReportHash.isEqualTo(r));
+        if (c1 === c2) {
+          return Result.error(DisputesErrorCode.NotEnoughCulprits, () => `Not enough culprits for work report: ${r}`);
+        }
+      } else if (sum !== this.chainSpec.thirdOfValidators) {
+        // positive votes count is not correct
+        // https://graypaper.fluffylabs.dev/#/579bd12/125002128102
+        return Result.error(
+          DisputesErrorCode.BadVoteSplit,
           () => `Bad vote split: sum=${sum}, expected=${this.chainSpec.thirdOfValidators} for work report ${r}`,
         );
       }
@@ -100,13 +109,4 @@ language: typescript
       badSet: SortedSet.fromTwoSortedCollections(this.state.disputesRecords.badSet, newItems.badSet),
       wonkySet: SortedSet.fromTwoSortedCollections(this.state.disputesRecords.wonkySet, newItems.wonkySet),
       punishSet: SortedSet.fromTwoSortedCollections(this.state.disputesRecords.punishSet, toAddToPunishSet),
-    });
-  }
-
-  private prepareSignaturesToVerification(disputes: DisputesExtrinsic): Result<VerificationInput, DisputesErrorCode> {
-    // Signature verification is heavy so we prepare data to verify it in the meantime,
-    const signaturesToVerification: VerificationInput = { culprits: [], judgements: [], faults: [] };
-    const currentEpoch = Math.floor(this.state.timeslot / this.chainSpec.epochLength);
-
-    for (const { votesEpoch, votes, workReportHash } of disputes.verdicts) {
 ```

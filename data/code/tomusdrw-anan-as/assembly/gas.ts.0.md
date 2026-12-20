@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/assembly/gas.ts#L1-L30'
 title: assembly/gas.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: b0fcbb0a25f7e6155bb69188d0d1f6dbe079e6c2f1004a35342fa040127a34e8

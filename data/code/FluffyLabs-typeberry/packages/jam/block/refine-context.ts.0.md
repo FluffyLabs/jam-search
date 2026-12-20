@@ -2,23 +2,25 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/refine-context.ts#L1-L90
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/refine-context.ts#L1-L113
 title: packages/jam/block/refine-context.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: d1387f2d8c2b982faac0cb91dc8605b1e34a9a6154fcf71931dbc201a15ca987
+content_sha: c53fcdf8f62e703a8ab73fe1a00e7f6b739043ad1b612192c79b27349c135216
 language: typescript
 ---
-`packages/jam/block/refine-context.ts` (lines 1–90)
+`packages/jam/block/refine-context.ts` (lines 1–113)
 
 ```typescript
+import { Bytes } from "@typeberry/bytes";
 import { type CodecRecord, codec } from "@typeberry/codec";
 import { HASH_SIZE, type OpaqueHash } from "@typeberry/hash";
-import { type Opaque, WithDebug } from "@typeberry/utils";
-import type { StateRootHash, TimeSlot } from "./common.js";
+import { Compatibility, GpVersion, type Opaque, WithDebug } from "@typeberry/utils";
+import { ignoreValueWithDefault } from "./codec-utils.js";
+import { type StateRootHash, type TimeSlot, tryAsTimeSlot } from "./common.js";
 import type { HeaderHash } from "./hash.js";
 
 /**
@@ -62,35 +64,54 @@ export class WorkPackageInfo extends WithDebug {
   }
 }
 /**
- * `X`: Refinement Context - state of the chain at the point
+ * `C`: Refinement Context - state of the chain at the point
  * that the report's corresponding work-package was evaluated.
  *
- * https://graypaper.fluffylabs.dev/#/579bd12/13b80013bb00
+ * https://graypaper.fluffylabs.dev/#/b7044ad/14a30014a500?v=0.8.1
  */
 export class RefineContext extends WithDebug {
   static Codec = codec.Class(RefineContext, {
     anchor: codec.bytes(HASH_SIZE).asOpaque<HeaderHash>(),
+    anchorSlot: Compatibility.isGreaterOrEqual(GpVersion.V0_8_0)
+      ? codec.u32.asOpaque<TimeSlot>()
+      : ignoreValueWithDefault(tryAsTimeSlot(0)),
     stateRoot: codec.bytes(HASH_SIZE).asOpaque<StateRootHash>(),
     beefyRoot: codec.bytes(HASH_SIZE).asOpaque<BeefyHash>(),
     lookupAnchor: codec.bytes(HASH_SIZE).asOpaque<HeaderHash>(),
     lookupAnchorSlot: codec.u32.asOpaque<TimeSlot>(),
+    lookupAnchorStateRoot: Compatibility.isGreaterOrEqual(GpVersion.V0_8_0)
+      ? codec.bytes(HASH_SIZE).asOpaque<StateRootHash>()
+      : ignoreValueWithDefault(Bytes.zero(HASH_SIZE).asOpaque<StateRootHash>()),
     prerequisites: codec.sequenceVarLen(codec.bytes(HASH_SIZE).asOpaque<WorkPackageHash>()),
   });
 
   static create({
     anchor,
+    anchorSlot,
     stateRoot,
     beefyRoot,
     lookupAnchor,
     lookupAnchorSlot,
+    lookupAnchorStateRoot,
     prerequisites,
   }: CodecRecord<RefineContext>) {
-    return new RefineContext(anchor, stateRoot, beefyRoot, lookupAnchor, lookupAnchorSlot, prerequisites);
+    return new RefineContext(
+      anchor,
+      anchorSlot,
+      stateRoot,
+      beefyRoot,
+      lookupAnchor,
+      lookupAnchorSlot,
+      lookupAnchorStateRoot,
+      prerequisites,
+    );
   }
 
   private constructor(
     /** `a`: Header hash at which the work-package was evaluated. */
     public readonly anchor: HeaderHash,
+    /** `n`: Time slot of the anchor block. */
+    public readonly anchorSlot: TimeSlot,
     /** `s`: **Posterior** state root of the anchor. */
     public readonly stateRoot: StateRootHash,
     /** `b`: **Posterior** BEEFY root. */
@@ -99,6 +120,8 @@ export class RefineContext extends WithDebug {
     public readonly lookupAnchor: HeaderHash,
     /** `t`: Lookup anchor time slot. */
     public readonly lookupAnchorSlot: TimeSlot,
+    /** `r`: **Posterior** state root of the lookup anchor. */
+    public readonly lookupAnchorStateRoot: StateRootHash,
     /** `p`: List of hashes of the prerequisite work-packages. */
     public readonly prerequisites: WorkPackageHash[] = [],
   ) {

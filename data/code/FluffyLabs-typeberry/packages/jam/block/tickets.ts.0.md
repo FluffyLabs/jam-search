@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/tickets.ts#L1-L93
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/tickets.ts#L1-L94
 title: packages/jam/block/tickets.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 17767e056d6c94d92db9b76748bf7c1857b9ae002d335259e0de2aa9970488ab
+content_sha: d3cb1d2895dc4df13b72fdd29577f6f9285964e647a4bc8283ebcd24c1ece41e
 language: typescript
 ---
-`packages/jam/block/tickets.ts` (lines 1–93)
+`packages/jam/block/tickets.ts` (lines 1–94)
 
 ```typescript
 import type { Bytes } from "@typeberry/bytes";
@@ -20,25 +20,26 @@ import { type CodecRecord, codec } from "@typeberry/codec";
 import type { KnownSizeArray } from "@typeberry/collections";
 import { BANDERSNATCH_PROOF_BYTES, type BandersnatchProof } from "@typeberry/crypto/bandersnatch.js";
 import { HASH_SIZE } from "@typeberry/hash";
-import { tryAsU8, tryAsU32, type U8 } from "@typeberry/numbers";
+import { tryAsU8, type U8 } from "@typeberry/numbers";
 import { asOpaqueType, type Opaque, WithDebug } from "@typeberry/utils";
 import { codecKnownSizeArray, codecWithContext } from "./codec-utils.js";
 
 /**
  * The index of a ticket entry per validator.
  *
- * Constrained by `N = 2`:
- * https://graypaper.fluffylabs.dev/#/579bd12/417200417400
+ * Constrained by `N = 2` (pre GP 0.8.0):
+ * https://graypaper.fluffylabs.dev/#/ab2cdbd/446900446900?v=0.7.2
+ *
+ * Constrained by `ceil(2E / |gamma_k'|)` (post GP 0.7.2).
+ * https://graypaper.fluffylabs.dev/#/b7044ad/0f70010f7f01?v=0.8.1
  */
 export type TicketAttempt = Opaque<U8, "TicketAttempt[u8]">;
 export function tryAsTicketAttempt(x: number): TicketAttempt {
   return asOpaqueType(tryAsU8(x));
 }
 
-const ticketAttemptCodec = codec.varU32.convert<TicketAttempt>(
-  (x) => tryAsU32(x),
-  (x) => tryAsTicketAttempt(x),
-);
+// NOTE: one octet since GP 0.8.0, before it was compact, but for values < 128 the encoding is the same.
+const ticketAttemptCodec = codec.u8.asOpaque<TicketAttempt>();
 
 /* Bandersnatch-signed ticket contest entry. */
 export class SignedTicket extends WithDebug {

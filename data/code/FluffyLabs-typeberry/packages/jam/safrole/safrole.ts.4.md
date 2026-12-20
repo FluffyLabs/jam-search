@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.ts#L439-L541
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.ts#L439-L546
 title: packages/jam/safrole/safrole.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 4
-chunk_total: 6
-content_sha: 51f6552c9168079cc9a73640df58f2e4f3febffd445200464517c22068bd49cd
+chunk_total: 7
+content_sha: 7ac92963299dbc6e15b4201801eec90b83634a5b7dcaf13fb4e82ea80e01aba8
 language: typescript
 ---
-`packages/jam/safrole/safrole.ts` (lines 439–541)
+`packages/jam/safrole/safrole.ts` (lines 439–546)
 
 ```typescript
      * Remove tickets if size of accumulator exceeds E (epoch length).
@@ -63,14 +63,31 @@ language: typescript
   }
 
   /**
+   * Number of tickets a single validator is allowed to submit.
+   *
+   * Constrained by `N = 2` (pre GP 0.8.0):
+   * https://graypaper.fluffylabs.dev/#/ab2cdbd/446900446900?v=0.7.2
+   *
+   * Constrained by `ceil(2E / |gamma_k'|)` (post GP 0.7.2).
+   * https://graypaper.fluffylabs.dev/#/b7044ad/0f70010f7f01?v=0.8.1
+   */
+  private getTicketsPerValidator(nextValidatorData: readonly ValidatorData[]) {
+    if (Compatibility.isGreaterOrEqual(GpVersion.V0_8_0)) {
+      return Math.ceil((2 * this.chainSpec.epochLength) / nextValidatorData.length);
+    }
+
+    return this.chainSpec.ticketsPerValidator;
+  }
+
+  /**
    * Verify if attempt values are correct
    *
    * https://graypaper.fluffylabs.dev/#/5f542d7/0f23000f2400
    */
-  private areTicketAttemptsValid(tickets: readonly SignedTicket[]) {
+  private areTicketAttemptsValid(tickets: readonly SignedTicket[], ticketsPerValidator: number) {
     const ticketsLength = tickets.length;
     for (let i = 0; i < ticketsLength; i++) {
-      if (tickets[i].attempt >= this.chainSpec.ticketsPerValidator) {
+      if (tickets[i].attempt >= ticketsPerValidator) {
         return false;
       }
     }
@@ -106,16 +123,4 @@ language: typescript
   async blockAuthorshipTransition(
     input: Omit<Input, "epochMarker" | "ticketsMarker">,
   ): Promise<Result<Omit<OkResult, "stateUpdate"> & { sealingKeySeries: SafroleSealingKeys }, SafroleErrorCode>> {
-    const validatorKeysResult = await this.getValidatorKeys(input.slot, input.punishSet);
-
-    if (validatorKeysResult.isError) {
-      return Result.error(validatorKeysResult.error, validatorKeysResult.details);
-    }
-    const { currentValidatorData } = validatorKeysResult.ok;
-    const entropy = this.getEntropy(input.slot, input.entropy);
-    const sealingKeySeries = this.getSlotKeySequence(input.slot, currentValidatorData, entropy[2]);
-
-    const epochMark = this.getEpochMark(input.slot, validatorKeysResult.ok.nextValidatorData);
-    const ticketsMark = this.getTicketsMarker(input.slot);
-    return Result.ok({ epochMark, ticketsMark, sealingKeySeries });
 ```

@@ -2,19 +2,22 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/hasher.test.ts#L81-L168
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/hasher.test.ts#L81-L171
 title: packages/jam/transition/hasher.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 5
-content_sha: fb6452d6d7dfc95f8de64e62083a214fa034fe567b33e8c49e3af0fe49218012
+content_sha: 7ef835b6156b03e80f03ff54649d28839711f972aa905d1e8b72017d5623121c
 language: typescript
 ---
-`packages/jam/transition/hasher.test.ts` (lines 81–168)
+`packages/jam/transition/hasher.test.ts` (lines 81–171)
 
 ```typescript
+              lookupAnchor: Bytes.parseBytes(report.context.lookup_anchor, HASH_SIZE).asOpaque(),
+              lookupAnchorSlot: tryAsTimeSlot(report.context.lookup_anchor_slot),
+              lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
               prerequisites: report.context.prerequisites.map((p) => Bytes.parseBytes(p, HASH_SIZE).asOpaque()),
               stateRoot: Bytes.parseBytes(report.context.state_root, HASH_SIZE).asOpaque(),
             }),

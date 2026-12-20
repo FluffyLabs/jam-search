@@ -2,19 +2,20 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/refine-fetch.test.ts#L168-L259
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/refine-fetch.test.ts#L169-L258
 title: packages/jam/in-core/externalities/refine-fetch.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
 chunk_total: 4
-content_sha: a1291f31dc55da848162ada87c7417a23d06e804d4480bd481d21792e7d9c7f2
+content_sha: d75e07a4fa44acb36b9ee162d306f8c216069e932fa5ec36cc5a4a49353a9174
 language: typescript
 ---
-`packages/jam/in-core/externalities/refine-fetch.test.ts` (lines 168–259)
+`packages/jam/in-core/externalities/refine-fetch.test.ts` (lines 169–258)
 
 ```typescript
+    const segBytes = new Uint8Array(SEGMENT_BYTES).fill(0x55);
     const imports: PerWorkItem<ImportedSegment[]> = asKnownSize([
       [],
       [{ index: tryAsSegmentIndex(0), data: Bytes.fromBlob(segBytes, SEGMENT_BYTES) }],
@@ -50,10 +51,12 @@ language: typescript
     const ext = prepareRefineData();
     const context = RefineContext.create({
       anchor: Bytes.fill(HASH_SIZE, 1).asOpaque(),
+      anchorSlot: tryAsTimeSlot(0),
       stateRoot: Bytes.fill(HASH_SIZE, 2).asOpaque(),
       beefyRoot: Bytes.fill(HASH_SIZE, 3).asOpaque(),
       lookupAnchor: Bytes.fill(HASH_SIZE, 4).asOpaque(),
       lookupAnchorSlot: tryAsTimeSlot(16),
+      lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       prerequisites: [],
     });
     const expected = Encoder.encodeObject(RefineContext.Codec, context);
@@ -102,9 +105,4 @@ language: typescript
 
   it("should return null for payload when index is out of range", () => {
     const ext = prepareRefineData();
-    assert.strictEqual(ext.workItemPayload(tryAsU64(99)), null);
-  });
-
-  // guard against silent accidental changes to the helpers — tryAsU32 ensures
-  // encoded lengths match GP's S(w) spec.
 ```

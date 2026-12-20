@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/assembly/memory.test.ts#L92-L201'
 title: assembly/memory.test.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 1
 chunk_total: 4
 content_sha: bf74d806e95c6755b6b5a2e817039b8fa2f0cf48d9e2708f6dc0f7f15aef41ae

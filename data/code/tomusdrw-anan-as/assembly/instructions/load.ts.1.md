@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/assembly/instructions/load.ts#L117-L151
 title: assembly/instructions/load.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 1
 chunk_total: 2
 content_sha: e063c0f4b7a87ab1385b94e97b2e583406873722efa56cba8a6bde6031e44ba8

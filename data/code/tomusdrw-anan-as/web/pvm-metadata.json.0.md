@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/web/pvm-metadata.json#L1-L12'
 title: web/pvm-metadata.json
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: c03dd99a741f4024876d784c2c9dda22dc1d6f0f7d743c33a048a3656dddef8b

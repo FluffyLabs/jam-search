@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/examples/nested-pvm-spi/package.json#L1-L29
 title: examples/nested-pvm-spi/package.json
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-12T11:17:27+01:00'
-last_modified: '2026-12-12T11:17:27+01:00'
+created_at: '2026-12-14T10:22:38+01:00'
+last_modified: '2026-12-14T10:22:38+01:00'
 chunk_index: 0
 chunk_total: 1
 content_sha: b7be8c2e4dd356af18a95e19be9246721ce43031d39ca2ad81b12786903a0a80

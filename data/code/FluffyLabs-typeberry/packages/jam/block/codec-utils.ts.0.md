@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/codec-utils.ts#L1-L120
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/codec-utils.ts#L1-L123
 title: packages/jam/block/codec-utils.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 37967b068bab7581f2603168f3e2d066be51bb521f6aa104731d1d9ea084e70a
+content_sha: 011934849dacadbc82609d86438d13a127eb84cc31bd7486c61e2d1ad705718d
 language: typescript
 ---
-`packages/jam/block/codec-utils.ts` (lines 1–120)
+`packages/jam/block/codec-utils.ts` (lines 1–123)
 
 ```typescript
 import { codec, Descriptor, type SequenceVarLenOptions, type SequenceView } from "@typeberry/codec";
@@ -59,6 +59,16 @@ export function codecWithContext<T, V>(chooser: (ctx: ChainSpec) => Descriptor<T
     },
   );
 }
+
+/** 0-byte read, return given default value */
+export const ignoreValueWithDefault = <T>(defaultValue: T) =>
+  Descriptor.new<T>(
+    "ignoreValue",
+    { bytes: 0, isExact: true },
+    (_e, _v) => {},
+    (_d) => defaultValue,
+    (_s) => {},
+  );
 
 /** Codec for a known-size array with length validation. */
 export const codecKnownSizeArray = <F extends string, T, V>(
@@ -128,11 +138,4 @@ export const codecHashDictionary = <K extends OpaqueHash, T>(
     (d) => {
       const map = HashDictionary.new<K, T>();
       const len = d.varU32();
-      let prevValue = null as null | T;
-      for (let i = 0; i < len; i += 1) {
-        const v = value.decode(d);
-        const k = extractKey(v);
-        if (map.has(k)) {
-          throw new Error(`Duplicate item in the dictionary encoding: "${k}"!`);
-        }
 ```

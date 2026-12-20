@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/.github/workflows/release-publish.yml#L1-L105
 title: .github/workflows/release-publish.yml
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-12T11:17:27+01:00'
-last_modified: '2026-12-12T11:17:27+01:00'
+created_at: '2026-12-14T10:22:38+01:00'
+last_modified: '2026-12-14T10:22:38+01:00'
 chunk_index: 0
 chunk_total: 1
 content_sha: 46a351b39669503da38bab4c5dec8b219d1905c61299417c825b2a230ecf221f

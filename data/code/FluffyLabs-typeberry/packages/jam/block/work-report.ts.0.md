@@ -2,25 +2,26 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/work-report.ts#L1-L115
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/work-report.ts#L1-L112
 title: packages/jam/block/work-report.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: b710a90dee4b9111313f69b57a157315c079e9af651bd9bac4f3e7579e38a672
+content_sha: 31d387479b200b7b05af378cd4e78e59a07aa494ecde3f873a2920b5e8b320ff
 language: typescript
 ---
-`packages/jam/block/work-report.ts` (lines 1–115)
+`packages/jam/block/work-report.ts` (lines 1–112)
 
 ```typescript
 import type { BytesBlob } from "@typeberry/bytes";
 import { type CodecRecord, codec } from "@typeberry/codec";
 import { FixedSizeArray } from "@typeberry/collections";
 import { HASH_SIZE, type OpaqueHash } from "@typeberry/hash";
-import { isU16, tryAsU32, type U16, type U32 } from "@typeberry/numbers";
-import { WithDebug } from "@typeberry/utils";
+import { isU16, tryAsU16, tryAsU32, type U16, type U32 } from "@typeberry/numbers";
+import { Compatibility, GpVersion, WithDebug } from "@typeberry/utils";
+import { ignoreValueWithDefault } from "./codec-utils.js";
 import { type CoreIndex, type ServiceGas, tryAsCoreIndex } from "./common.js";
 import {
   type AuthorizerHash,
@@ -42,12 +43,13 @@ export class WorkPackageSpec extends WithDebug {
     hash: codec.bytes(HASH_SIZE).asOpaque<WorkPackageHash>(),
     length: codec.u32,
     erasureRoot: codec.bytes(HASH_SIZE),
+    erasureShards: Compatibility.isGreaterOrEqual(GpVersion.V0_8_0) ? codec.u16 : ignoreValueWithDefault(tryAsU16(0)),
     exportsRoot: codec.bytes(HASH_SIZE).asOpaque<ExportsRootHash>(),
     exportsCount: codec.u16,
   });
 
-  static create({ hash, length, erasureRoot, exportsRoot, exportsCount }: CodecRecord<WorkPackageSpec>) {
-    return new WorkPackageSpec(hash, length, erasureRoot, exportsRoot, exportsCount);
+  static create({ hash, length, erasureRoot, erasureShards, exportsRoot, exportsCount }: CodecRecord<WorkPackageSpec>) {
+    return new WorkPackageSpec(hash, length, erasureRoot, erasureShards, exportsRoot, exportsCount);
   }
 
   private constructor(
@@ -57,6 +59,8 @@ export class WorkPackageSpec extends WithDebug {
     public readonly length: U32,
     /** `u`: The root hash of the erasure coding merkle tree of that work package. */
     public readonly erasureRoot: OpaqueHash,
+    /** `v`: Number of erasure-coded chunks, one per assuring validator. */
+    public readonly erasureShards: U16,
     /** `e`: The root hash of all data segments exported by this work package. */
     public readonly exportsRoot: ExportsRootHash,
     /** `n`: Number of segments exported by this work package. */
@@ -123,11 +127,4 @@ export class WorkReport extends WithDebug {
     public readonly context: RefineContext,
     /** *`c`*: Core index on which the work is done. */
     public readonly coreIndex: CoreIndex,
-    /** *`a`*: Hash of the authorizer. */
-    public readonly authorizerHash: AuthorizerHash,
-    /** `o`: Authorization output. */
-    public readonly authorizationOutput: BytesBlob,
-    /** `l`: Segment-root lookup
-     * In GP segment-root lookup is a dictionary but dictionary and var-len sequence are equal from codec perspective
-     * https://graypaper.fluffylabs.dev/#/579bd12/13ab0013ad00
 ```

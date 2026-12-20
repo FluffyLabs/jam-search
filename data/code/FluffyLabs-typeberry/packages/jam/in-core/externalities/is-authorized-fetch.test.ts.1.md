@@ -2,19 +2,20 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/is-authorized-fetch.test.ts#L78-L115
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/is-authorized-fetch.test.ts#L79-L117
 title: packages/jam/in-core/externalities/is-authorized-fetch.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 2
-content_sha: c94e7a105bddb4f2631753d8386d961ece79510d5e9d7218a159bf5d3e3dcba2
+content_sha: 04ecb31cd0840f6191a79e790e1853fee6c4ed30cc103cbce928267a6206f854
 language: typescript
 ---
-`packages/jam/in-core/externalities/is-authorized-fetch.test.ts` (lines 78–115)
+`packages/jam/in-core/externalities/is-authorized-fetch.test.ts` (lines 79–117)
 
 ```typescript
+    const expected = Encoder.encodeObject(RefineContext.Codec, pkg.context);
     assert.deepStrictEqual(ext.refineContext().raw, expected.raw);
   });
 

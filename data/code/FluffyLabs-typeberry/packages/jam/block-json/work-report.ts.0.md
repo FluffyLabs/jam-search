@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block-json/work-report.ts#L1-L85
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block-json/work-report.ts#L1-L92
 title: packages/jam/block-json/work-report.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: dac90807d4246815bad52fde5bbb9f005b70bbbeb23e8ca0de8add3a8b7b28fd
+content_sha: b7f336e8b80c0eb1fe9aab34ce89a7855e1b50b1d151e231c5555a5c7ece3214
 language: typescript
 ---
-`packages/jam/block-json/work-report.ts` (lines 1–85)
+`packages/jam/block-json/work-report.ts` (lines 1–92)
 
 ```typescript
 import { type CoreIndex, type ServiceGas, tryAsServiceGas } from "@typeberry/block";
@@ -23,24 +23,31 @@ import type { WorkResult } from "@typeberry/block/work-result.js";
 import { BytesBlob } from "@typeberry/bytes";
 import { FixedSizeArray } from "@typeberry/collections";
 import { json } from "@typeberry/json-parser";
+import { tryAsU16, type U16 } from "@typeberry/numbers";
 import { fromJson } from "./common.js";
 import type { JsonObject } from "./json-format.js";
 import { refineContextFromJson } from "./refine-context.js";
 import { workResultFromJson } from "./work-result.js";
 
-const workPackageSpecFromJson = json.object<JsonObject<WorkPackageSpec>, WorkPackageSpec>(
+type JsonWorkPackageSpec = Omit<JsonObject<WorkPackageSpec>, "erasure_shards"> & {
+  erasure_shards?: U16;
+};
+
+const workPackageSpecFromJson = json.object<JsonWorkPackageSpec, WorkPackageSpec>(
   {
     hash: fromJson.bytes32(),
     length: "number",
     erasure_root: fromJson.bytes32(),
+    erasure_shards: json.optional("number"),
     exports_root: fromJson.bytes32(),
     exports_count: "number",
   },
-  ({ hash, length, erasure_root, exports_root, exports_count }) =>
+  ({ hash, length, erasure_root, erasure_shards, exports_root, exports_count }) =>
     WorkPackageSpec.create({
       hash,
       length,
       erasureRoot: erasure_root,
+      erasureShards: erasure_shards ?? tryAsU16(0),
       exportsRoot: exports_root,
       exportsCount: exports_count,
     }),

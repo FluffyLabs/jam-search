@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.test.data2.ts#L89-L195
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.test.data2.ts#L89-L196
 title: packages/jam/transition/disputes/disputes.test.data2.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: 525928625bb67cf83bdf6822a03b003c9508e67d98010e750fc3b29000528ab3
+content_sha: 1742057253708795e6de2ad3ea824af88f32b912b0ca6c2dbfffc87f32aa6e76
 language: typescript
 ---
-`packages/jam/transition/disputes/disputes.test.data2.ts` (lines 89–195)
+`packages/jam/transition/disputes/disputes.test.data2.ts` (lines 89–196)
 
 ```typescript
           "0xddcd6ca7a180fca910a5d57569d4ac464d43a072311ad9843c7440a0c11a8c0b2ac7c6c1a209479749ed427292ecc484075f5c050b6a287d756f100cb0033e0d",
@@ -105,21 +105,22 @@ export function workReport(packageHash: WorkPackageHash, coreIndex: number) {
     hash: packageHash,
     length: tryAsU32(0),
     erasureRoot: Bytes.zero(HASH_SIZE).asOpaque(),
+    erasureShards: tryAsU16(0),
     exportsRoot: Bytes.zero(HASH_SIZE).asOpaque(),
     exportsCount: tryAsU16(0),
   });
   const context = RefineContext.create({
     anchor: Bytes.zero(HASH_SIZE).asOpaque(),
+    anchorSlot: tryAsTimeSlot(0),
     stateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
     beefyRoot: Bytes.zero(HASH_SIZE).asOpaque(),
     lookupAnchor: Bytes.zero(HASH_SIZE).asOpaque(),
     lookupAnchorSlot: tryAsTimeSlot(0),
+    lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
     prerequisites: [],
   });
   return WorkReport.create({
     workPackageSpec,
     context,
     coreIndex: tryAsCoreIndex(coreIndex),
-    authorizerHash: Bytes.zero(HASH_SIZE).asOpaque(),
-    authorizationOutput: BytesBlob.parseBlob("0x030201"),
 ```

@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/README.md#L108-L230'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/README.md#L110-L232'
 title: README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 3
 content_sha: 163539d5060ab4df03f8048961f57036d0bf0a1ba39edd3c67342db803a0a63e
 language: markdown
 ---
-`README.md` (lines 108–230)
+`README.md` (lines 110–232)
 
 ```markdown
 - [JAM search](https://github.com/fluffylabs/jam-search) - search across all public JAM-related channels

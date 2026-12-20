@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/state/service.ts#L1-L135
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/state/service.ts#L1-L125
 title: packages/jam/state/service.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 4453e1fe65eca660234a911527287eea4ee7be169e8ea977256b57933d846e4e
+content_sha: 170fe2a527418c3241ccd1fcf37b43cb9d76ce44a61274bc584c50b022cc278e
 language: typescript
 ---
-`packages/jam/state/service.ts` (lines 1–135)
+`packages/jam/state/service.ts` (lines 1–125)
 
 ```typescript
 import {
@@ -26,7 +26,7 @@ import {
 } from "@typeberry/block";
 import type { PreimageHash } from "@typeberry/block/preimage.js";
 import type { BytesBlob } from "@typeberry/bytes";
-import { type CodecRecord, codec, type DescribedBy, Descriptor, type SizeHint } from "@typeberry/codec";
+import { type CodecRecord, codec, type DescribedBy, Descriptor } from "@typeberry/codec";
 import { asKnownSize, type KnownSizeArray } from "@typeberry/collections";
 import { HASH_SIZE } from "@typeberry/hash";
 import { tryAsU64, type U32, type U64 } from "@typeberry/numbers";
@@ -50,21 +50,6 @@ export const ELECTIVE_ITEM_BALANCE = 10n;
  * https://graypaper.fluffylabs.dev/#/7e6ff6a/445400445400?v=0.6.7
  */
 export const ELECTIVE_BYTE_BALANCE = 1n;
-
-const zeroSizeHint: SizeHint = {
-  bytes: 0,
-  isExact: true,
-};
-
-/** 0-byte read, return given default value */
-export const ignoreValueWithDefault = <T>(defaultValue: T) =>
-  Descriptor.new<T>(
-    "ignoreValue",
-    zeroSizeHint,
-    (_e, _v) => {},
-    (_d) => defaultValue,
-    (_s) => {},
-  );
 
 /** Encode and decode object with leading version number. */
 export const codecWithVersion = <T, V>(val: Descriptor<T, V>): Descriptor<T, V> =>
@@ -150,4 +135,9 @@ export class ServiceAccountInfo extends WithDebug {
     /** `a_b`: Current account balance. */
     public readonly balance: U64,
     /** `a_g`: Minimal gas required to execute Accumulate entrypoint. */
+    public readonly accumulateMinGas: ServiceGas,
+    /** `a_m`: Minimal gas required to execute On Transfer entrypoint. */
+    public readonly onTransferMinGas: ServiceGas,
+    /** `a_o`: Total number of octets in storage. */
+    public readonly storageUtilisationBytes: U64,
 ```

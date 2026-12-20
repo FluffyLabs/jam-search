@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L1-L103
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L1-L102
 title: packages/jam/transition/disputes/disputes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
-chunk_total: 5
-content_sha: c3feca3e0f4906ef8908ae9e23d4c0f5035b7a24a7a9e7307790e916232e55b1
+chunk_total: 6
+content_sha: 55163708d319ddee03974f1f1ab17a44a45701d16765bfafd678494cc34c91a1
 language: typescript
 ---
-`packages/jam/transition/disputes/disputes.ts` (lines 1–103)
+`packages/jam/transition/disputes/disputes.ts` (lines 1–102)
 
 ```typescript
 import type { WorkReportHash } from "@typeberry/block";
@@ -30,7 +30,7 @@ import {
   type PerCore,
   tryAsPerCore,
 } from "@typeberry/state";
-import { Result } from "@typeberry/utils";
+import { Compatibility, GpVersion, Result } from "@typeberry/utils";
 import { DisputesErrorCode } from "./disputes-error-code.js";
 import type { DisputesState, DisputesStateUpdate } from "./disputes-state.js";
 import { isUniqueSortedBy, isUniqueSortedByIndex } from "./sort-utils.js";
@@ -117,5 +117,4 @@ export class Disputes {
       return Result.error(DisputesErrorCode.FaultsNotSortedUnique, () => "Faults are not uniquely sorted by key");
     }
 
-    const faultsLength = disputes.faults.length;
 ```

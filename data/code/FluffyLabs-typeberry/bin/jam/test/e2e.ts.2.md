@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/bin/jam/test/e2e.ts#L208-L289
 title: bin/jam/test/e2e.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
 chunk_total: 3
 content_sha: 1638b6878b251e7dedf188897e1f9e3003b9b113a66e6f9230389398edf34ed6

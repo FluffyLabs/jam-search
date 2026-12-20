@@ -2,19 +2,29 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L187-L292
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L186-L287
 title: packages/jam/transition/disputes/disputes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
-chunk_total: 5
-content_sha: 56ec535c672f1b130316978f308cbdaa7d0d99a1a37b1a5d89e0bfda7458da11
+chunk_total: 6
+content_sha: e84d7c12beff7609acf144e889841f9431525c1c0f2cb15219c4bed49388f79c
 language: typescript
 ---
-`packages/jam/transition/disputes/disputes.ts` (lines 187–292)
+`packages/jam/transition/disputes/disputes.ts` (lines 186–287)
 
 ```typescript
+      const k = votesEpoch === currentEpoch ? this.state.currentValidatorData : this.state.previousValidatorData;
+
+      // NOTE: before GP 0.8.0 the number of votes was guaranteed by the codec (fixed-length).
+      if (Compatibility.isGreaterOrEqual(GpVersion.V0_8_0) && votes.length !== Math.floor((2 * k.length) / 3) + 1) {
+        return Result.error(
+          DisputesErrorCode.BadVotesCount,
+          () => `Bad votes count: ${votes.length} in epoch ${votesEpoch}`,
+        );
+      }
+
       for (const { index } of votes) {
         const key = k[index]?.ed25519;
 
@@ -107,18 +117,4 @@ language: typescript
         if (c1 === c2) {
           return Result.error(DisputesErrorCode.NotEnoughCulprits, () => `Not enough culprits for work report: ${r}`);
         }
-      } else if (sum !== this.chainSpec.thirdOfValidators) {
-        // positive votes count is not correct
-        // https://graypaper.fluffylabs.dev/#/579bd12/125002128102
-        return Result.error(
-          DisputesErrorCode.BadVoteSplit,
-          () => `Bad vote split: sum=${sum}, expected=${this.chainSpec.thirdOfValidators} for work report ${r}`,
-        );
-      }
-    }
-
-    return Result.ok(null);
-  }
-
-  private getDisputesRecordsNewItems(v: VotesForWorkReports) {
 ```

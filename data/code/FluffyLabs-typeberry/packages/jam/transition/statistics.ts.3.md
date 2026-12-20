@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/statistics.ts#L304-L335
 title: packages/jam/transition/statistics.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 3
 chunk_total: 4
 content_sha: ca5fbc0e216cbe38e0be8590a9922051c8dffc094deaf6f26e74abdeb942ff88

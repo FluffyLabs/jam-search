@@ -2,19 +2,24 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/refine-fetch.test.ts#L254-L270
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/refine-fetch.test.ts#L253-L274
 title: packages/jam/in-core/externalities/refine-fetch.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 3
 chunk_total: 4
-content_sha: 6633a4fbba13f06b0c9a699a263f7644e445640717f8437e18c4afe0dd9031dd
+content_sha: 4f6a85ca0aa7a0e19e2141c6a5403cc897e8e37d25c859d21d29a4664e7660df
 language: typescript
 ---
-`packages/jam/in-core/externalities/refine-fetch.test.ts` (lines 254–270)
+`packages/jam/in-core/externalities/refine-fetch.test.ts` (lines 253–274)
 
 ```typescript
+    assert.strictEqual(payload.length, 5);
+    assert.ok(payload.raw.every((x: number) => x === 0xab));
+  });
+
+  it("should return null for payload when index is out of range", () => {
     const ext = prepareRefineData();
     assert.strictEqual(ext.workItemPayload(tryAsU64(99)), null);
   });

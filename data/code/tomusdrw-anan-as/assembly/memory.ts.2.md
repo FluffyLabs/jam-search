@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/assembly/memory.ts#L230-L352'
 title: assembly/memory.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 2
 chunk_total: 5
 content_sha: daf26b4a4e9a496a9dc45bdb0e3901fc74e04fb6aaf8e3366cb8803852c13bbd

@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/jamnp-s/protocol/ce-135-work-report-distribution.test.ts#L1-L94
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/jamnp-s/protocol/ce-135-work-report-distribution.test.ts#L1-L97
 title: packages/jam/jamnp-s/protocol/ce-135-work-report-distribution.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 799d944c4cb7f164bc704bddb30f96757f5d1b95d06e76221a35bde0770c5459
+content_sha: c7d419439c94dbf7c5084bce0d6cfa66e3b292cfc15bd4f3c48ed9ba1d27091e
 language: typescript
 ---
-`packages/jam/jamnp-s/protocol/ce-135-work-report-distribution.test.ts` (lines 1–94)
+`packages/jam/jamnp-s/protocol/ce-135-work-report-distribution.test.ts` (lines 1–97)
 
 ```typescript
 import assert from "node:assert";
@@ -38,15 +38,18 @@ const MOCK_WORK_PACKAGE_SPEC = WorkPackageSpec.create({
   hash: Bytes.zero(HASH_SIZE).asOpaque(),
   length: tryAsU32(100),
   erasureRoot: Bytes.zero(HASH_SIZE).asOpaque(),
+  erasureShards: tryAsU16(0),
   exportsRoot: Bytes.zero(HASH_SIZE).asOpaque(),
   exportsCount: tryAsU16(0),
 });
 const MOCK_CONTEXT = RefineContext.create({
   anchor: Bytes.zero(HASH_SIZE).asOpaque(),
+  anchorSlot: tryAsTimeSlot(0),
   stateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
   beefyRoot: Bytes.zero(HASH_SIZE).asOpaque(),
   lookupAnchor: Bytes.zero(HASH_SIZE).asOpaque(),
   lookupAnchorSlot: tryAsTimeSlot(1),
+  lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
   prerequisites: [],
 });
 const MOCK_WORK_RESULT = WorkResult.create({

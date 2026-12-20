@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/executor/pvm-executor.ts#L117-L214
 title: packages/jam/executor/pvm-executor.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 3
 content_sha: 67cd769cdf0df55ece99caa0ca3ec0e3c29d91e9ee642d88085518b2c9103c1d

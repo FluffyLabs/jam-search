@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/hasher.test.ts#L195-L244
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/hasher.test.ts#L198-L247
 title: packages/jam/transition/hasher.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 4
 chunk_total: 5
 content_sha: 9a5ce9b15a92d38b425bf443ae81fcea7064a3025eb1aba239d097bd8970580e
 language: typescript
 ---
-`packages/jam/transition/hasher.test.ts` (lines 195–244)
+`packages/jam/transition/hasher.test.ts` (lines 198–247)
 
 ```typescript
         state_root: "0x5e8f73cf5d9f94cb3a8313361a3b48e97968a9ac52ab9c29b4e88f4159c21560",

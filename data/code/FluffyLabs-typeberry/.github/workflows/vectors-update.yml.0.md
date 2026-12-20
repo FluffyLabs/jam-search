@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/vectors-update.yml#L1-L94
+  https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/vectors-update.yml#L1-L99
 title: .github/workflows/vectors-update.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: d6da1afe45a444c8580caa36b742d0899ee2f266b7b91da8bb38ada88097a343
+content_sha: 3f872d2759029413786f3c7f699538fcd1bcbe92548b024e7760cb2cf1699b6a
 language: yaml
 ---
-`.github/workflows/vectors-update.yml` (lines 1–94)
+`.github/workflows/vectors-update.yml` (lines 1–99)
 
 ```yaml
 name: VECTORS - auto update
@@ -46,9 +46,14 @@ jobs:
 
     - name: Get latest test vectors ref
       id: latest_ref
+      shell: bash
       run: |
-        LATEST_REF=$(curl -s https://api.github.com/repos/FluffyLabs/test-vectors/commits/main | jq -r '.sha')
-        echo "latest_ref=$LATEST_REF" >> $GITHUB_OUTPUT
+        LATEST_REF=$(git ls-remote --exit-code https://github.com/FluffyLabs/test-vectors.git refs/heads/main | cut -f1)
+        if [[ ! "$LATEST_REF" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "::error::Invalid commit SHA for FluffyLabs/test-vectors main"
+          exit 1
+        fi
+        echo "latest_ref=$LATEST_REF" >> "$GITHUB_OUTPUT"
         echo "Latest test vectors ref: $LATEST_REF"
 
     - name: Check if update is needed

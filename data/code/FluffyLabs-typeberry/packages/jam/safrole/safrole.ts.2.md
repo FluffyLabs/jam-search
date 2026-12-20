@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.ts#L223-L337
 title: packages/jam/safrole/safrole.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
-chunk_total: 6
-content_sha: dd38ff92986e4ffec4bb536e918c1850165d91b0783724b241c037c069fa8ce4
+chunk_total: 7
+content_sha: cdca8451c2204b23e88e420129ac165c39808613825aaabc81c96fad36242d48
 language: typescript
 ---
 `packages/jam/safrole/safrole.ts` (lines 223–337)
@@ -19,7 +19,7 @@ language: typescript
             bandersnatch: Bytes.zero(BANDERSNATCH_KEY_BYTES).asOpaque(),
             ed25519: Bytes.zero(ED25519_KEY_BYTES).asOpaque(),
             bls: Bytes.zero(BLS_KEY_BYTES).asOpaque(),
-            metadata: validator.metadata,
+            metadata: Bytes.zero(VALIDATOR_META_BYTES),
           });
         }
 

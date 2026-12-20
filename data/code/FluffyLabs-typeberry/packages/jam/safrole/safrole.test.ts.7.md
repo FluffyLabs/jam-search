@@ -2,19 +2,40 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L709-L833
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L706-L831
 title: packages/jam/safrole/safrole.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 7
 chunk_total: 9
-content_sha: ef4116025a8d39fc4ab36a816810b368d31d9759d25ea75c486bbe281ada89d9
+content_sha: 757cbbf9f947e27abd7763d3e5de3328cfb6217517b063d0d74072b6a42209f6
 language: typescript
 ---
-`packages/jam/safrole/safrole.test.ts` (lines 709–833)
+`packages/jam/safrole/safrole.test.ts` (lines 706–831)
 
 ```typescript
+      punishSet,
+      epochMarker: epochMarkerView,
+      ticketsMarker: null,
+    };
+
+    const result = await safrole.transition(input);
+
+    assert.deepEqual(result.isError, true);
+    if (result.isError) {
+      assert.deepEqual(result.error, SafroleErrorCode.EpochMarkerInvalid);
+    }
+  });
+
+  it("should return tickets mark missing error when tickets marker is required but missing", async () => {
+    const punishSet = SortedSet.fromArray<Ed25519Key>(hashComparator);
+    const state: SafroleState = {
+      timeslot: tryAsTimeSlot(9),
+      entropy: FixedSizeArray.new(
+        [
+          Bytes.zero(HASH_SIZE).asOpaque(),
+          Bytes.zero(HASH_SIZE).asOpaque(),
           Bytes.zero(HASH_SIZE).asOpaque(),
           Bytes.zero(HASH_SIZE).asOpaque(),
         ],
@@ -120,24 +141,4 @@ language: typescript
       sealingKeySeries: fakeSealingKeys,
       epochRoot: Bytes.zero(BANDERSNATCH_RING_ROOT_BYTES).asOpaque(),
     };
-    const safrole = new Safrole(tinyChainSpec, blake2b, state, bwasm);
-    const timeslot = tryAsTimeSlot(2);
-    const entropy: EntropyHash = Bytes.zero(HASH_SIZE).asOpaque();
-    const extrinsic: TicketsExtrinsic = asKnownSize([]);
-    const tickets = tryAsPerEpochBlock(
-      [
-        Ticket.create({
-          attempt: tryAsTicketAttempt(0),
-          id: Bytes.fill(HASH_SIZE, 1),
-        }),
-        Ticket.create({
-          attempt: tryAsTicketAttempt(0),
-          id: Bytes.fill(HASH_SIZE, 2),
-        }),
-        Ticket.create({
-          attempt: tryAsTicketAttempt(0),
-          id: Bytes.fill(HASH_SIZE, 3),
-        }),
-        Ticket.create({
-          attempt: tryAsTicketAttempt(0),
 ```

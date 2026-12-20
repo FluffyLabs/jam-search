@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/refine-fetch.test.ts#L1-L91
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/refine-fetch.test.ts#L1-L92
 title: packages/jam/in-core/externalities/refine-fetch.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 4
-content_sha: 2c12ee8ad39fa50b2f3b5266f14a56a0297f4be49a0368c879b40a6c1bacd77e
+content_sha: 756e9c127d7e5e204eaf4e8bbeb3abf4c23c4656a800625c956e8bfb71554782
 language: typescript
 ---
-`packages/jam/in-core/externalities/refine-fetch.test.ts` (lines 1–91)
+`packages/jam/in-core/externalities/refine-fetch.test.ts` (lines 1–92)
 
 ```typescript
 import assert from "node:assert";
@@ -71,10 +71,12 @@ function buildWorkPackage(items: WorkItem[]) {
     authConfiguration: BytesBlob.blobFrom(new Uint8Array([4, 5, 6, 7])),
     context: RefineContext.create({
       anchor: Bytes.fill(HASH_SIZE, 1).asOpaque(),
+      anchorSlot: tryAsTimeSlot(0),
       stateRoot: Bytes.fill(HASH_SIZE, 2).asOpaque(),
       beefyRoot: Bytes.fill(HASH_SIZE, 3).asOpaque(),
       lookupAnchor: Bytes.fill(HASH_SIZE, 4).asOpaque(),
       lookupAnchorSlot: tryAsTimeSlot(16),
+      lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       prerequisites: [],
     }),
     items: FixedSizeArray.new(items, tryAsWorkItemsCount(items.length)),
@@ -105,5 +107,4 @@ function prepareRefineData(
 }
 
 describe("RefineFetchExternalities", () => {
-  it("should return different constants for different chain specs", () => {
 ```

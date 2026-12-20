@@ -2,19 +2,22 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/in-core.test.ts#L97-L150
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/in-core.test.ts#L96-L152
 title: packages/jam/in-core/in-core.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 2
-content_sha: c13d3b5f264f0f8acc704e90c7bf56dfdf3aaf6d428dec6b37319dee0db363ab
+content_sha: 606dc5cbe4cb541033fdd2eee87510d16594e2044b21a46690e7ad55218f15bc
 language: typescript
 ---
-`packages/jam/in-core/in-core.test.ts` (lines 97–150)
+`packages/jam/in-core/in-core.test.ts` (lines 96–152)
 
 ```typescript
+  const workPackageHash = blake2b
+    .hashBytes(Encoder.encodeObject(WorkPackage.Codec, workPackage, spec))
+    .asOpaque<WorkPackageHash>();
   return WithHash.new(workPackageHash, workPackage);
 }
 

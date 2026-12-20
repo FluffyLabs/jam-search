@@ -2,19 +2,26 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/is-authorized.test.ts#L92-L177
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/is-authorized.test.ts#L87-L178
 title: packages/jam/in-core/is-authorized.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: 84aa0f38e59c4ffcdf3087ac09f82f3efd166187628b1a70c847c06dea470d06
+content_sha: 19b0d616506145e27f18cfa6fe0c62cb528592623bcdfcb99b21ccdfa9e6e5cb
 language: typescript
 ---
-`packages/jam/in-core/is-authorized.test.ts` (lines 92–177)
+`packages/jam/in-core/is-authorized.test.ts` (lines 87–178)
 
 ```typescript
+    storage: new Map(),
+  });
+}
+
+describe("IsAuthorized", () => {
+  const spec = tinyChainSpec;
+
   function getAuthCodeHash() {
     return blake2b.hashBytes(AUTHORIZER_PVM).asOpaque<CodeHash>();
   }
@@ -100,5 +107,4 @@ language: typescript
     const authCodeHash = getAuthCodeHash();
     // Service exists but with no preimages
     const emptyService = InMemoryService.new(AUTH_SERVICE_ID, {
-      info: ServiceAccountInfo.create({
 ```

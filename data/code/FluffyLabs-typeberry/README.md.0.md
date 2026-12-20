@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/README.md#L1-L110'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/README.md#L1-L112'
 title: README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 3
-content_sha: c58abaa3dd6796c03678147add599152b1fe51b42316de8ab5d7144df6ca89c6
+content_sha: 35f6efeaa781f8d0fafe5fdc836384367a727b506ac0de108d41817ab78d978a
 language: markdown
 ---
-`README.md` (lines 1–110)
+`README.md` (lines 1–112)
 
 ```markdown
 # typeberry 🫐
@@ -35,6 +35,8 @@ Gray Paper compliance can be controlled via `GP_VERSION` environment variable.
 
 - [x] 0.7.1
 - [x] 0.7.2
+- [ ] 0.8.0
+- [ ] 0.8.1
 
 JAM Prize requirements
 

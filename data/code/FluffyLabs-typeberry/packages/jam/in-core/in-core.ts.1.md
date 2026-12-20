@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/in-core.ts#L93-L213
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/in-core.ts#L93-L215
 title: packages/jam/in-core/in-core.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: 02f4057ec3dfa3f014f19842f6e7f33ff42c7d180190d1734d654a80fab94687
+content_sha: a2f10c1ae1ddfe8eec728505ebd5b9d2627ffacac18bf16f5184d6747011d65a
 language: typescript
 ---
-`packages/jam/in-core/in-core.ts` (lines 93–213)
+`packages/jam/in-core/in-core.ts` (lines 93–215)
 
 ```typescript
         RefineError.StateRootMismatch,
@@ -118,12 +118,16 @@ language: typescript
     // TODO [ToDr] Auditable work bundle length?
     const workBundleLength = tryAsU32(0);
 
+    // TODO [MaSi]: Number of erasure shards (GP 0.8.0)?
+    const erasureShards = tryAsU16(0);
+
     return {
       report: WorkReport.create({
         workPackageSpec: WorkPackageSpec.create({
           length: workBundleLength,
           hash: workPackageHash,
           erasureRoot,
+          erasureShards,
           exportsRoot,
           // safe to convert, since we have limit on number of
           // exports per item and a limit for number of items
@@ -134,6 +138,4 @@ language: typescript
         authorizerHash,
         authorizationGasUsed,
         authorizationOutput,
-        segmentRootLookup,
-        // safe to convert, since we know that number of work items is limited
 ```

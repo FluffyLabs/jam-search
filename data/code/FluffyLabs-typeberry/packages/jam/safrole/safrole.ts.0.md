@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.ts#L1-L129
 title: packages/jam/safrole/safrole.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
-chunk_total: 6
-content_sha: 1bed4bb53959f306c3db1133758895cb2aeb09667fb0d6232cb4b394ca83d6cd
+chunk_total: 7
+content_sha: b0e80d132e9094c673766e8675278c748a43eb22e02054dd4d4a3e9b05410398
 language: typescript
 ---
 `packages/jam/safrole/safrole.ts` (lines 1–129)
@@ -45,7 +45,7 @@ import { Logger } from "@typeberry/logger";
 import { tryAsU32, u32AsLeBytes } from "@typeberry/numbers";
 import { type State, ValidatorData } from "@typeberry/state";
 import { type SafroleSealingKeys, SafroleSealingKeysData } from "@typeberry/state/safrole-data.js";
-import { asOpaqueType, OK, Result } from "@typeberry/utils";
+import { asOpaqueType, Compatibility, GpVersion, OK, Result } from "@typeberry/utils";
 import bandersnatchVrf from "./bandersnatch-vrf.js";
 import { BandernsatchWasm } from "./bandersnatch-wasm.js";
 import type { SafroleSealState } from "./safrole-seal.js";

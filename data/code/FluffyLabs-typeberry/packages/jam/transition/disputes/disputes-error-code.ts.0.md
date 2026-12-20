@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes-error-code.ts#L1-L18
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes-error-code.ts#L1-L19
 title: packages/jam/transition/disputes/disputes-error-code.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 033deddd90c5cb8b1a507328ad8d84952e5c266d2d50632d6c68ec707e61b9df
+content_sha: 8b4c702d4e15861e592819777f527f9e0b8f6fc76d047df59b7d8149f4fcae85
 language: typescript
 ---
-`packages/jam/transition/disputes/disputes-error-code.ts` (lines 1–18)
+`packages/jam/transition/disputes/disputes-error-code.ts` (lines 1–19)
 
 ```typescript
 export enum DisputesErrorCode {
@@ -32,5 +32,6 @@ export enum DisputesErrorCode {
   BadSignature = "bad_signature",
   BadGuarantorKey = "bad_guarantor_key",
   BadAuditorKey = "bad_auditor_key",
+  BadVotesCount = "bad_votes_count",
 }
 ```

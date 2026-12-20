@@ -2,19 +2,44 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L350-L481
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L343-L474
 title: packages/jam/safrole/safrole.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 4
 chunk_total: 9
-content_sha: a5813663eec8f991a7b37768bc89e401d47e55ab43f056b54959020bff10ad27
+content_sha: 2ec17e6dc20cdfe5b0e9ae63bd57548083ea0cacd2226f2d6a95e42feb957ded
 language: typescript
 ---
-`packages/jam/safrole/safrole.test.ts` (lines 350–481)
+`packages/jam/safrole/safrole.test.ts` (lines 343–474)
 
 ```typescript
+    const entropy: EntropyHash = Bytes.zero(HASH_SIZE).asOpaque();
+    const extrinsic: TicketsExtrinsic = asKnownSize([
+      {
+        attempt: tryAsTicketAttempt(0),
+        signature: Bytes.fill(BANDERSNATCH_PROOF_BYTES, 1).asOpaque(),
+      },
+      {
+        attempt: tryAsTicketAttempt(0),
+        signature: Bytes.zero(BANDERSNATCH_PROOF_BYTES).asOpaque(),
+      },
+    ]);
+
+    const input = {
+      slot: timeslot,
+      entropy,
+      extrinsic,
+      punishSet,
+      epochMarker: null,
+      ticketsMarker: null,
+    };
+
+    const result = await safrole.transition(input);
+
+    assert.deepEqual(result.isError, true);
+    if (result.isError) {
       assert.deepEqual(result.error, SafroleErrorCode.BadTicketOrder);
     }
   });
@@ -122,29 +147,4 @@ language: typescript
         id: Bytes.fill(HASH_SIZE, 10),
       }),
       Ticket.create({
-        attempt: tryAsTicketAttempt(0),
-        id: Bytes.fill(HASH_SIZE, 4),
-      }),
-      Ticket.create({
-        attempt: tryAsTicketAttempt(0),
-        id: Bytes.fill(HASH_SIZE, 9),
-      }),
-      Ticket.create({
-        attempt: tryAsTicketAttempt(0),
-        id: Bytes.fill(HASH_SIZE, 5),
-      }),
-      Ticket.create({
-        attempt: tryAsTicketAttempt(0),
-        id: Bytes.fill(HASH_SIZE, 8),
-      }),
-      Ticket.create({
-        attempt: tryAsTicketAttempt(0),
-        id: Bytes.fill(HASH_SIZE, 6),
-      }),
-      Ticket.create({
-        attempt: tryAsTicketAttempt(0),
-        id: Bytes.fill(HASH_SIZE, 7),
-      }),
-    ]);
-
 ```

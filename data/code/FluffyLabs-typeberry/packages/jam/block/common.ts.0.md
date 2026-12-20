@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/common.ts#L1-L82
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/common.ts#L1-L96
 title: packages/jam/block/common.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
-chunk_total: 1
-content_sha: e3e65d1d735a1d4c1cdc66d5511c0d0468407c14c78e12593b102a3d23262f9c
+chunk_total: 2
+content_sha: 77cd9e658defe6378780c940d15e327731d0c8cc54715b1d0117c222f837feb5
 language: typescript
 ---
-`packages/jam/block/common.ts` (lines 1–82)
+`packages/jam/block/common.ts` (lines 1–96)
 
 ```typescript
 import type { Descriptor, SequenceView } from "@typeberry/codec";
@@ -20,7 +20,7 @@ import { asKnownSize, type KnownSizeArray } from "@typeberry/collections";
 import type { ChainSpec } from "@typeberry/config";
 import type { Blake2bHash, OpaqueHash } from "@typeberry/hash";
 import { tryAsU16, tryAsU32, tryAsU64, type U16, type U32, type U64 } from "@typeberry/numbers";
-import { asOpaqueType, check, type Opaque } from "@typeberry/utils";
+import { asOpaqueType, Compatibility, check, GpVersion, type Opaque } from "@typeberry/utils";
 import { codecKnownSizeArray, codecWithContext } from "./codec-utils.js";
 
 /**
@@ -77,8 +77,24 @@ export function tryAsPerValidator<T>(array: T[], spec: ChainSpec): PerValidator<
   `;
   return asKnownSize(array);
 }
+
+/**
+ * Codec for a sequence of per-validator items.
+ *
+ * Since GP 0.8.0 the validator sequences are bounded (length-prefixed),
+ * before that they were fixed-length.
+ *
+ * TODO [MaSi]: `PerValidator` still assumes `validatorsCount` entries.
+ */
 export const codecPerValidator = <T, V>(val: Descriptor<T, V>): Descriptor<PerValidator<T>, SequenceView<T, V>> =>
   codecWithContext((context) => {
+    if (Compatibility.isGreaterOrEqual(GpVersion.V0_8_0)) {
+      return codecKnownSizeArray(val, {
+        minLength: 0,
+        maxLength: context.validatorsCount,
+        typicalLength: context.validatorsCount,
+      });
+    }
     return codecKnownSizeArray(val, {
       fixedLength: context.validatorsCount,
     });
@@ -95,6 +111,4 @@ export function tryAsPerEpochBlock<T>(array: T[], spec: ChainSpec): PerEpochBloc
 }
 export const codecPerEpochBlock = <T, V>(val: Descriptor<T, V>): Descriptor<PerEpochBlock<T>, SequenceView<T, V>> =>
   codecWithContext((context) => {
-    return codecKnownSizeArray(val, { fixedLength: context.epochLength });
-  });
 ```

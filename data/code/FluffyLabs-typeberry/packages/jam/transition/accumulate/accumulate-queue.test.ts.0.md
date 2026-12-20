@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-queue.test.ts#L1-L98
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-queue.test.ts#L1-L99
 title: packages/jam/transition/accumulate/accumulate-queue.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 4
-content_sha: 882289967f1246a305cd3e72caad87928f1d8ffd98821576176b8fceef602d0d
+content_sha: 4a159d49841ee2ab74635e71de2b83f3f55cec7e09fa11ba25df44b838ee90f5
 language: typescript
 ---
-`packages/jam/transition/accumulate/accumulate-queue.test.ts` (lines 1–98)
+`packages/jam/transition/accumulate/accumulate-queue.test.ts` (lines 1–99)
 
 ```typescript
 import { describe, it } from "node:test";
@@ -51,9 +51,11 @@ describe("accumulate-queue", () => {
       authorizerHash: Bytes.zero(HASH_SIZE).asOpaque(),
       context: RefineContext.create({
         anchor: Bytes.zero(HASH_SIZE).asOpaque(),
+        anchorSlot: tryAsTimeSlot(0),
         beefyRoot: Bytes.zero(HASH_SIZE).asOpaque(),
         lookupAnchor: Bytes.zero(HASH_SIZE).asOpaque(),
         lookupAnchorSlot: tryAsTimeSlot(0),
+        lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
         prerequisites,
         stateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       }),
@@ -80,6 +82,7 @@ describe("accumulate-queue", () => {
       segmentRootLookup,
       workPackageSpec: WorkPackageSpec.create({
         erasureRoot: Bytes.zero(HASH_SIZE).asOpaque(),
+        erasureShards: tryAsU16(0),
         exportsCount: tryAsU16(0),
         exportsRoot: Bytes.zero(HASH_SIZE).asOpaque(),
         hash: workPackageHash,
@@ -111,6 +114,4 @@ describe("accumulate-queue", () => {
       return queue;
     };
 
-    const createAccumulateQueue = (
-      recentlyAccumulated: HashSet<WorkPackageHash>[] = createEmptyRecentlyAccumulated(),
 ```

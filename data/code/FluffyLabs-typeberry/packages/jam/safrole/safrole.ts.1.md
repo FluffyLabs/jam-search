@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.ts#L124-L226
 title: packages/jam/safrole/safrole.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
-chunk_total: 6
-content_sha: fdfdb66fd24e99bf3a60e960a5bf015ea10e44916228bcd9710454fc2de20553
+chunk_total: 7
+content_sha: 1ac77a69709f9f313e8325ae17eb18977198980cd3b1ad517035452966612bb2
 language: typescript
 ---
 `packages/jam/safrole/safrole.ts` (lines 124–226)
@@ -109,7 +109,7 @@ language: typescript
         const isOffender = postOffenders.has(validator.ed25519) !== false;
 
         /**
-         * Bandersnatch, ed25519 and bls keys of validators that belongs to offenders are replaced with null keys
+         * Keys of validators that belongs to offenders are replaced with null keys (including metadata)
          *
          * https://graypaper.fluffylabs.dev/#/5f542d7/0ea2000ea200
          */

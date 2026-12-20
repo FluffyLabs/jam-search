@@ -2,19 +2,26 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L374-L472
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L376-L476
 title: packages/jam/transition/disputes/disputes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 4
-chunk_total: 5
-content_sha: 25bb646f3e7812b89e7cb14829edac9ca7b3eac91d6337aacacda85f5200f608
+chunk_total: 6
+content_sha: 92ef5da9c4f1e62332207ae417eb202e88b85e86f8c9a8d963f8586c1ec0497f
 language: typescript
 ---
-`packages/jam/transition/disputes/disputes.ts` (lines 374–472)
+`packages/jam/transition/disputes/disputes.ts` (lines 376–476)
 
 ```typescript
+      wonkySet: SortedSet.fromTwoSortedCollections(this.state.disputesRecords.wonkySet, newItems.wonkySet),
+      punishSet: SortedSet.fromTwoSortedCollections(this.state.disputesRecords.punishSet, toAddToPunishSet),
+    });
+  }
+
+  private prepareSignaturesToVerification(disputes: DisputesExtrinsic): Result<VerificationInput, DisputesErrorCode> {
+    // Signature verification is heavy so we prepare data to verify it in the meantime,
     const signaturesToVerification: VerificationInput = { culprits: [], judgements: [], faults: [] };
     const currentEpoch = Math.floor(this.state.timeslot / this.chainSpec.epochLength);
 
@@ -109,9 +116,4 @@ language: typescript
       offendersMark,
       stateUpdate: {
         disputesRecords,
-        availabilityAssignment,
-      },
-    });
-  }
-}
 ```

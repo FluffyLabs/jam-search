@@ -2,19 +2,41 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L230-L355
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L226-L349
 title: packages/jam/safrole/safrole.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 3
 chunk_total: 9
-content_sha: 474e2471a8a3f24e9c9706cc03a777e3174585b58bea14f6481805d99852de10
+content_sha: c5b882ae9150825f9b82b48efa0008019ac2b3ee1bf88b429ae5177ad38c5a22
 language: typescript
 ---
-`packages/jam/safrole/safrole.test.ts` (lines 230–355)
+`packages/jam/safrole/safrole.test.ts` (lines 226–349)
 
 ```typescript
+      sealingKeySeries: fakeSealingKeys,
+      epochRoot: Bytes.zero(BANDERSNATCH_RING_ROOT_BYTES).asOpaque(),
+    };
+    const safrole = new Safrole(tinyChainSpec, blake2b, state, bwasm);
+    const timeslot = tryAsTimeSlot(2);
+    const entropy: EntropyHash = Bytes.zero(HASH_SIZE).asOpaque();
+    const extrinsic: TicketsExtrinsic = asKnownSize([
+      {
+        attempt: tryAsTicketAttempt(0),
+        signature: Bytes.zero(BANDERSNATCH_PROOF_BYTES).asOpaque(),
+      },
+    ]);
+
+    const input = {
+      slot: timeslot,
+      entropy,
+      extrinsic,
+      punishSet,
+      epochMarker: null,
+      ticketsMarker: null,
+    };
+
     const result = await safrole.transition(input);
 
     assert.deepEqual(result.isError, true);
@@ -117,28 +139,4 @@ language: typescript
         signature: Bytes.fill(BANDERSNATCH_PROOF_BYTES, 1).asOpaque(),
       },
       {
-        attempt: tryAsTicketAttempt(0),
-        signature: Bytes.zero(BANDERSNATCH_PROOF_BYTES).asOpaque(),
-      },
-    ]);
-
-    const input = {
-      slot: timeslot,
-      entropy,
-      extrinsic,
-      punishSet,
-      epochMarker: null,
-      ticketsMarker: null,
-    };
-
-    const result = await safrole.transition(input);
-
-    assert.deepEqual(result.isError, true);
-    if (result.isError) {
-      assert.deepEqual(result.error, SafroleErrorCode.BadTicketOrder);
-    }
-  });
-
-  it("should return correctly sequenced sealingKeySeries", async () => {
-    const punishSet = SortedSet.fromArray<Ed25519Key>(hashComparator);
 ```

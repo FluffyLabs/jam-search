@@ -2,25 +2,19 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/state/service.ts#L131-L231
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/state/service.ts#L122-L216
 title: packages/jam/state/service.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 2
-content_sha: 376ece9335d17552b2d254962c729559348490530771605013906581682d3dd4
+content_sha: 43e4f8eec62ecb6636c5719d24ee72fdd2eb5db4796772aade6f129575b53d80
 language: typescript
 ---
-`packages/jam/state/service.ts` (lines 131–231)
+`packages/jam/state/service.ts` (lines 122–216)
 
 ```typescript
-    /** `a_c`: Hash of the service code. */
-    public readonly codeHash: CodeHash,
-    /** `a_b`: Current account balance. */
-    public readonly balance: U64,
-    /** `a_g`: Minimal gas required to execute Accumulate entrypoint. */
-    public readonly accumulateMinGas: ServiceGas,
     /** `a_m`: Minimal gas required to execute On Transfer entrypoint. */
     public readonly onTransferMinGas: ServiceGas,
     /** `a_o`: Total number of octets in storage. */

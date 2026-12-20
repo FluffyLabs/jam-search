@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/.github/scripts/load-test-ref.sh#L1-L4
 title: .github/scripts/load-test-ref.sh
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: b34001123d1cc9db0700e76e994c4c29c300d836639db455e820a107361cb932

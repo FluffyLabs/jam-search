@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L111-L237
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/safrole/safrole.test.ts#L111-L230
 title: packages/jam/safrole/safrole.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
 chunk_total: 9
-content_sha: 430d8a943af9a2b87ae9274944f070ea9699314b343e894886b2ec9a721451da
+content_sha: 1835cba958568b5e71d50386239aa5407d59b51e3393b703516120092d9eea0e
 language: typescript
 ---
-`packages/jam/safrole/safrole.test.ts` (lines 111–237)
+`packages/jam/safrole/safrole.test.ts` (lines 111–230)
 
 ```typescript
     const timeslot = tryAsTimeSlot(0);
@@ -61,7 +61,25 @@ language: typescript
   });
 
   it("should return bad ticket attempt because of incorrect ticket attempt", async () => {
-    const state = { timeslot: 1 } as SafroleState;
+    const state: SafroleState = {
+      timeslot: tryAsTimeSlot(1),
+      entropy: FixedSizeArray.new(
+        [
+          Bytes.zero(HASH_SIZE).asOpaque(),
+          Bytes.zero(HASH_SIZE).asOpaque(),
+          Bytes.zero(HASH_SIZE).asOpaque(),
+          Bytes.zero(HASH_SIZE).asOpaque(),
+        ],
+        4,
+      ),
+      previousValidatorData: validators,
+      currentValidatorData: validators,
+      designatedValidatorData: validators,
+      nextValidatorData: validators,
+      ticketsAccumulator: asKnownSize([]),
+      sealingKeySeries: fakeSealingKeys,
+      epochRoot: Bytes.zero(BANDERSNATCH_RING_ROOT_BYTES).asOpaque(),
+    };
     const punishSet = SortedSet.fromArray<Ed25519Key>(hashComparator);
     const safrole = new Safrole(tinyChainSpec, blake2b, state, bwasm);
     const timeslot = tryAsTimeSlot(2);
@@ -117,29 +135,4 @@ language: typescript
     };
     const safrole = new Safrole(tinyChainSpec, blake2b, state, bwasm);
     const timeslot = tryAsTimeSlot(2);
-    const entropy: EntropyHash = Bytes.zero(HASH_SIZE).asOpaque();
-    const extrinsic: TicketsExtrinsic = asKnownSize([
-      {
-        attempt: tryAsTicketAttempt(0),
-        signature: Bytes.zero(BANDERSNATCH_PROOF_BYTES).asOpaque(),
-      },
-    ]);
-
-    const input = {
-      slot: timeslot,
-      entropy,
-      extrinsic,
-      punishSet,
-      epochMarker: null,
-      ticketsMarker: null,
-    };
-
-    const result = await safrole.transition(input);
-
-    assert.deepEqual(result.isError, true);
-    if (result.isError) {
-      assert.deepEqual(result.error, SafroleErrorCode.BadTicketProof);
-    }
-  });
-
 ```

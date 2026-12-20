@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/test.utils.ts#L1-L107
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/test.utils.ts#L1-L106
 title: packages/jam/transition/reports/test.utils.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 4
-content_sha: d2795a753ec03c9dc966eefe2e8993373583fd440d2c037b0a8f9be67810f04c
+content_sha: a6fcbd81a806e854f2a5ef37f55b7700e2878df921af57e82628cdf84a82d7fc
 language: typescript
 ---
-`packages/jam/transition/reports/test.utils.ts` (lines 1–107)
+`packages/jam/transition/reports/test.utils.ts` (lines 1–106)
 
 ```typescript
 import {
@@ -97,10 +97,12 @@ export function newWorkReport({
   const report = Decoder.decodeObject(WorkReport.Codec, source, tinyChainSpec);
   const context = RefineContext.create({
     anchor: anchorBlock !== undefined ? anchorBlock.asOpaque() : report.context.anchor,
+    anchorSlot: report.context.anchorSlot,
     stateRoot: stateRoot !== undefined ? stateRoot.asOpaque() : report.context.stateRoot,
     beefyRoot: beefyRoot !== undefined ? beefyRoot.asOpaque() : report.context.beefyRoot,
     lookupAnchor: lookupAnchor !== undefined ? lookupAnchor.asOpaque() : report.context.lookupAnchor,
     lookupAnchorSlot: lookupAnchorSlot ?? report.context.lookupAnchorSlot,
+    lookupAnchorStateRoot: report.context.lookupAnchorStateRoot,
     prerequisites: prerequisites !== undefined ? prerequisites.map((x) => x.asOpaque()) : report.context.prerequisites,
   });
   return WorkReport.create({
@@ -119,7 +121,4 @@ export function newWorkReport({
           gas: x.gas,
           result: resultSize !== undefined ? WorkExecResult.ok(Bytes.fill(resultSize, 0)) : x.result,
           load: WorkRefineLoad.create({
-            gasUsed: tryAsServiceGas(5),
-            importedSegments: tryAsU32(0),
-            exportedSegments: tryAsU32(0),
 ```

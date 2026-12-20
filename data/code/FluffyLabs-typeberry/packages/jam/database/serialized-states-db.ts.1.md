@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/database/serialized-states-db.ts#L89-L130
 title: packages/jam/database/serialized-states-db.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 2
 content_sha: d08c07cc52f683c82507bb7a65e62f449435c4cf566ced276e0751c117a99d61

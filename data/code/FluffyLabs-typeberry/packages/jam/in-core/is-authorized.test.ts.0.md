@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/is-authorized.test.ts#L1-L97
 title: packages/jam/in-core/is-authorized.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 3
-content_sha: 2617653779f392d95b0a5394ad169e50c97f1030c62c4911e66a67b029ece350
+content_sha: 6ed2543b425aa163f77f1a0f1a7b30e47b94e7cbf6191e28e6ba020e7abf7d0f
 language: typescript
 ---
 `packages/jam/in-core/is-authorized.test.ts` (lines 1–97)
@@ -58,10 +58,12 @@ function buildPackage(authCodeHash: CodeHash, authToken: BytesBlob, authConfigur
     authConfiguration,
     context: RefineContext.create({
       anchor: Bytes.zero(HASH_SIZE).asOpaque(),
+      anchorSlot: tryAsTimeSlot(0),
       stateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       beefyRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       lookupAnchor: Bytes.zero(HASH_SIZE).asOpaque(),
       lookupAnchorSlot: tryAsTimeSlot(16),
+      lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       prerequisites: [],
     }),
     items: FixedSizeArray.new(items, tryAsWorkItemsCount(1)),
@@ -110,6 +112,4 @@ describe("IsAuthorized", () => {
     return blake2b.hashBytes(AUTHORIZER_PVM).asOpaque<CodeHash>();
   }
 
-  function createStateWithService(codeHash: OpaqueHash, code: BytesBlob) {
-    return InMemoryState.partial(spec, {
 ```

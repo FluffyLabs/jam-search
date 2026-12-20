@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/is-authorized.test.ts#L173-L205
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/is-authorized.test.ts#L175-L207
 title: packages/jam/in-core/is-authorized.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
 chunk_total: 3
 content_sha: e652006eb6a707638f72367bcdebdd41a4d18ce7826d531c680a2f866f150a66
 language: typescript
 ---
-`packages/jam/in-core/is-authorized.test.ts` (lines 173–205)
+`packages/jam/in-core/is-authorized.test.ts` (lines 175–207)
 
 ```typescript
   it("should fail when auth code preimage is missing", async () => {

@@ -2,19 +2,23 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-queue.test.ts#L92-L172
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-queue.test.ts#L91-L170
 title: packages/jam/transition/accumulate/accumulate-queue.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 4
-content_sha: 349aac71126c40f204efe687d0bb1e0bd851f07ed7e86f407a703bdf5b22e241
+content_sha: 13e12023a9dd5353922cd781401ccfa5691e33f22df1b010339d080058fe2de1
 language: typescript
 ---
-`packages/jam/transition/accumulate/accumulate-queue.test.ts` (lines 92–172)
+`packages/jam/transition/accumulate/accumulate-queue.test.ts` (lines 91–170)
 
 ```typescript
+      return queue;
+    };
+
+    const createEmptyAccumulationQueue = (): NotYetAccumulatedReport[][] => {
       const queue = new Array(tinyChainSpec.epochLength);
       queue.fill([]);
       return queue;
@@ -90,10 +94,5 @@ language: typescript
         const expectedResult = reportsWithSegments.map((report) =>
           NotYetAccumulatedReport.create({ report, dependencies: asKnownSize(segmentHashes) }),
         );
-
-        const result = accumulationQueue.getWorkReportsToAccumulateLater(reports);
-
-        deepEqual(result, expectedResult);
-      });
 
 ```

@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate.ts#L609-L654
 title: packages/jam/transition/accumulate/accumulate.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 6
 chunk_total: 7
 content_sha: ef148cd9dbf72cf74836fac5ceb78d0c82fe6e60881eac420c3197ec1c234e3a

@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/anan-as/blob/main/assembly/instructions.ts#L1-L116'
 title: assembly/instructions.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 0
 chunk_total: 4
 content_sha: 3437eeb6ec7cbb8e5e5ca7f44a5f30988df4e698fb221e79220b6b8f65f54c11

@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/state-json/dump.example.json#L277-L308
 title: packages/jam/state-json/dump.example.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 6
 chunk_total: 12
 content_sha: 0978afb5aa6e50472e7d84c7d49a3cd82b2e362359b13ad0a1cf942e6730c613

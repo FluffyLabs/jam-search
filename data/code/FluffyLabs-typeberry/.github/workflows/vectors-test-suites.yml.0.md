@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/vectors-test-suites.yml#L1-L121
+  https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/vectors-test-suites.yml#L1-L117
 title: .github/workflows/vectors-test-suites.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 5fe7331a6faaed8579ce76ed54491f8543fa2d6fff1d9202f2ac92b21a13600f
+content_sha: 59a87bbf647f6f9789aa999efba9cf322c919676a310a6d3ac30f396abe0fb0d
 language: yaml
 ---
-`.github/workflows/vectors-test-suites.yml` (lines 1–121)
+`.github/workflows/vectors-test-suites.yml` (lines 1–117)
 
 ```yaml
 name: VECTORS - test suites
@@ -70,6 +70,12 @@ jobs:
             output: javajam-071.txt
             artifact_name: javajam-071-results
             submodule: javajam_071
+          - display_name: jam-conformance-test-vectors-0.8.0
+            gp_version: 0.8.0
+            script: jam-conformance-test-vectors-080.ts
+            output: jam-conformance-test-vectors-080.txt
+            artifact_name: jam-conformance-test-vectors-080-results
+            submodule: jam-conformance-test-vectors_080
           # Vectors committed in-repo under `test-vectors-local/` (no external submodule).
           - display_name: local-0.7.2
             gp_version: 0.7.2
@@ -126,14 +132,4 @@ jobs:
     steps:
       - name: Delete previous error comment
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        uses: thollander/actions-comment-pull-request@v3
-        with:
-          mode: delete
-          comment-tag: test-vectors-errors
-
-      - name: Download all failure artifacts
-        if: ${{ needs.test-vectors.result == 'failure' }}
-        uses: actions/download-artifact@v8
-        with:
-          path: artifacts
 ```

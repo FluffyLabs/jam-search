@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/bin/test-runner/package.json#L1-L50
+  https://github.com/FluffyLabs/typeberry/blob/main/bin/test-runner/package.json#L1-L51
 title: bin/test-runner/package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 735d6920a623f1865a1e27f8ba1a5f12a08fdcc129ee94cd6a33a93b90863954
+content_sha: c53a02bdacaef04fd163ca8b8b2c0f4640159c3651d331cb81b53c93c3d5a375
 language: json
 ---
-`bin/test-runner/package.json` (lines 1–50)
+`bin/test-runner/package.json` (lines 1–51)
 
 ```json
 {
@@ -55,6 +55,7 @@ language: json
     "w3f:0.7.2": "GP_VERSION=0.7.2 tsx ./w3f-072.ts",
     "w3f-davxy:0.7.1": "GP_VERSION=0.7.1 tsx ./w3f-davxy-071.ts",
     "w3f-davxy:0.7.2": "GP_VERSION=0.7.2 tsx ./w3f-davxy-072.ts",
+    "jam-conformance-test-vectors:0.8.0": "GP_VERSION=0.8.0 tsx ./jam-conformance-test-vectors-080.ts",
     "jam-conformance:0.7.1": "GP_VERSION=0.7.1 tsx ./jam-conformance-071.ts",
     "jam-conformance:0.7.2": "GP_VERSION=0.7.2 tsx ./jam-conformance-072.ts",
     "javajam:0.7.1": "GP_VERSION=0.7.1 tsx ./javajam-071.ts",

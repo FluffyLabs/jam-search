@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate.test.ts#L335-L427
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate.test.ts#L335-L430
 title: packages/jam/transition/accumulate/accumulate.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 4
 chunk_total: 13
-content_sha: 371f1b449fa1a0d7d76cd59606a8512247e22deafd197388ec9f259367b9830f
+content_sha: b73bc96ee2bed823c135118cf6488c628c0f92d8e3011b921fbd3a66d8df93f4
 language: typescript
 ---
-`packages/jam/transition/accumulate/accumulate.test.ts` (lines 335–427)
+`packages/jam/transition/accumulate/accumulate.test.ts` (lines 335–430)
 
 ```typescript
   return services;
@@ -60,9 +60,11 @@ const createWorkReport = (
     authorizerHash: Bytes.zero(HASH_SIZE).asOpaque(),
     context: RefineContext.create({
       anchor: Bytes.zero(HASH_SIZE).asOpaque(),
+      anchorSlot: tryAsTimeSlot(0),
       beefyRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       lookupAnchor: Bytes.zero(HASH_SIZE).asOpaque(),
       lookupAnchorSlot: tryAsTimeSlot(0),
+      lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       prerequisites,
       stateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
     }),
@@ -89,6 +91,7 @@ const createWorkReport = (
     segmentRootLookup: [],
     workPackageSpec: WorkPackageSpec.create({
       erasureRoot: Bytes.zero(HASH_SIZE).asOpaque(),
+      erasureShards: tryAsU16(0),
       exportsCount: tryAsU16(0),
       exportsRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       hash: workPackageHash,

@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/assurances.test.ts#L218-L340
 title: packages/jam/transition/assurances.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
 chunk_total: 4
 content_sha: 88b3f506405e8ffeb6c8bef5772bf74a4b6297d8a6f0061f121a459ca6e27ddc

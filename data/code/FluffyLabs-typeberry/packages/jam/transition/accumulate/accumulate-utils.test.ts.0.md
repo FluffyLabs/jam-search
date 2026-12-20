@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-utils.test.ts#L1-L99
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-utils.test.ts#L1-L98
 title: packages/jam/transition/accumulate/accumulate-utils.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: a46e83ebd6ef76e8d31e749d4c24f4aa978f32fe6bcbe625a8d8cda595f09575
+content_sha: f7c6edd8edc622361d31f800cc3c5a9e4d5004f696af4c124015aee764dda665
 language: typescript
 ---
-`packages/jam/transition/accumulate/accumulate-utils.test.ts` (lines 1–99)
+`packages/jam/transition/accumulate/accumulate-utils.test.ts` (lines 1–98)
 
 ```typescript
 import assert from "node:assert";
@@ -58,9 +58,11 @@ describe("accumulate-utils", () => {
         authorizerHash: Bytes.zero(HASH_SIZE).asOpaque(),
         context: RefineContext.create({
           anchor: Bytes.zero(HASH_SIZE).asOpaque(),
+          anchorSlot: tryAsTimeSlot(0),
           beefyRoot: Bytes.zero(HASH_SIZE).asOpaque(),
           lookupAnchor: Bytes.zero(HASH_SIZE).asOpaque(),
           lookupAnchorSlot: tryAsTimeSlot(0),
+          lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
           prerequisites: [],
           stateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
         }),
@@ -87,6 +89,7 @@ describe("accumulate-utils", () => {
         segmentRootLookup: [],
         workPackageSpec: WorkPackageSpec.create({
           erasureRoot: Bytes.zero(HASH_SIZE).asOpaque(),
+          erasureShards: tryAsU16(0),
           exportsCount: tryAsU16(0),
           exportsRoot: Bytes.zero(HASH_SIZE).asOpaque(),
           hash: workPackageHash,
@@ -110,8 +113,4 @@ describe("accumulate-utils", () => {
       const serviceId = tryAsServiceId(5);
       const entropy: EntropyHash = Bytes.fill(HASH_SIZE, 4).asOpaque();
       const timeslot = tryAsTimeSlot(6);
-      const expectedServiceId = tryAsServiceId(2596254713);
-
-      const result = generateNextServiceId({ serviceId, entropy, timeslot }, tinyChainSpec, blake2b);
-
 ```

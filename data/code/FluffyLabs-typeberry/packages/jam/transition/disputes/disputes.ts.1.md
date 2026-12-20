@@ -2,19 +2,20 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L99-L192
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L98-L188
 title: packages/jam/transition/disputes/disputes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
-chunk_total: 5
-content_sha: 8996709f5254c9132de0dda4bd4ec14ebee6436a1e60f64948bfcef9fda6de34
+chunk_total: 6
+content_sha: 05d46baac35863ace01be6533fbffdb5997f546121f44288503acf2d0a402d86
 language: typescript
 ---
-`packages/jam/transition/disputes/disputes.ts` (lines 99–192)
+`packages/jam/transition/disputes/disputes.ts` (lines 98–188)
 
 ```typescript
+    // https://graypaper.fluffylabs.dev/#/579bd12/12c50112c601
     if (!isUniqueSortedBy(disputes.faults, "key")) {
       return Result.error(DisputesErrorCode.FaultsNotSortedUnique, () => "Faults are not uniquely sorted by key");
     }
@@ -103,10 +104,6 @@ language: typescript
       }
 
       const k = votesEpoch === currentEpoch ? this.state.currentValidatorData : this.state.previousValidatorData;
-      for (const { index } of votes) {
-        const key = k[index]?.ed25519;
 
-        // no particular GP fragment but I think we don't believe in ghosts
-        if (key === undefined) {
-          return Result.error(
+      // NOTE: before GP 0.8.0 the number of votes was guaranteed by the codec (fixed-length).
 ```

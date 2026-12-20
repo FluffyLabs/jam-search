@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/is-authorized-fetch.test.ts#L1-L82
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/is-authorized-fetch.test.ts#L1-L83
 title: packages/jam/in-core/externalities/is-authorized-fetch.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 13a2b0c5f912895627dd974cc866e7cfb65869510e7d2cd4fb5ad1c71201078b
+content_sha: 04d7d49c1ef597e3efd998f3378f6f2cfceaa62a83bd9717d5bc67d1d20f085a
 language: typescript
 ---
-`packages/jam/in-core/externalities/is-authorized-fetch.test.ts` (lines 1–82)
+`packages/jam/in-core/externalities/is-authorized-fetch.test.ts` (lines 1–83)
 
 ```typescript
 import assert from "node:assert";
@@ -57,10 +57,12 @@ function buildPackage(items: WorkItem[] = [buildWorkItem({})]) {
     authConfiguration: BytesBlob.blobFrom(new Uint8Array([4, 5, 6, 7])),
     context: RefineContext.create({
       anchor: Bytes.fill(HASH_SIZE, 1).asOpaque(),
+      anchorSlot: tryAsTimeSlot(0),
       stateRoot: Bytes.fill(HASH_SIZE, 2).asOpaque(),
       beefyRoot: Bytes.fill(HASH_SIZE, 3).asOpaque(),
       lookupAnchor: Bytes.fill(HASH_SIZE, 4).asOpaque(),
       lookupAnchorSlot: tryAsTimeSlot(16),
+      lookupAnchorStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
       prerequisites: [],
     }),
     items: FixedSizeArray.new(items, tryAsWorkItemsCount(items.length)),
@@ -96,5 +98,4 @@ describe("IsAuthorizedFetchExternalities", () => {
   });
 
   it("returns concatenated work item summaries with 62 bytes per item", () => {
-    const items = [buildWorkItem({ service: 1 }), buildWorkItem({ service: 2, payloadLen: 5 })];
 ```

@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/rpc/test/e2e.ts#L93-L199
 title: packages/jam/rpc/test/e2e.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 4
 content_sha: 2e4e372076bbd102a22319f735606231ea1bbdb149e32a661f977a40ccc07948

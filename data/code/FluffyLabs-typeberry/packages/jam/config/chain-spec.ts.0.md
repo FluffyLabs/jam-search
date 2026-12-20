@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/config/chain-spec.ts#L1-L106
 title: packages/jam/config/chain-spec.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 3dc0337a706f22336289321e286af4f18388d9af3dfc54444c3c136e6f950ff4
+content_sha: 8239f2cfae74ce70fa40c68ed2b0f9a83e37bdbc9d6ef7dd406685e23bedbbe5
 language: typescript
 ---
 `packages/jam/config/chain-spec.ts` (lines 1–106)
@@ -111,7 +111,7 @@ export class ChainSpec extends WithDebug {
     this.name = data.name;
     this.validatorsCount = data.validatorsCount;
     this.thirdOfValidators = tryAsU16(Math.floor(data.validatorsCount / 3));
-    this.validatorsSuperMajority = tryAsU16(Math.floor(data.validatorsCount / 3) * 2 + 1);
+    this.validatorsSuperMajority = tryAsU16(Math.floor((2 * data.validatorsCount) / 3) + 1);
     this.coresCount = data.coresCount;
     this.slotDuration = data.slotDuration;
     this.epochLength = data.epochLength;

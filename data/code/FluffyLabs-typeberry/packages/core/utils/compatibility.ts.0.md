@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/compatibility.ts#L1-L104
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/compatibility.ts#L1-L106
 title: packages/core/utils/compatibility.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 69a2626e8db35c83c4e2a51d836db5587a9acf2825db26f9e52a9af2c78d12bd
+content_sha: d9fbbc3dc6852a01103350909deb4c7ab689cf3a47c7ee049cf23cf9eab81f71
 language: typescript
 ---
-`packages/core/utils/compatibility.ts` (lines 1–104)
+`packages/core/utils/compatibility.ts` (lines 1–106)
 
 ```typescript
 import { env } from "./env.js";
@@ -20,6 +20,8 @@ import { env } from "./env.js";
 export enum GpVersion {
   V0_7_1 = "0.7.1",
   V0_7_2 = "0.7.2",
+  V0_8_0 = "0.8.0",
+  V0_8_1 = "0.8.1",
 }
 
 export enum TestSuite {
@@ -27,7 +29,7 @@ export enum TestSuite {
 }
 
 // NOTE: Also acts as a supported versions
-const ALL_VERSIONS_IN_ORDER = [GpVersion.V0_7_1, GpVersion.V0_7_2];
+const ALL_VERSIONS_IN_ORDER = [GpVersion.V0_7_1, GpVersion.V0_7_2, GpVersion.V0_8_0, GpVersion.V0_8_1];
 
 export const DEFAULT_SUITE = TestSuite.W3F_DAVXY;
 export const DEFAULT_VERSION = GpVersion.V0_7_2;

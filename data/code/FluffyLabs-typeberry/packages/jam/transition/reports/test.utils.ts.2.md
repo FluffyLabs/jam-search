@@ -2,19 +2,20 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/test.utils.ts#L214-L321
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/reports/test.utils.ts#L215-L321
 title: packages/jam/transition/reports/test.utils.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 2
 chunk_total: 4
-content_sha: 8dfd418e073f5637328ee4aa5521ae9e3018ff9dca13acf3711b770788803f41
+content_sha: 620ed5861fae88e9c52bfa9a6d957c99ac84183ab55562fcc67a31158d09379b
 language: typescript
 ---
-`packages/jam/transition/reports/test.utils.ts` (lines 214–321)
+`packages/jam/transition/reports/test.utils.ts` (lines 215–321)
 
 ```typescript
+          postStateRoot: Bytes.zero(HASH_SIZE).asOpaque(),
           reported: reportedInRecentBlocks,
         },
         {
@@ -121,6 +122,4 @@ export const initialValidators = (): ValidatorData[] =>
     },
     {
       bandersnatch: "0xf16e5352840afb47e206b5c89f560f2611835855cf2e6ebad1acc9520a72591d",
-      ed25519: "0x837ce344bc9defceb0d7de7e9e9925096768b7adb4dad932e532eb6551e0ea02",
-    },
 ```

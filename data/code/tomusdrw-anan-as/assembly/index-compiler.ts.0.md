@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/anan-as/blob/main/assembly/index-compiler.ts#L1-L120
 title: assembly/index-compiler.ts
 site: github.com/tomusdrw/anan-as
-created_at: '2026-12-07T08:00:22Z'
-last_modified: '2026-12-07T08:00:22Z'
+created_at: '2026-12-17T05:28:12Z'
+last_modified: '2026-12-17T05:28:12Z'
 chunk_index: 0
 chunk_total: 3
 content_sha: 2c009fc3a18a29d4646ddfb78d85bd2c39a3a43865bfd959945ae646b920ec0e

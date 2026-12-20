@@ -2,23 +2,25 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/disputes.ts#L102-L179
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/disputes.ts#L102-L181
 title: packages/jam/block/disputes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-05T16:08:01Z'
-last_modified: '2026-12-05T16:08:01Z'
+created_at: '2026-12-16T23:30:22Z'
+last_modified: '2026-12-16T23:30:22Z'
 chunk_index: 1
 chunk_total: 2
-content_sha: c6c1db9f3196ca3d723fe15e915485c463d1b23e56f06bdb9442c6171ad8fbf0
+content_sha: 2db6ebc0aa03eb106f66e3dbc4c04b63886f2d7cb671c1116221e613bcba924f
 language: typescript
 ---
-`packages/jam/block/disputes.ts` (lines 102–179)
+`packages/jam/block/disputes.ts` (lines 102–181)
 
 ```typescript
     votes: codecWithContext((context) => {
-      return codec
-        .readonlyArray(codec.sequenceFixLen(Judgement.Codec, context.validatorsSuperMajority))
-        .convert<Verdict["votes"]>(seeThrough, asKnownSize);
+      // NOTE: since GP 0.8.0 votes are a bounded sequence, before it was fixed-length.
+      const votes = Compatibility.isGreaterOrEqual(GpVersion.V0_8_0)
+        ? codec.sequenceVarLen(Judgement.Codec, { minLength: 0, maxLength: context.validatorsSuperMajority })
+        : codec.sequenceFixLen(Judgement.Codec, context.validatorsSuperMajority);
+      return codec.readonlyArray(votes).convert<Verdict["votes"]>(seeThrough, asKnownSize);
     }),
   });
 
