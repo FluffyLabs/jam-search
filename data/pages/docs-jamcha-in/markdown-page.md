@@ -3,7 +3,7 @@ type: page
 url: 'https://docs.jamcha.in/markdown-page'
 title: Markdown page example | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-22T03:01:36.591Z'
-last_modified: '2026-12-22T03:01:36.591Z'
+created_at: '2026-12-25T03:02:18.414Z'
+last_modified: '2026-12-25T03:02:18.414Z'
 ---
 You don't need React to write simple standalone pages.

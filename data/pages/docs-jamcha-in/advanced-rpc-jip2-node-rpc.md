@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/advanced/rpc/jip2-node-rpc'
 title: 'JIP-2: Node RPC | JAM Docs'
 site: docs.jamcha.in
-created_at: '2026-12-22T03:01:38.658Z'
-last_modified: '2026-12-22T03:01:38.658Z'
+created_at: '2026-12-25T03:02:20.643Z'
+last_modified: '2026-12-25T03:02:20.643Z'
 ---
 (fetched from [here](https://github.com/polkadot-fellows/JIPs/blob/main/JIP-2.md) on 2026-11-16)
 

@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/basics/genesis-config'
 title: Genesis Config | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-22T03:01:42.538Z'
-last_modified: '2026-12-22T03:01:42.538Z'
+created_at: '2026-12-25T03:02:24.673Z'
+last_modified: '2026-12-25T03:02:24.673Z'
 ---
 The genesis config provides the initial values that are needed by all nodes to start the JAM chain. Each field is explained below.
 
