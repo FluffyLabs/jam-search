@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/disputes/disputes.ts#L376-L476
 title: packages/jam/transition/disputes/disputes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 4
 chunk_total: 6
 content_sha: 92ef5da9c4f1e62332207ae417eb202e88b85e86f8c9a8d963f8586c1ec0497f

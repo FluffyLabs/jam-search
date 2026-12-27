@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/rpc/test/e2e.ts#L189-L334
 title: packages/jam/rpc/test/e2e.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 2
 chunk_total: 4
-content_sha: 02ec9daa1ae39b1cda798fa86bfca404553202e29b7fe7d5173961ec0ed35c43
+content_sha: 00a4e9fd970f8f5b56bece5476e4340f9323227cfe3bd77a3bec168443eedb0e
 language: typescript
 ---
 `packages/jam/rpc/test/e2e.ts` (lines 189–334)
@@ -60,7 +60,7 @@ language: typescript
 
     assert.deepStrictEqual(JSON.parse(message), {
       jsonrpc: "2.0",
-      error: { code: -32602, message: "Invalid params:\n[] Too big: expected array to have <1 items" },
+      error: { code: -32602, message: "Invalid params:\n[] Too big: expected array to have <=1 items" },
       id: 1,
     });
   });
@@ -110,7 +110,7 @@ language: typescript
 
     assert.deepStrictEqual(JSON.parse(message), {
       jsonrpc: "2.0",
-      error: { code: -32602, message: "Invalid params:\n[0] Invalid input: expected string, received undefined" },
+      error: { code: -32602, message: "Invalid params:\n[] Too small: expected array to have >=1 items" },
       id: 1,
     });
   });
@@ -136,7 +136,7 @@ language: typescript
 
     assert.deepStrictEqual(JSON.parse(message), {
       jsonrpc: "2.0",
-      error: { code: -32602, message: "Invalid params:\n[1] Invalid input: expected number, received undefined" },
+      error: { code: -32602, message: "Invalid params:\n[] Too small: expected array to have >=2 items" },
       id: 1,
     });
   });

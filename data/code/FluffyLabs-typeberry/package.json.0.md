@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/package.json#L1-L107'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/package.json#L1-L106'
 title: package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 3d61e2808a71248085eaeb0a6ee2a332450a1961b1c5676cb66b5736978155e6
+content_sha: 03ae4034c7a84f5e9e08142c5ba34e2e3ee42efb8f9313340f95a11ea3fd5aed
 language: json
 ---
-`package.json` (lines 1–107)
+`package.json` (lines 1–106)
 
 ```json
 {
@@ -63,6 +63,7 @@ language: json
     "packages/jam/jam-host-calls",
     "packages/jam/jamnp-s",
     "packages/jam/merkleization",
+    "packages/jam/networking-offline",
     "packages/jam/node",
     "packages/jam/rpc",
     "packages/jam/rpc-client",
@@ -85,7 +86,7 @@ language: json
   ],
   "engines": {
     "node": ">=26",
-    "npm": ">=10"
+    "npm": ">=11"
   },
   "scripts": {
     "build": "tsc",
@@ -106,19 +107,17 @@ language: json
   "license": "MPL-2.0",
   "type": "module",
   "devDependencies": {
-    "@biomejs/biome": "^2.3.4",
-    "@eslint/js": "^9.39.1",
-    "@tsconfig/node24": "^24.0.4",
-    "@types/eslint__js": "^8.42.3",
-    "eslint": "^9.39.1",
-    "eslint-plugin-import": "^2.32.0",
-    "tsx": "^4.20.6",
-    "typedoc-github-theme": "^0.3.1",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.46.4"
+    "@biomejs/biome": "^2.6.11",
+    "@tsconfig/node26": "^26.0.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-import-x": "^4.20.1",
+    "tsx": "^4.23.16",
+    "typedoc-github-theme": "^0.4.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
   },
   "dependencies": {
-    "rollup": "^4.53.2"
+    "rollup": "^4.71.0"
   }
 }
 ```

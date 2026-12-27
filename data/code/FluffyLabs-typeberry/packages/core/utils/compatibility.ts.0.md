@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/compatibility.ts#L1-L106
 title: packages/core/utils/compatibility.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: d9fbbc3dc6852a01103350909deb4c7ab689cf3a47c7ee049cf23cf9eab81f71

@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/core/bytes/bytes.ts#L132-L246
 title: packages/core/bytes/bytes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: eb45f161b9b4725679d72a8d77c0cb67bd7fdc05c346e1e9359cf7da10c50081
+content_sha: 11bbc480270cb0345028f5fc92549b50802a8ceca6139a7fa6229df48eede423
 language: typescript
 ---
 `packages/core/bytes/bytes.ts` (lines 132–246)
@@ -30,7 +30,7 @@ language: typescript
     const buffer = new ArrayBuffer(len / 2);
     const bytes = new Uint8Array(buffer);
     for (let i = 0; i < len - 1; i += 2) {
-      const c = v.substring(i, i + 2);
+      const c = v.slice(i, i + 2);
       bytes[i / 2] = byteFromString(c);
     }
 
@@ -42,7 +42,7 @@ language: typescript
     if (!v.startsWith("0x")) {
       throw new Error(`Missing 0x prefix: ${v}.`);
     }
-    return BytesBlob.parseBlobNoPrefix(v.substring(2));
+    return BytesBlob.parseBlobNoPrefix(v.slice(2));
   }
 
   /**

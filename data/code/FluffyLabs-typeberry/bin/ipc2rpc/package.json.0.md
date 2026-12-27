@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/bin/ipc2rpc/package.json#L1-L24
 title: bin/ipc2rpc/package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: d5d6da6fa630f2a82c22daf9386e790999798e35bc6032538c864e7cc3196008
+content_sha: c494dab896d70283f4bd773e500169b50d77ee8d3c5073ed3e15fa7ef801c140
 language: json
 ---
 `bin/ipc2rpc/package.json` (lines 1–24)
@@ -29,7 +29,7 @@ language: json
     "@typeberry/jamnp-s": "*",
     "@typeberry/logger": "*",
     "@typeberry/networking": "*",
-    "json-rpc-2.0": "1.7.0"
+    "json-rpc-2.0": "1.8.1"
   },
   "scripts": {
     "start": "tsx index.ts",

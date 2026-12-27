@@ -2,19 +2,50 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/scripts/build-lib.ts#L327-L436
+  https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/scripts/build-lib.ts#L320-L441
 title: bin/lib/scripts/build-lib.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 3
 chunk_total: 5
-content_sha: 845f01cdc2f1f1d10583fd3e16213833f86fcb8711d7bb32080b4608686dd7d6
+content_sha: b12ec7d7ad9b8850c0d0d9a3d263b0f5f75f9f031ac9a5dda764472446d36e1f
 language: typescript
 ---
-`bin/lib/scripts/build-lib.ts` (lines 327–436)
+`bin/lib/scripts/build-lib.ts` (lines 320–441)
 
 ```typescript
+ * internal package resolution.
+ *
+ * @param packageMap - Map of package names to their workspace paths
+ *
+ * @example
+ * // Input exports (from bin/lib/package.json):
+ * {
+ *   "./bytes": "./exports/bytes.js"
+ * }
+ *
+ * // Output exports (in dist/lib/package.json):
+ * {
+ *   "./bytes": {
+ *     "types": "./bin/lib/exports/bytes.d.ts",
+ *     "default": "./bin/lib/exports/bytes.js"
+ *   }
+ * }
+ *
+ * // Output imports:
+ * {
+ *   "imports": {
+ *     "#@typeberry/bytes": "./packages/core/bytes/index.js",
+ *     "#@typeberry/bytes/*": "./packages/core/bytes/*",
+ *     ...
+ *   }
+ * }
+ */
+function createDistPackageJson(packageMap: Record<string, string>): void {
+  const sourcePackageJsonPath = path.join(ROOT_DIR, "bin/lib/package.json");
+  const targetPackageJsonPath = path.join(DIST_DIR, "package.json");
+
   const sourcePackageJson = JSON.parse(fs.readFileSync(sourcePackageJsonPath, "utf-8"));
 
   // Filter out workspace dependencies
@@ -106,23 +137,4 @@ function copyDistributionFiles(): void {
   }
 }
 
-// ============================================================================
-// Main Execution
-// ============================================================================
-//
-// This script runs after TypeScript compilation (tsc) to post-process the
-// output and create a distributable package.
-//
-// Prerequisites:
-// - TypeScript must have already compiled the project to dist/lib/
-// - The workspace must be properly configured in the root package.json
-//
-// Process:
-// 1. Discover all workspace packages by reading package.json files
-// 2. Rewrite all workspace package imports to #<package-name>/* in .js and .d.ts files
-// 3. Create a distribution package.json with "imports" field for resolution
-// 4. Copy README.md and .npmignore for npm publishing
-
-console.log("Building package map from workspace configuration...");
-const packageMap = buildPackageMap();
 ```

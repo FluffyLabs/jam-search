@@ -1,19 +1,111 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/README.md#L115-L272'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/README.md#L103-L207'
 title: bin/lib/README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
-chunk_total: 3
-content_sha: 1c294a83ae9e316a15e4d82d657f8fbeadb804f98f4b48b0dc88debeccfd44da
+chunk_total: 4
+content_sha: 904da0b33a92a17869748d0c3f68b9309e200684c7d9f813bd0d2414479b8796
 language: markdown
 ---
-`bin/lib/README.md` (lines 115–272)
+`bin/lib/README.md` (lines 103–207)
 
 ```markdown
+import { createAuthorshipNetworkingComms, startOfflineNetworkingWorker } from "@typeberry/lib/networking-offline";
+import { Block, emptyBlock, reencodeAsView, tryAsEpoch } from "@typeberry/lib/block";
+import { Bytes } from "@typeberry/lib/bytes";
+import { tinyChainSpec } from "@typeberry/lib/config";
+import { HASH_SIZE, WithHash } from "@typeberry/lib/hash";
+import { DirectPort } from "@typeberry/lib/workers-api";
+
+type BlockView = import("@typeberry/lib/block").BlockView;
+type HeaderHash = import("@typeberry/lib/block").HeaderHash;
+
+// Start without authorship (submitted tickets default to rejected with `false`).
+const standalone = startOfflineNetworkingWorker();
+const rejectedWithoutAuthorship = await standalone.offline.submitTickets(tryAsEpoch(0), []);
+await standalone.finish();
+
+// Or connect a custom authorship peer port using `createAuthorshipNetworkingComms`.
+const [networkingPort, authorshipPort] = DirectPort.pair();
+const worker = startOfflineNetworkingWorker(networkingPort);
+const authorship = createAuthorshipNetworkingComms(authorshipPort);
+authorship.setOnReceivedTickets(async () => true);
+
+// Connect blocks received through offline networking to the importer.
+const importedBlocks: BlockView[] = [];
+worker.network.setOnBlocks(async (blocks) => {
+  importedBlocks.push(...blocks);
+});
+
+const block = reencodeAsView(Block.Codec, emptyBlock(), tinyChainSpec);
+await worker.offline.submitBlock(block);
+
+// Outgoing online-network announcements are observable programmatically.
+let announcedHeader: unknown = null;
+worker.offline.announcedHeaders.once((header) => {
+  announcedHeader = header;
+});
+const header = WithHash.new(Bytes.zero(HASH_SIZE).asOpaque<HeaderHash>(), block.header.view());
+await worker.network.sendNewHeader(header);
+
+const acceptedWithAuthorship = await worker.offline.submitTickets(tryAsEpoch(0), []);
+
+await worker.finish();
+authorship.destroy();
+```
+<!-- /example-code:networking-offline -->
+
+`submitBlock` and `submitBlocks` resolve once the standard networking protocol
+has delivered the blocks; importer acceptance remains intentionally separate.
+`submitTickets` returns the connected authorship module's validation decision.
+The announcement events expose headers and ticket messages that online
+networking would distribute to peers. Calling `finish()` is idempotent, and
+submission methods reject after shutdown.
+
+The concrete `@typeberry/node` package deliberately does not compose this
+controller yet. A future node integration should expose an RPC or equivalent
+control surface so external callers can submit offline network traffic.
+
+## Examples
+
+All examples below are extracted from actual test files in `examples/` directory, ensuring they compile and work correctly.
+
+### Basic Import
+
+<!-- example-code:basic-import -->
+```typescript
+import { Decoder } from "@typeberry/lib/codec";
+import { InMemoryState } from "@typeberry/lib/state";
+import { BytesBlob } from "@typeberry/lib/bytes";
+import { Block, tryAsServiceId } from "@typeberry/lib/block";
+
+// Import from @typeberry/lib using subpath imports
+const config = await import("@typeberry/lib/config");
+
+// create empty in-memory state representation
+const state = InMemoryState.empty(config.tinyChainSpec);
+assert.equal(state.entropy.length, 4);
+assert.equal(state.getService(tryAsServiceId(0)), null);
+
+// attempt to decode block from an empty blob
+assert.throws(() => {
+  Decoder.decodeObject(Block.Codec, BytesBlob.empty());
+});
+```
+<!-- /example-code:basic-import -->
+
+### Working with Numbers
+
+<!-- example-code:numbers -->
+```typescript
+import { isU8, tryAsU32, tryAsU8 } from "@typeberry/lib/numbers";
+
+// Create typed numbers
+const smallNumber = tryAsU8(42);
 const largeNumber = tryAsU32(1000000);
 
 // Type checking
@@ -27,149 +119,4 @@ assert.strictEqual(largeNumber, 1000000);
 
 <!-- example-code:hash-blake2b -->
 ```typescript
-import { Blake2b } from "@typeberry/lib/hash";
-
-// Create a Blake2b hasher
-const hasher = await Blake2b.createHasher();
-
-// Hash some data
-const data = new Uint8Array([1, 2, 3, 4, 5]);
-const hash = hasher.hashBytes(data);
-
-// hash is a 32-byte Blake2b hash
-assert.strictEqual(hash.length, 32);
-```
-<!-- /example-code:hash-blake2b -->
-
-### Hashing a String
-
-<!-- example-code:hash-string -->
-```typescript
-import { Blake2b } from "@typeberry/lib/hash";
-
-const hasher = await Blake2b.createHasher();
-
-// Hash a string directly
-const hash = hasher.hashString("Hello, world!");
-
-// Returns a 32-byte hash
-assert.strictEqual(hash.length, 32);
-```
-<!-- /example-code:hash-string -->
-
-### Hashing Multiple Blobs
-
-<!-- example-code:hash-multiple -->
-```typescript
-import { Blake2b } from "@typeberry/lib/hash";
-
-const hasher = await Blake2b.createHasher();
-
-// Hash multiple byte arrays together
-const data1 = new Uint8Array([1, 2, 3]);
-const data2 = new Uint8Array([4, 5, 6]);
-const hash = hasher.hashBlobs([data1, data2]);
-
-// Returns a single hash of all inputs
-assert.strictEqual(hash.length, 32);
-```
-<!-- /example-code:hash-multiple -->
-
-### Bytes - Parsing Hex Strings
-
-<!-- example-code:bytes-parsing -->
-```typescript
-import { BytesBlob } from "@typeberry/lib/bytes";
-
-// Parse hex string with 0x prefix
-const hexString = "0x48656c6c6f";
-const bytes = BytesBlob.parseBlob(hexString);
-
-// Convert to regular Uint8Array
-const data = bytes.raw;
-
-// Verify the data
-const text = new TextDecoder().decode(data);
-assert.strictEqual(text, "Hello");
-```
-<!-- /example-code:bytes-parsing -->
-
-### Bytes - Creating Bytes
-
-<!-- example-code:bytes-create -->
-```typescript
-import { Bytes } from "@typeberry/lib/bytes";
-
-// Create fixed-size bytes
-const data = Bytes.fill(32, 0x42);
-
-assert.strictEqual(data.length, 32);
-assert.strictEqual(data.raw[0], 0x42);
-```
-<!-- /example-code:bytes-create -->
-
-### JAM/GP Codec - Basic Usage
-
-<!-- example-code:codec-basic -->
-```typescript
-import { Decoder, Encoder, codec } from "@typeberry/lib/codec";
-import { Bytes } from "@typeberry/lib/bytes";
-
-// Define a schema for fixed-size bytes
-const hashSchema = codec.bytes(32);
-
-// Create test data
-
-const testHash = Bytes.fill(32, 0x42);
-
-// Encode data
-const encoded = Encoder.encodeObject(hashSchema, testHash);
-
-// Decode data
-const decoded = Decoder.decodeObject(hashSchema, encoded);
-
-assert.deepStrictEqual(decoded, testHash);
-```
-<!-- /example-code:codec-basic -->
-
-### PVM Interpreter - Basic Usage
-
-<!-- example-code:pvm-basic -->
-```typescript
-import { Interpreter } from "@typeberry/lib/pvm-interpreter";
-import { Status, tryAsGas } from "@typeberry/lib/pvm-interface";
-import { BytesBlob } from "@typeberry/lib/bytes";
-
-// Load a PVM program from hex
-const programHex = "0x0000213308013309012803009577ff51070c648ac8980864a928f3648733083309013200499352d500";
-const program = BytesBlob.parseBlob(programHex);
-
-// Create interpreter and initialize with program
-const pvm = Interpreter.new();
-pvm.resetGeneric(program.raw, 0, tryAsGas(1000));
-
-// dump the program data
-console.table(pvm.dumpProgram());
-
-// Run the program
-pvm.runProgram();
-
-// Program executed successfully
-assert.equal(pvm.getStatus(), Status.OOG);
-assert.equal(pvm.getPC(), 12);
-```
-<!-- /example-code:pvm-basic -->
-
-### PVM Interpreter - Accessing Registers
-
-<!-- example-code:pvm-registers -->
-```typescript
-import { Interpreter } from "@typeberry/lib/pvm-interpreter";
-import { tryAsGas } from "@typeberry/lib/pvm-interface";
-import { BytesBlob } from "@typeberry/lib/bytes";
-
-const programHex = "0x0000210408010409010503000277ff07070c528a08980852a905f3528704080409111300499352d500";
-const program = BytesBlob.parseBlob(programHex);
-
-const pvm = Interpreter.new();
 ```

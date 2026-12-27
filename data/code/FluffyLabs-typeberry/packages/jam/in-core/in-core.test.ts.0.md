@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/in-core.test.ts#L1-L102
 title: packages/jam/in-core/in-core.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
 content_sha: 1924ce8ade241862a1790d97fced35c0e226001390d5b93cafb3d285bad17096

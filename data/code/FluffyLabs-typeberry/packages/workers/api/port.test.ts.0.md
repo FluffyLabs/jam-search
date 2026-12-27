@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/port.test.ts#L1-L77
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/port.test.ts#L1-L104
 title: packages/workers/api/port.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 4c0339b31c249bd7a8fe31694c65f0ea201373da25fde61b065b840967efc8ba
+content_sha: d126949febdf167b0f8f5cbf93007231b677aac2ffea174b60433ba1971070b7
 language: typescript
 ---
-`packages/workers/api/port.test.ts` (lines 1–77)
+`packages/workers/api/port.test.ts` (lines 1–104)
 
 ```typescript
 import assert from "node:assert";
@@ -90,6 +90,33 @@ describe("DirectPort", () => {
       responseId: "10",
       data: tryAsU32(10),
     });
+  });
+
+  it("notifies all close callbacks and clears pending messages even if a callback throws", () => {
+    const [txPort, rxPort] = DirectPort.pair();
+
+    txPort.postMessage("queued", codec.u32, {
+      responseId: "1",
+      data: tryAsU32(99),
+    });
+
+    const receivedCloseErrors: string[] = [];
+    rxPort.onClose(() => {
+      throw new Error("first close callback failed");
+    });
+    rxPort.onClose((e) => {
+      receivedCloseErrors.push(e.message);
+    });
+
+    txPort.close();
+
+    assert.deepStrictEqual(receivedCloseErrors, ["closing channel"]);
+
+    let receivedAfterClose = false;
+    rxPort.on("queued", codec.u32, () => {
+      receivedAfterClose = true;
+    });
+    assert.strictEqual(receivedAfterClose, false);
   });
 });
 ```

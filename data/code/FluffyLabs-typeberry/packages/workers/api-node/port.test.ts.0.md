@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api-node/port.test.ts#L1-L70
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api-node/port.test.ts#L1-L118
 title: packages/workers/api-node/port.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 156330b1325fe0288375d3f9668f529f4a989eddd3dc75066d6b970a4a3fa79e
+content_sha: 898fb67beff8353b27a930ce5589a68ebc87791a77a249f874257eb832497eec
 language: typescript
 ---
-`packages/workers/api-node/port.test.ts` (lines 1–70)
+`packages/workers/api-node/port.test.ts` (lines 1–118)
 
 ```typescript
 import assert from "node:assert";
@@ -83,6 +83,54 @@ describe("ThreadPort", () => {
       responseId: "10",
       data: tryAsU32(42),
     });
+  });
+
+  it("notifies both ends via onClose when a ThreadPort closes", async () => {
+    const tx = ThreadPort.new(spec, channel.port1);
+    const rx = ThreadPort.new(spec, channel.port2);
+
+    const localErrors: Error[] = [];
+    tx.onClose(() => {
+      throw new Error("first close callback failed");
+    });
+    tx.onClose((e) => {
+      localErrors.push(e);
+    });
+
+    const remoteClosed = new Promise<Error>((resolve) => {
+      rx.onClose(resolve);
+    });
+
+    tx.close();
+
+    assert.strictEqual(localErrors.length, 1);
+    assert.match(localErrors[0].message, /closing channel/);
+    const remoteError = await remoteClosed;
+    assert.match(remoteError.message, /closing channel/);
+  });
+
+  it("clears buffered messages on the remote end when the peer closes", async () => {
+    const tx = ThreadPort.new(spec, channel.port1);
+    const rx = ThreadPort.new(spec, channel.port2);
+
+    tx.postMessage("queued", codec.varU32, {
+      responseId: "1",
+      data: tryAsU32(42),
+    });
+
+    await setTimeout(10);
+
+    const remoteClosed = new Promise<Error>((resolve) => {
+      rx.onClose(resolve);
+    });
+    tx.close();
+    await remoteClosed;
+
+    let receivedAfterClose = false;
+    rx.on("queued", codec.varU32, () => {
+      receivedAfterClose = true;
+    });
+    assert.strictEqual(receivedAfterClose, false);
   });
 });
 ```

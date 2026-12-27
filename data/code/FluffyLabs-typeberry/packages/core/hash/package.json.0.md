@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/core/hash/package.json#L1-L17
 title: packages/core/hash/package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: c5cbad0fe428f9db281cfd4d459090d46e4841329ed63ba096e50ef74fb6f97f
+content_sha: 3440df26da1332c671334ba213bd6f5368ec951fad6ea56100e4c5b137725491
 language: json
 ---
 `packages/core/hash/package.json` (lines 1–17)
@@ -23,7 +23,7 @@ language: json
   "dependencies": {
     "@typeberry/bytes": "*",
     "@typeberry/utils": "*",
-    "hash-wasm": "4.12.0"
+    "hash-wasm": "4.13.0"
   },
   "scripts": {
     "test": "tsx --test $(find . -type f -name '*.test.ts' | tr '\\n' ' ')"

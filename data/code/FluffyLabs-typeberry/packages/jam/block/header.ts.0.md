@@ -2,23 +2,29 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/header.ts#L1-L115
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/header.ts#L1-L121
 title: packages/jam/block/header.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 450aa8b21980b46103e33abd66dd0228b73c62acc22cfb309b19cf0911bdb521
+content_sha: e76b953a3b39450ee294976cee7ba89f0945034f21eb169d82d0be1d9b38a33d
 language: typescript
 ---
-`packages/jam/block/header.ts` (lines 1–115)
+`packages/jam/block/header.ts` (lines 1–121)
 
 ```typescript
 import { Bytes, BytesBlob } from "@typeberry/bytes";
 import { type CodecRecord, codec, type DescribedBy } from "@typeberry/codec";
-import { BANDERSNATCH_KEY_BYTES, type BandersnatchKey, ED25519_KEY_BYTES, type Ed25519Key } from "@typeberry/crypto";
-import { BANDERSNATCH_VRF_SIGNATURE_BYTES, type BandersnatchVrfSignature } from "@typeberry/crypto/bandersnatch.js";
+import {
+  BANDERSNATCH_KEY_BYTES,
+  BANDERSNATCH_VRF_SIGNATURE_BYTES,
+  type BandersnatchKey,
+  type BandersnatchVrfSignature,
+  ED25519_KEY_BYTES,
+  type Ed25519Key,
+} from "@typeberry/crypto/browser.js";
 import { HASH_SIZE, WithHash } from "@typeberry/hash";
 import { WithDebug } from "@typeberry/utils";
 import {

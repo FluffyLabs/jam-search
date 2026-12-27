@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/as-lan/blob/main/CLAUDE.md#L49-L99'
 title: CLAUDE.md
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-14T10:22:38+01:00'
-last_modified: '2026-12-14T10:22:38+01:00'
+created_at: '2026-12-24T08:00:22Z'
+last_modified: '2026-12-24T08:00:22Z'
 chunk_index: 1
 chunk_total: 6
 content_sha: 5c499cb8dacf6a2abfa15f817c36d2c15ce413cb433e04cb408bba02f836dd47

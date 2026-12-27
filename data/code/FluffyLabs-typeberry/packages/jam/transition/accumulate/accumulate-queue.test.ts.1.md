@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/transition/accumulate/accumulate-queue.test.ts#L91-L170
 title: packages/jam/transition/accumulate/accumulate-queue.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 4
 content_sha: 13e12023a9dd5353922cd781401ccfa5691e33f22df1b010339d080058fe2de1

@@ -2,19 +2,32 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/bin/test-runner/common.ts#L151-L285
+  https://github.com/FluffyLabs/typeberry/blob/main/bin/test-runner/common.ts#L142-L283
 title: bin/test-runner/common.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 4
-content_sha: 009410ba61db3003e5542c9e31317fa1bc197aad3a92f0d0de0d55f617d3cef9
+content_sha: 8db37290ba0bc86e107e1a5dcdb7cce9e039c9d65b31d8979b8036c49bd0ac7a
 language: typescript
 ---
-`bin/test-runner/common.ts` (lines 151–285)
+`bin/test-runner/common.ts` (lines 142–283)
 
 ```typescript
+        kind: bin;
+        content: Uint8Array;
+      };
+}
+
+const PVM_OPTION = "pvm";
+const ACCUMULATE_SEQUENTIALLY_OPTION = "accumulate-sequentially";
+const HELP_OPTION = "help";
+export const HELP_MESSAGE = `
+Usage: test-runner [options] [files...]
+
+Options:
+  --pvm <value>                Select PVM backend(s). Comma-separated list.
                                Available: ${ALL_PVMS.join(", ")}
                                Default: all PVMs
 
@@ -144,10 +157,4 @@ export async function main(
     }
 
     // we accept a test file when:
-    // 1. No explicit `accepted` is defined
-    const isAccepted =
-      accepted === undefined ||
-      // 2. No explicit `accepted` for the file kind is defined
-      accepted[testFileContent.kind] === undefined ||
-      // 3. If the list is defined, we make sure that the path is on that list.
 ```

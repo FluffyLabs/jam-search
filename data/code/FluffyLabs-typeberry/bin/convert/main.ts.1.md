@@ -2,19 +2,27 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/bin/convert/main.ts#L130-L270
+  https://github.com/FluffyLabs/typeberry/blob/main/bin/convert/main.ts#L126-L268
 title: bin/convert/main.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: 4a228eada28666dcba45d9dfa7ce66ece6de0fe42d86c1bbca50cbb75229060f
+content_sha: a4e21747a4c433ad635394cad943afe63271b914ec98a19741d341b5231b9ca3
 language: typescript
 ---
-`bin/convert/main.ts` (lines 130–270)
+`bin/convert/main.ts` (lines 126–268)
 
 ```typescript
+      // TODO [ToDr] this will probably not work for all cases,
+      // but for now may be good enough.
+      dump(toJson(data));
+      return;
+    }
+    case OutputFormat.Repl: {
+      console.info("\nStarting JavaScript REPL with converted data...");
+      console.info("📦 Data type:", type.name);
       console.info("💡 Your data is available in the 'data' variable");
       console.info("🔍 Try: data, inspect(data), toJson(data)");
       console.info("❓ Type .help for REPL commands or .exit to quit\n");
@@ -149,11 +157,5 @@ async function loadAndProcessDataFile(
   if (input.type === "blob") {
     if (decodeType.decode === undefined) {
       throw new Error(`${decodeType.name} does not support decoding from binary data.`);
-    }
-    const decoder = typeof decodeType.decode === "function" ? decodeType.decode(spec) : decodeType.decode;
-    data = Decoder.decodeObject(decoder, input.data, spec);
-  } else if (input.type === "json") {
-    if (decodeType.json === undefined) {
-      throw new Error(`${decodeType.name} does not support reading from JSON.`);
     }
 ```

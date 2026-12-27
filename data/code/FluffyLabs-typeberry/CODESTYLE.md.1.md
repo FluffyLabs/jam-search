@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/CODESTYLE.md#L85-L168'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/CODESTYLE.md#L86-L171'
 title: CODESTYLE.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: 2e8038353bc9536f1e543b139806f57ac625496dbdadc828f1588f2753600c70
+content_sha: c1ea8a882b26381d44f385f58c5f5b83dac9bdfb71a278c4491d57e2d8b91aa3
 language: markdown
 ---
-`CODESTYLE.md` (lines 85–168)
+`CODESTYLE.md` (lines 86–171)
 
 ```markdown
 1. Prefer using `Opaque` types, like `U32/U16/U8` to represent fixed-size numbers.
@@ -54,6 +54,7 @@ language: markdown
 The point of the review is not to show off your skills or prove that you are
 smarter than the reviewee. The point is to make them a better programmer
 and ensure that the code that's going to be included is:
+
 1. Correct
 2. High quality
 
@@ -67,35 +68,36 @@ some controversial perf-related suggestions should be applied.
 
 1. The PR is **opened** by the author and is _no longer a draft_.
 2. Draft PRs _can be_ reviewed, but the _comments do not need to be addressed_ if
-    the code is subject to change anyway.
+   the code is subject to change anyway.
 3. The author **requests 1 or more** reviewers to review the PR.
 4. **At least two _requested_** reviewers **must approve** the PR (unless only one was
-    requested). No unresolved discussions may remain.
+   requested). No unresolved discussions may remain.
 5. Non-requested core devs may still volunteer a review. **If they leave any comments,
     their explicit approval is required before merging.**
 6. If a reviewer **does not leave comments**, the review status **must be** **`Approve`**.
 7. If **any comments** are left, the status may be one of:
-    1. **`Approve`** - **re-review is not required**, the reviewer trusts the author to
-        fix all the issues at their free discretion. Reply comments are not required.
-        If the PR is all-approved, author **can resolve** comments under **approved review**
-        and merge PR after CI passes.
-    2. **`Comment`** - reviewer is opening a discussion with the author to address
-        some of the issues. Addressing _DOES not necessarily mean fixing_ as reviewer
-        requested, but rather might just require a _reply comment_ with justification
-        for the code in question. **Re-review** of addressed issues is **required**.
-        The author **does not resolve discussions**.
-    3. **`Request Changes`** - the reviewer has a strong opinion that the code should
-        not be merged in its current form. The author MUST consider either changing
-        the code or persuading the reviewer that their view is wrong.
-        The author **does not resolve discussions**.
+   1. **`Approve`** - **re-review is not required**, the reviewer trusts the author to
+      fix all the issues at their free discretion. Reply comments are not required.
+      If the PR is all-approved, author **can resolve** comments under **approved review**
+      and merge PR after CI passes.
+   2. **`Comment`** - reviewer is opening a discussion with the author to address
+      some of the issues. Addressing _DOES not necessarily mean fixing_ as reviewer
+      requested, but rather might just require a _reply comment_ with justification
+      for the code in question. **Re-review** of addressed issues is **required**.
+      The author **does not resolve discussions**.
+   3. **`Request Changes`** - the reviewer has a strong opinion that the code should
+      not be merged in its current form. The author MUST consider either changing
+      the code or persuading the reviewer that their view is wrong.
+      The author **does not resolve discussions**.
 
 8. At any point in time, when the PR is all-approved it can be merged. To simplify
-    the process, the **last reviewer to approve a PR is requested to merge** it immediately
-    after approval.
+   the process, the **last reviewer to approve a PR is requested to merge** it immediately
+   after approval.
 
 # Priorities
 
 To ensure a smooth development process and a positive experience for contributors,
 repository maintainers should follow these priorities:
 
+1. Reviewing open Pull Requests.
 ```

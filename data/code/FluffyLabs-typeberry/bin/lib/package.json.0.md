@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/package.json#L1-L95'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/package.json#L1-L98'
 title: bin/lib/package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 66f36c510fb50d10e87e01cd755d54fc75af11ed096251648414e998c08fd118
+content_sha: ef5733ba359953b1ce6258a97b0e41381b76de902d487f132459405827e4f134
 language: json
 ---
-`bin/lib/package.json` (lines 1–95)
+`bin/lib/package.json` (lines 1–98)
 
 ```json
 {
@@ -33,6 +33,7 @@ language: json
     "./config": "./exports/config.js",
     "./config-node": "./exports/config-node.js",
     "./crypto": "./exports/crypto.js",
+    "./crypto-browser": "./exports/crypto-browser.js",
     "./database": "./exports/database.js",
     "./erasure-coding": "./exports/erasure-coding.js",
     "./fuzz-proto": "./exports/fuzz-proto.js",
@@ -42,6 +43,7 @@ language: json
     "./json-parser": "./exports/json-parser.js",
     "./logger": "./exports/logger.js",
     "./mmr": "./exports/mmr.js",
+    "./networking-offline": "./exports/networking-offline.js",
     "./numbers": "./exports/numbers.js",
     "./ordering": "./exports/ordering.js",
     "./package.json": "./package.json",
@@ -60,11 +62,11 @@ language: json
   },
   "dependencies": {
     "@fluffylabs/anan-as": "^1.4.0",
-    "@noble/ed25519": "2.2.3",
-    "hash-wasm": "4.12.0",
-    "@typeberry/native": "0.5.1",
-    "eventemitter3": "^5.0.1",
-    "@opentelemetry/api": "1.9.0",
+    "@noble/ed25519": "3.3.0",
+    "hash-wasm": "4.13.0",
+    "@typeberry/native": "0.6.1",
+    "eventemitter3": "^5.0.4",
+    "@opentelemetry/api": "1.10.0",
     "@typeberry/block": "*",
     "@typeberry/block-json": "*",
     "@typeberry/bytes": "*",
@@ -82,6 +84,7 @@ language: json
     "@typeberry/json-parser": "*",
     "@typeberry/logger": "*",
     "@typeberry/mmr": "*",
+    "@typeberry/networking-offline": "*",
     "@typeberry/numbers": "*",
     "@typeberry/ordering": "*",
     "@typeberry/pvm-host-calls": "*",

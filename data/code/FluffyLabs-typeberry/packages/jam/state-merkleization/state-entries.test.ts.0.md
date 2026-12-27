@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/state-merkleization/state-entries.test.ts#L1-L72
 title: packages/jam/state-merkleization/state-entries.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 444d99ba9382f8c9e56135a230235b399033af53957ac688b7d1a378d7cc450b
+content_sha: 3e992238197337472cb0967972d9c204a1b0bf679a237e90aba9b5614b401785
 language: typescript
 ---
 `packages/jam/state-merkleization/state-entries.test.ts` (lines 1–72)
@@ -43,7 +43,7 @@ describe("State Serialization", () => {
     for (const [actualKey, actualValue] of serialized) {
       let foundKey = false;
       for (const [expectedKey, expectedValue, details] of TEST_STATE) {
-        if (actualKey.isEqualTo(Bytes.parseBytes(expectedKey.substring(0, 64), TRUNCATED_HASH_SIZE))) {
+        if (actualKey.isEqualTo(Bytes.parseBytes(expectedKey.slice(0, 64), TRUNCATED_HASH_SIZE))) {
           deepEqual(actualValue.toString(), expectedValue, `Error while in test state at ${actualKey}: ${details}`);
           foundKey = true;
           break;

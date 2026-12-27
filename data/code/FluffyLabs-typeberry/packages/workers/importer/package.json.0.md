@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/importer/package.json#L1-L33
 title: packages/workers/importer/package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 797e83f937bfe75aec3c77fd85bf36511369a2614ffcfff77fbeb105b00ae097
+content_sha: 3314603998808e0c94daba260ba4abd4f1c0657c51774bbdf43852afce6d250f
 language: json
 ---
 `packages/workers/importer/package.json` (lines 1–33)
@@ -21,7 +21,7 @@ language: json
   "description": "A JAM block importer queue.",
   "main": "index.ts",
   "dependencies": {
-    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/api": "1.10.0",
     "@typeberry/block": "*",
     "@typeberry/bytes": "*",
     "@typeberry/codec": "*",

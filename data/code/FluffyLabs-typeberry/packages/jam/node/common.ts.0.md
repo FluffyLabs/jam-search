@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/node/common.ts#L1-L100
 title: packages/jam/node/common.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 20ad30952c2801d1c2c51332e0707d8a290e4bf9b6e548bca72556f9fa469a87
+content_sha: f393e551c134c338caef82d6ff97179a136814e7cf5f49516a9ea0eae278f5f4
 language: typescript
 ---
 `packages/jam/node/common.ts` (lines 1–100)
@@ -45,9 +45,9 @@ export function getDatabasePath(
   genesisHeader: BytesBlob,
   databaseBasePath: string,
 ) {
-  const nodeNameHash = blake2b.hashString(nodeName).toString().substring(2, 10);
+  const nodeNameHash = blake2b.hashString(nodeName).toString().slice(2, 10);
   const genesisHeaderHash = blake2b.hashBytes(genesisHeader).asOpaque<HeaderHash>();
-  const genesisHeaderHashNibbles = genesisHeaderHash.toString().substring(2, 10);
+  const genesisHeaderHashNibbles = genesisHeaderHash.toString().slice(2, 10);
 
   const dbPath = `${databaseBasePath}/${nodeNameHash}/${genesisHeaderHashNibbles}`;
   return {

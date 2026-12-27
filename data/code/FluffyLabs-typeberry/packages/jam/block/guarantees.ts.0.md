@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/guarantees.ts#L1-L104
 title: packages/jam/block/guarantees.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: a04d0d40ca5d5500232a2c64091eee547c2d843e4ee47dd90187141c0a8285fa
+content_sha: db16fda381829a181b39062f7fec60588eb14c23846888114cdbfc116401789a
 language: typescript
 ---
 `packages/jam/block/guarantees.ts` (lines 1–104)
@@ -17,7 +17,7 @@ language: typescript
 ```typescript
 import { type CodecRecord, codec, type DescribedBy } from "@typeberry/codec";
 import type { KnownSizeArray } from "@typeberry/collections";
-import { ED25519_SIGNATURE_BYTES, type Ed25519Signature } from "@typeberry/crypto";
+import { ED25519_SIGNATURE_BYTES, type Ed25519Signature } from "@typeberry/crypto/browser.js";
 import { WithDebug } from "@typeberry/utils";
 import { codecKnownSizeArray, codecWithContext } from "./codec-utils.js";
 import type { TimeSlot, ValidatorIndex } from "./common.js";

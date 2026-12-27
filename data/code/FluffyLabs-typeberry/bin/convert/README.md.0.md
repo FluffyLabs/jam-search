@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/convert/README.md#L1-L84'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/convert/README.md#L1-L85'
 title: bin/convert/README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 6baa1968787a4316abcd00b6dd7a20266313eb516b32c714df51b9b5dfeeacef
+content_sha: 981478493a07921616a60e317e55c82310056ee854d77d2b3e2e216107b6ab0c
 language: markdown
 ---
-`bin/convert/README.md` (lines 1–84)
+`bin/convert/README.md` (lines 1–85)
 
 ```markdown
 # @typeberry/convert
@@ -83,12 +83,13 @@ When using `to-repl`, the tool starts an interactive JavaScript REPL with:
 
 - Your converted data available in the `data` variable
 - Utility functions:
-  - `inspect(obj)` - Pretty-print objects 
+  - `inspect(obj)` - Pretty-print objects
   - `toJson(obj)` - Dump the object into JSON
   - `type` - Shows the data type name
 - Standard REPL commands (`.help`, `.exit`, etc.)
 
 Example REPL session:
+
 ```javascript
 header> data.timeSlotIndex
 42

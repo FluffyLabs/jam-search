@@ -2,20 +2,21 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/networking/certificate.ts#L1-L115
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/networking/certificate.ts#L1-L113
 title: packages/core/networking/certificate.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 3
-content_sha: 12b30faf523f7c15b97ae94fef943f81e1d5cb1cc64ce1a63eb8459843884284
+content_sha: bc79464bab45cf6bef306a04d5cf5284fdcd3789db1a5f7d53f9ddca43b34695
 language: typescript
 ---
-`packages/core/networking/certificate.ts` (lines 1–115)
+`packages/core/networking/certificate.ts` (lines 1–113)
 
 ```typescript
-import crypto, { type JsonWebKey } from "node:crypto";
+import "reflect-metadata";
+import crypto from "node:crypto";
 import type { CryptoKey } from "@peculiar/webcrypto";
 import * as peculiarWebcrypto from "@peculiar/webcrypto";
 import * as x509 from "@peculiar/x509";
@@ -27,6 +28,7 @@ import { base32 } from "./base32.js";
 import type { PeerId } from "./peers.js";
 
 const logger = Logger.new(import.meta.filename, "net");
+type JsonWebKey = crypto.webcrypto.JsonWebKey;
 
 // TODO [ToDr] Might not be relevant any more and we can use built-in webcrypto.
 // overwrite crypto provider to use the @peculiar version
@@ -126,8 +128,4 @@ export async function generateKeyPairEd25519(): Promise<{
 
   return {
     publicKey: await webcrypto.subtle.exportKey("jwk", keyPair.publicKey),
-    privateKey: await webcrypto.subtle.exportKey("jwk", keyPair.privateKey),
-  };
-}
-
 ```

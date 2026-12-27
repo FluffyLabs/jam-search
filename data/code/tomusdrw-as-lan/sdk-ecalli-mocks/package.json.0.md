@@ -5,11 +5,11 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/sdk-ecalli-mocks/package.json#L1-L32
 title: sdk-ecalli-mocks/package.json
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-14T10:22:38+01:00'
-last_modified: '2026-12-14T10:22:38+01:00'
+created_at: '2026-12-24T08:00:22Z'
+last_modified: '2026-12-24T08:00:22Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 6ee7be87cfbac6732187e8afb4f841af6c849e98a44b442a905b664b0a4961db
+content_sha: af5114233e0fc6dd8584b659f4b586c2ea521e95f01506c5d19304fc70302b6d
 language: json
 ---
 `sdk-ecalli-mocks/package.json` (lines 1–32)
@@ -44,7 +44,7 @@ language: json
     "provenance": true
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
 ```

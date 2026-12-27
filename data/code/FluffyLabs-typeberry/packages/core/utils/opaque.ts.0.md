@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/opaque.ts#L1-L41
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/opaque.ts#L1-L40
 title: packages/core/utils/opaque.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 48a05e88d5f2c15a3c25972b27c64c4be833dc1dbbed29eb1a82e1b7accc3a4c
+content_sha: 4ce15cf9037d5041c422f2d61d9d9d339522fd4950d0468985dc46a7cacfc433
 language: typescript
 ---
-`packages/core/utils/opaque.ts` (lines 1–41)
+`packages/core/utils/opaque.ts` (lines 1–40)
 
 ```typescript
 /**
@@ -46,9 +46,8 @@ export type WithOpaque<Token extends string> = {
 
 export type TokenOf<OpaqueType, Type> = OpaqueType extends Opaque<Type, infer Token> ? Token : never;
 
-export type Opaque<Type, Token extends string> = Token extends StringLiteral<Token>
-  ? Type & WithOpaque<Token>
-  : Uninstantiable;
+export type Opaque<Type, Token extends string> =
+  Token extends StringLiteral<Token> ? Type & WithOpaque<Token> : Uninstantiable;
 
 export function asOpaqueType<T, Token extends string>(v: T): Opaque<T, Token> {
   return v as Opaque<T, Token>;

@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/config/chain-spec.test.ts#L1-L18
 title: packages/jam/config/chain-spec.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 39b99f8a173bc7fe81fd5f36a0efec0d5a29edf9da7004c768d9cb683e3fbe77

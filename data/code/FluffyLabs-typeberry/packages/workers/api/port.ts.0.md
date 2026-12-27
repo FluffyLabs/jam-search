@@ -2,21 +2,24 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/port.ts#L1-L134
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/port.ts#L1-L136
 title: packages/workers/api/port.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 20fb71df2c7fcffd208acfcbc69024dd749481c2f9cacd2d3be1b5b9c76b3863
+content_sha: 6c8dfd661bcf0b98d587a74fdf9e5507970c3325a2a6e15bfff12662f8ff0628
 language: typescript
 ---
-`packages/workers/api/port.ts` (lines 1–134)
+`packages/workers/api/port.ts` (lines 1–136)
 
 ```typescript
 import type { Codec } from "@typeberry/codec";
+import { Logger } from "@typeberry/logger";
 import { EventEmitter } from "eventemitter3";
+
+const logger = Logger.new(import.meta.filename, "workers/api");
 
 /**
  * Our specific message envelope.
@@ -66,6 +69,8 @@ export interface Port {
 type PortState = {
   events: EventEmitter;
   pendingMessages: Map<string, Envelope<unknown>[]>;
+  closeCallbacks: Set<(e: Error) => void>;
+  isClosed: boolean;
 };
 
 /**
@@ -90,7 +95,11 @@ export class DirectPort implements Port {
   ) {}
 
   onClose(callback: (e: Error) => void): void {
-    this.inbound.events.on("error", callback);
+    if (this.inbound.isClosed) {
+      callback(new Error("closing channel"));
+      return;
+    }
+    this.inbound.closeCallbacks.add(callback);
   }
 
   on<T>(event: string, _codec: Codec<T>, callback: (msg: Envelope<T>) => void): () => void {
@@ -130,6 +139,9 @@ export class DirectPort implements Port {
   }
 
   postMessage<T>(event: string, _codec: Codec<T>, msg: Envelope<T>): void {
+    if (this.outbound.isClosed) {
+      return;
+    }
     if (this.outbound.events.listenerCount(event) === 0) {
       this.queuePending(event, msg);
       return;
@@ -139,14 +151,4 @@ export class DirectPort implements Port {
 
   close() {
     this.closeState(this.inbound);
-    this.closeState(this.outbound);
-  }
-
-  private queuePending(event: string, msg: Envelope<unknown>) {
-    const pending = this.outbound.pendingMessages.get(event) ?? [];
-    pending.push(msg);
-    this.outbound.pendingMessages.set(event, pending);
-  }
-
-  private flushPending(event: string, trigger: (args: unknown) => void) {
 ```

@@ -5,8 +5,8 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/externalities/refine-fetch.test.ts#L169-L258
 title: packages/jam/in-core/externalities/refine-fetch.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 2
 chunk_total: 4
 content_sha: d75e07a4fa44acb36b9ee162d306f8c216069e932fa5ec36cc5a4a49353a9174

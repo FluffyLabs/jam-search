@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api-node/port.ts#L1-L128
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api-node/port.ts#L1-L135
 title: packages/workers/api-node/port.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: be6e8071cd24821b5c5d6c06d906503dd73f868d1abf6b3b7d7530ae9ab8c968
+content_sha: da8a85caf9a66ba0bd6559a2ed8f6cf945f809dce29244878ef4571f15c3b479
 language: typescript
 ---
-`packages/workers/api-node/port.ts` (lines 1–128)
+`packages/workers/api-node/port.ts` (lines 1–135)
 
 ```typescript
 import EventEmitter from "node:events";
@@ -45,6 +45,8 @@ export class ThreadPort implements Port {
   public readonly threadId = threadId;
   private readonly events = new EventEmitter();
   private readonly pendingMessages = new Map<string, Message[]>();
+  private readonly closeCallbacks = new Set<(e: Error) => void>();
+  private isClosed = false;
 
   static new(spec: ChainSpec, port: MessagePort) {
     return new ThreadPort(spec, port);
@@ -54,7 +56,16 @@ export class ThreadPort implements Port {
     private readonly spec: ChainSpec,
     private readonly port: MessagePort,
   ) {
+    this.port.on("error", (err) => {
+      this.handleClose(err instanceof Error ? err : new Error(String(err)));
+    });
+    this.port.on("close", () => {
+      this.handleClose(new Error("closing channel"));
+    });
     this.port.on("message", (input: unknown) => {
+      if (this.isClosed) {
+        return;
+      }
       if (!isMessage(input)) {
         logger.error`Received a malformed data from another thread: ${input}`;
         return;
@@ -78,8 +89,11 @@ export class ThreadPort implements Port {
   }
 
   close(): void {
-    this.port.close();
-    this.pendingMessages.clear();
+    try {
+      this.handleClose(new Error("closing channel"));
+    } finally {
+      this.port.close();
+    }
   }
 
   private createListener<T>(codec: Codec<T>, callback: (msg: Envelope<T>) => void) {
@@ -101,7 +115,29 @@ export class ThreadPort implements Port {
   }
 
   onClose(callback: (e: Error) => void): void {
-    this.port.on("error", callback);
+    if (this.isClosed) {
+      callback(new Error("closing channel"));
+      return;
+    }
+    this.closeCallbacks.add(callback);
+  }
+
+  private handleClose(err: Error): void {
+    if (this.isClosed) {
+      return;
+    }
+    this.isClosed = true;
+    const callbacks = Array.from(this.closeCallbacks);
+    this.closeCallbacks.clear();
+    this.pendingMessages.clear();
+    this.events.removeAllListeners();
+    for (const callback of callbacks) {
+      try {
+        callback(err);
+      } catch (e) {
+        logger.error`Error while handling channel close: ${e}`;
+      }
+    }
   }
 
   on<T>(event: string, codec: Codec<T>, callback: (msg: Envelope<T>) => void): () => void {
@@ -114,33 +150,4 @@ export class ThreadPort implements Port {
     };
   }
 
-  once<T>(event: string, codec: Codec<T>, callback: (msg: Envelope<T>) => void): () => void {
-    const listener = this.createListener(codec, callback);
-
-    const pending = this.pendingMessages.get(event);
-    const pendingMessage = pending?.shift();
-    if (pending?.length === 0) {
-      this.pendingMessages.delete(event);
-    }
-    if (pendingMessage !== undefined) {
-      listener(pendingMessage.responseId, pendingMessage.data);
-      return () => {};
-    }
-
-    this.events.once(event, listener);
-
-    return () => {
-      this.events.off(event, listener);
-    };
-  }
-
-  postMessage<T>(event: string, codec: Codec<T>, msg: Envelope<T>): void {
-    const encoded = Encoder.encodeObject(codec, msg.data, this.spec);
-    const message: Message = {
-      eventName: event,
-      responseId: msg.responseId,
-      data: encoded.raw,
-    };
-    // casting to transferable is safe here, since we know that encoder
-    // always returns owned uint8arrays.
 ```

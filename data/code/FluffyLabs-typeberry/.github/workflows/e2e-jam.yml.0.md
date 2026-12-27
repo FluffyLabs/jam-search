@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/e2e-jam.yml#L1-L28
 title: .github/workflows/e2e-jam.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 025fc8d349fcac92952321bc745878a0007b0967e93a74602978363481328e42
+content_sha: d3140dcbc51d950c58115eaab2d749cb439e5076a1b8df2d7bbb3eaad8a2e705
 language: yaml
 ---
 `.github/workflows/e2e-jam.yml` (lines 1–28)
@@ -19,9 +19,9 @@ name: E2E - @typeberry/jam
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   merge_group:
 
 jobs:
@@ -34,13 +34,13 @@ jobs:
         node-version: [26.x]
 
     steps:
-    - uses: actions/checkout@v6
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v6
-      with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'npm'
-    - run: npm ci
-    - name: Run JAM dev mode E2E test
-      run: npm run test:e2e -w @typeberry/jam
+      - uses: actions/checkout@v7
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+      - run: npm ci
+      - name: Run JAM dev mode E2E test
+        run: npm run test:e2e -w @typeberry/jam
 ```

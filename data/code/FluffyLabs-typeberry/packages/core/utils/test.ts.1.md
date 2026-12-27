@@ -2,47 +2,19 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/test.ts#L108-L236
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/test.ts#L109-L246
 title: packages/core/utils/test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: 18256ee7248525e7dcdd407858db07aaa8716048a0907e44fd3ee3e4a74e7d12
+content_sha: 6fec2fd19d4a6c316cfe1889342361e68b9357746b7c442e29c88aca14a444c6
 language: typescript
 ---
-`packages/core/utils/test.ts` (lines 108–236)
+`packages/core/utils/test.ts` (lines 109–246)
 
 ```typescript
-      }, ctx);
-    }
-
-    if (!actual.isOk && expected.isOk) {
-      errors.tryAndCatch(() => {
-        throw new Error(`Expected OK, Got ERROR: ${actual.error}: ${actual.details}`);
-      }, ctx);
-    }
-
-    if (actual.isOk && expected.isOk) {
-      deepEqual(actual.ok, expected.ok, { context: ctx.concat(["ok"]), errorsCollector: errors, ignore });
-    }
-
-    if (actual.isError && expected.isError) {
-      deepEqual(actual.error, expected.error, { context: ctx.concat(["error"]), errorsCollector: errors, ignore });
-      deepEqual(actual.details(), expected.details(), {
-        context: ctx.concat(["details"]),
-        errorsCollector: errors,
-        // display details when error does not match
-        ignore: actual.error === expected.error ? ignore : [],
-      });
-    }
-    return errors.exitOrThrow();
-  }
-
-  if (Array.isArray(actual) && Array.isArray(expected)) {
-    errors.tryAndCatch(() => {
-      if (actual.length !== expected.length) {
         throw new Error(`Invalid array length: ${actual.length} !== ${expected.length} ${ctx.join(".")}`);
       }
     }, ctx);
@@ -98,10 +70,16 @@ language: typescript
 
   errors.tryAndCatch(() => {
     // fallback
-    assert.strictEqual(actual, expected);
+    strictEqual(actual, expected);
   }, ctx);
 
   return errors.exitOrThrow();
+}
+
+function strictEqual(actual: unknown, expected: unknown, message?: Error): void {
+  if (!Object.is(actual, expected)) {
+    throw message ?? new Error(`Expected ${inspect(actual)} to strictly equal ${inspect(expected)}`);
+  }
 }
 
 function getAllKeysSorted<T>(a: (keyof T)[], b: (keyof T)[]): (keyof T)[] {
@@ -144,4 +122,35 @@ export class ErrorsCollector {
     const addContext = (e: unknown, context: string[]) => {
       const preamble = `❌  DATA MISMATCH @ ${context.join(".")}\n`;
       if (e instanceof Error) {
+        if (context.length > 0) {
+          e.stack = `${preamble}${e.stack}`;
+        }
+        return e;
+      }
+      return new Error(`${preamble}${e}`);
+    };
+
+    if (this.errors.length === 1) {
+      const { context, e } = this.errors[0];
+      throw addContext(e, context);
+    }
+
+    const noOfErrors = this.errors.length;
+    const stack = this.errors
+      .map(({ context, e }) => addContext(e, context))
+      .map((e, idx) => `===== ${idx + 1}/${noOfErrors} =====\n ${idx !== 0 ? trimStack(e.stack) : e.stack}`)
+      .join("\n");
+
+    const e = new Error();
+    e.stack = stack;
+    throw e;
+  }
+}
+
+function trimStack(stack = "") {
+  const firstAt = /([\s\S]+?)\s+at /;
+  const res = stack.match(firstAt);
+  if (res !== null) {
+    return res[1];
+  }
 ```

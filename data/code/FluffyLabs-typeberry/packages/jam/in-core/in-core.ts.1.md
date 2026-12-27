@@ -5,16 +5,17 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/in-core/in-core.ts#L93-L215
 title: packages/jam/in-core/in-core.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: a2f10c1ae1ddfe8eec728505ebd5b9d2627ffacac18bf16f5184d6747011d65a
+content_sha: 042462e5b7617b39d4345abe5c2753dd155cc0d38c663df48c46deb1d5228cde
 language: typescript
 ---
 `packages/jam/in-core/in-core.ts` (lines 93–215)
 
 ```typescript
+      return Result.error(
         RefineError.StateRootMismatch,
         () =>
           `State at ${context.anchor} does not match expected root hash. Ours: ${stateRoot}, expected: ${context.stateRoot}`,
@@ -137,5 +138,4 @@ language: typescript
         coreIndex,
         authorizerHash,
         authorizationGasUsed,
-        authorizationOutput,
 ```

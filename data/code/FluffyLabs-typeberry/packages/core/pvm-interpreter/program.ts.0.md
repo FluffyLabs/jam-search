@@ -5,21 +5,21 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/core/pvm-interpreter/program.ts#L1-L59
 title: packages/core/pvm-interpreter/program.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: c20b96f4c2ebfb924a162c9bb296b66faef3269ad916e6a51de8bd7f0f824fa8
+content_sha: ac68beac4078e5452f8703cb6f7b15743271cfad0f8b6d06f571fdba5da3c8b0
 language: typescript
 ---
 `packages/core/pvm-interpreter/program.ts` (lines 1–59)
 
 ```typescript
 import { Decoder } from "@typeberry/codec";
-import { Memory, MemoryBuilder } from "@typeberry/pvm-interpreter/memory/index.js";
-import { tryAsMemoryIndex, tryAsSbrkIndex } from "@typeberry/pvm-interpreter/memory/memory-index.js";
-import { Registers } from "@typeberry/pvm-interpreter/registers.js";
-import { decodeStandardProgram } from "@typeberry/pvm-interpreter/spi-decoder/index.js";
+import { Memory, MemoryBuilder } from "./memory/index.js";
+import { tryAsMemoryIndex, tryAsSbrkIndex } from "./memory/memory-index.js";
+import { Registers } from "./registers.js";
+import { decodeStandardProgram } from "./spi-decoder/index.js";
 
 export class Program {
   static fromSpi(blob: Uint8Array, args: Uint8Array, hasMetadata: boolean) {

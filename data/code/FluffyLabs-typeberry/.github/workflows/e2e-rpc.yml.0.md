@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/e2e-rpc.yml#L1-L42
 title: .github/workflows/e2e-rpc.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: f994747afff505a7b56b695e2dc618cc4615cb65874ae13b3f96c5e5608caa8a
+content_sha: 1d670bda6ff4a4fa5fbfc5417886792bafb308da7e1bd9c5a9e0d552d5fdbd3a
 language: yaml
 ---
 `.github/workflows/e2e-rpc.yml` (lines 1–42)
@@ -20,7 +20,7 @@ name: QA - @typeberry/rpc
 on:
   workflow_dispatch:
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   merge_group:
 
 env:
@@ -35,11 +35,11 @@ jobs:
         node-version: [26.x]
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Load test ref
         run: .github/scripts/load-test-ref.sh
       - name: Checkout JAM test vectors
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: fluffylabs/test-vectors
           path: "./test-vectors"
@@ -51,7 +51,7 @@ jobs:
           git submodule sync w3f-davxy_072
           git submodule update --init --depth 1 w3f-davxy_072
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: "npm"

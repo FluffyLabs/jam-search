@@ -5,8 +5,8 @@ url: >-
   https://github.com/tomusdrw/as-lan/blob/main/.github/workflows/build.yml#L1-L37
 title: .github/workflows/build.yml
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-14T10:22:38+01:00'
-last_modified: '2026-12-14T10:22:38+01:00'
+created_at: '2026-12-24T08:00:22Z'
+last_modified: '2026-12-24T08:00:22Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 70a8ec214c3bce438fb40cc2793d1f5b996cc7a1efbfbf9bdce1fd3430a29d97

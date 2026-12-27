@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/index.test.ts#L1-L64
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/index.test.ts#L1-L87
 title: packages/workers/api/index.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 6b4a672743b28c5256425f420aa88d5e157e504f667523fb214d48f8b54181e8
+content_sha: 77fff4bff67eac1e0ec2870a468c4feea8dd2b073e05f8ec4ff64273db508460
 language: typescript
 ---
-`packages/workers/api/index.test.ts` (lines 1–64)
+`packages/workers/api/index.test.ts` (lines 1–87)
 
 ```typescript
 import assert from "node:assert";
@@ -77,6 +77,29 @@ describe("Workers Channels", () => {
     // then
     assert.deepStrictEqual(blocksReceived, [15n]);
     assert.strictEqual(response, true);
+  });
+
+  it("propagates request handler rejections back to the sender", async () => {
+    const [txPort, rxPort] = DirectPort.pair();
+    const tx = Channel.tx(protocol, txPort);
+    const rx = Channel.rx(protocol, rxPort);
+
+    tx.setOnGeneratedBlock(async () => {
+      throw new Error("handler boom");
+    });
+
+    await assert.rejects(rx.sendGeneratedBlock(tryAsU64(1)), /handler boom/);
+  });
+
+  it("rejects sends made after the channel is destroyed", async () => {
+    const [txPort, rxPort] = DirectPort.pair();
+    const tx = Channel.tx(protocol, txPort);
+    const rx = Channel.rx(protocol, rxPort);
+
+    rx.destroy();
+
+    await assert.rejects(tx.sendFinish(), /closing channel/);
+    await assert.rejects(rx.sendGeneratedBlock(tryAsU64(1)), /closing channel/);
   });
 });
 ```

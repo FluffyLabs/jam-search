@@ -2,23 +2,22 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/test.ts#L1-L116
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/utils/test.ts#L1-L114
 title: packages/core/utils/test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 3
-content_sha: 1c9375946b5e219c96152743965cddcfcb96969500f53400ad0cd39a555fd443
+content_sha: 4a201ef90ba55075ff7145f59ceda17d7c6989fd0436124f1f036929ae154ddf
 language: typescript
 ---
-`packages/core/utils/test.ts` (lines 1–116)
+`packages/core/utils/test.ts` (lines 1–114)
 
 ```typescript
 /**
  * Utilities for tests.
  */
-import assert from "node:assert";
 import { inspect } from "./debug.js";
 import type { Result } from "./result.js";
 
@@ -54,8 +53,6 @@ export type DeepEqualOptions = {
   errorsCollector?: ErrorsCollector;
 };
 
-let oomWarningPrinted = false;
-
 /** Deeply compare `actual` and `expected` values. */
 export function deepEqual<T>(
   actual: T | undefined,
@@ -74,33 +71,9 @@ export function deepEqual<T>(
 
   if (actual === null || expected === null || actual === undefined || expected === undefined) {
     errors.tryAndCatch(() => {
-      /**
-       * There is a problem with memory in node 22.12.0+
-       *
-       * This workaround can be removed when this issue is resolved: https://github.com/nodejs/node/issues/57242
-       */
-      const [major, minor] = process.versions.node.split(".").map(Number);
-      const isOoMWorkaroundNeeded = major > 22 || (major === 22 && minor >= 12);
-      const message = isOoMWorkaroundNeeded ? new Error(`${actual} != ${expected}`) : undefined;
       const actualDisp = actual === null || actual === undefined ? actual : `${inspect(actual)}`;
       const expectedDisp = expected === null || expected === undefined ? expected : `${inspect(expected)}`;
-
-      try {
-        assert.strictEqual(actualDisp, expectedDisp, message);
-      } catch (e) {
-        if (isOoMWorkaroundNeeded && !oomWarningPrinted) {
-          // biome-ignore lint/suspicious/noConsole: warning
-          console.warn(
-            [
-              "Stacktrace may be crappy because of a problem in nodejs.",
-              "Use older version than 22.12.0 or check this issue: https://github.com/nodejs/node/issues/57242",
-              "Maybe we do not need it anymore",
-            ].join("\n"),
-          );
-          oomWarningPrinted = true;
-        }
-        throw e;
-      }
+      strictEqual(actualDisp, expectedDisp);
     }, ctx);
     return errors.exitOrThrow();
   }
@@ -131,4 +104,29 @@ export function deepEqual<T>(
       }, ctx);
     }
 
+    if (actual.isOk && expected.isOk) {
+      deepEqual(actual.ok, expected.ok, { context: ctx.concat(["ok"]), errorsCollector: errors, ignore });
+    }
+
+    if (actual.isError && expected.isError) {
+      deepEqual(actual.error, expected.error, { context: ctx.concat(["error"]), errorsCollector: errors, ignore });
+      deepEqual(actual.details(), expected.details(), {
+        context: ctx.concat(["details"]),
+        errorsCollector: errors,
+        // display details when error does not match
+        ignore: actual.error === expected.error ? ignore : [],
+      });
+    }
+    return errors.exitOrThrow();
+  }
+
+  if (Array.isArray(actual) && Array.isArray(expected)) {
+    errors.tryAndCatch(() => {
+      if (actual.length !== expected.length) {
+        throw new Error(`Invalid array length: ${actual.length} !== ${expected.length} ${ctx.join(".")}`);
+      }
+    }, ctx);
+
+    const len = Math.max(actual.length, expected.length);
+    for (let i = 0; i < len; i++) {
 ```

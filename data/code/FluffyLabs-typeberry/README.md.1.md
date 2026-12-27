@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/README.md#L110-L232'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/README.md#L110-L237'
 title: README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: 163539d5060ab4df03f8048961f57036d0bf0a1ba39edd3c67342db803a0a63e
+content_sha: 2a2f1ccfca61404cb94eb0ca76964ab360f285849d533d543f40f63c0aee9b00
 language: markdown
 ---
-`README.md` (lines 110–232)
+`README.md` (lines 110–237)
 
 ```markdown
 - [JAM search](https://github.com/fluffylabs/jam-search) - search across all public JAM-related channels
@@ -36,6 +36,7 @@ $ npm run lint   # lint the code & organise imports
 ```
 
 A shorthand to run all the checks and apply safe fixes all at once is:
+
 ```bash
 $ npm run qa-fix
 ```
@@ -47,11 +48,13 @@ $ npm run test
 ```
 
 Running tests from a single package:
+
 ```bash
 $ npm run test -w @typeberry/trie
 ```
 
 ### Running benchmarks
+
 This command will run all benchmarks from `./benchmarks/` folder
 
 ```bash
@@ -59,6 +62,7 @@ $ npm start -w @typeberry/benchmark
 ```
 
 Since each benchmark file is also runnable, it's easy to run just one benchmark, e.g:
+
 ```bash
 $ npm exec tsx ./benchmarks/math/mul_overflow.ts
 ```
@@ -102,7 +106,7 @@ by testing only one implementation at a time.
 
 ### Running JSON RPC E2E tests
 
-To run JSON RPC E2E test-vectors [test-vectors](https://github.com/fluffylabs/test-vectors) 
+To run JSON RPC E2E test-vectors [test-vectors](https://github.com/fluffylabs/test-vectors)
 repository needs to be checked out with ref matching our tests. Then to run tests:
 
 ```bash
@@ -126,15 +130,16 @@ in [CODESTYLE](./CODESTYLE.md).
 ## Add Typeberry's remote notes to Gray Paper Reader
 
 1. Open **Gray Paper Reader** and go to **Notes** > **Settings** (⚙️).<br/>
-![gpr-source-notes-1](https://github.com/user-attachments/assets/945152f4-a8f1-4167-af86-9c1e41102615)
+   ![gpr-source-notes-1](https://github.com/user-attachments/assets/945152f4-a8f1-4167-af86-9c1e41102615)
 2. Click **"+ New Source"**.
-![gpr-source-notes-2](https://github.com/user-attachments/assets/7356dbe3-fa05-4fcb-99c3-28cb4b9553df)
+   ![gpr-source-notes-2](https://github.com/user-attachments/assets/7356dbe3-fa05-4fcb-99c3-28cb4b9553df)
 3. Set **Source Name** to **Typeberry**.
 4. Paste the following in **Source URL:**
 ```
 https://fluffylabs.dev/typeberry/links.json
 ```
+
 5. Select **All Versions**.
-![gpr-source-notes-3](https://github.com/user-attachments/assets/877a6494-75fd-4c0c-b531-55af6f676c89)
+   ![gpr-source-notes-3](https://github.com/user-attachments/assets/877a6494-75fd-4c0c-b531-55af6f676c89)
 6. Click **OK**.
 ```

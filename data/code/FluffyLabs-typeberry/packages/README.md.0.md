@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/packages/README.md#L1-L96'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/packages/README.md#L1-L102'
 title: packages/README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: f8db329fef8afc3368a93811a6d45ebd90e746ad3e9e8a82634f382265539702
+content_sha: f29158ffe1b0e941d2bca97e2243db0965fd4d4a0d23215a1a2985f3d35b67c6
 language: markdown
 ---
-`packages/README.md` (lines 1–96)
+`packages/README.md` (lines 1–102)
 
 ```markdown
 # Packages Directory
@@ -21,6 +21,7 @@ This directory contains all the modular packages that make up the Typeberry proj
 ## Directory Structure
 
 ### `core/`
+
 Contains fundamental packages that provide low-level functionality and utilities used throughout the project:
 
 - **bytes** - Byte manipulation utilities
@@ -47,6 +48,7 @@ Contains fundamental packages that provide low-level functionality and utilities
 - **utils** - General purpose utilities
 
 ### `jam/`
+
 Contains JAM (Join-Accumulate Machine) specific packages:
 
 - **block** - JAM block definitions and utilities
@@ -59,6 +61,7 @@ Contains JAM (Join-Accumulate Machine) specific packages:
 - **in-core** - In-core execution utilities (refine phase)
 - **jam-host-calls** - JAM-specific host calls
 - **jamnp-s** - JAM network protocol implementation
+- **networking-offline** - Programmatically controlled offline JAM networking worker
 - **node** - JAM node implementation
 - **rpc-client** - JAM JSON-RPC client
 - **rpc-validation** - Validation schemas and type definitions for JSON-RPC client and server.
@@ -70,6 +73,7 @@ Contains JAM (Join-Accumulate Machine) specific packages:
 - **transition** - State transition logic
 
 ### `configs/`
+
 Pre-defined JSON configuration files and schemas:
 
 - Configuration schemas (`.schema.json` files)
@@ -77,12 +81,14 @@ Pre-defined JSON configuration files and schemas:
 - Default configuration templates
 
 ### `extensions/`
+
 Typeberry extension packages that are not strictly required
 for the JAM client to work, yet might add some extra functionality:
 
 - **ipc** - Inter-process communication extensions
 
 ### `workers/`
+
 Worker-related packages for background processing:
 
 - **api** - API worker utilities
@@ -93,6 +99,7 @@ Worker-related packages for background processing:
 - **jam-network** - JAM network worker
 
 ### `misc/`
+
 Miscellaneous utilities and tools:
 
 - **benchmark** - Benchmarking tools
@@ -109,5 +116,4 @@ When adding a new package:
 
 ## Package Organization Guidelines
 
-- **Core packages** should be framework-agnostic and provide fundamental functionality
 ```

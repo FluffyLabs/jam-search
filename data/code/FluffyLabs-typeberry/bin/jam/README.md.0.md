@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/jam/README.md#L1-L150'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/jam/README.md#L1-L146'
 title: bin/jam/README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
-chunk_total: 2
-content_sha: e1292cf75c5659382672ba932e72423addb57d0684764b8ede262db6c4c437ec
+chunk_total: 3
+content_sha: b007ace7b780bf2e5598e36e38b965b10b2fc34364e09680a5e649cdb4c39e3b
 language: markdown
 ---
-`bin/jam/README.md` (lines 1–150)
+`bin/jam/README.md` (lines 1–146)
 
 ```markdown
 # @typeberry/jam
@@ -41,6 +41,7 @@ jam --name=my-node --config=default
 ### `jam dev <index>`
 
 Run a JAM node in development mode as a validator. The `<index>` parameter determines the validator slot and automatically configures:
+
 - Node name (e.g., `jam-1`, `jam-2`)
 - Networking port (12346, 12347, etc.)
 - Local bootnodes for a 5-validator dev network
@@ -95,6 +96,7 @@ jam --name=alice
 Configuration directives for the node. Can be specified multiple times and are evaluated left to right.
 
 A configuration directive can be:
+
 - A path to a config file
 - An inline JSON object
 - A pseudo-jq query (subset of jq syntax for modifying config)
@@ -156,12 +158,6 @@ This is the entrypoint expected by the
 [JAM conformance fuzz target packaging](https://github.com/davxy/jam-conformance/tree/main/fuzz-proto#standard-target-packaging)
 contract.
 
-| Variable | Required | Purpose |
-|----------|----------|---------|
-| `JAM_FUZZ` | Yes (any non-empty value) | Activates fuzz mode. |
-| `JAM_FUZZ_SPEC` | Yes | Chain spec: `tiny` or `full`. |
-| `JAM_FUZZ_SOCK_PATH` | Yes | Unix domain socket path the target listens on. |
-| `JAM_FUZZ_DATA_PATH` | No | Database location. A real path runs the target against the hybrid backend (in-memory leaves plus an on-disk fjall value store, recommended for full-spec runs to bound memory). Unset, empty, or `undefined` keeps the fully in-memory database (the default). |
-| `JAM_FUZZ_LOG_LEVEL` | No | Log verbosity: `error`, `warn`, `info`, `debug`, `trace`. Overrides `JAM_LOG` in fuzz mode. |
-
+| Variable             | Required                  | Purpose                                                                                                                                                                                                                                                        |
+| -------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 ```

@@ -2,22 +2,27 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/disputes.ts#L1-L104
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/disputes.ts#L1-L109
 title: packages/jam/block/disputes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 5d18659322c2753c56bb1651238dbcad3dec6936220d6023d83992a82172549e
+content_sha: 6413079a11c72f239232244221366cfc429e41b0d307cd99878902f672f97bcf
 language: typescript
 ---
-`packages/jam/block/disputes.ts` (lines 1–104)
+`packages/jam/block/disputes.ts` (lines 1–109)
 
 ```typescript
 import { type CodecRecord, codec } from "@typeberry/codec";
 import { asKnownSize, type KnownSizeArray } from "@typeberry/collections";
-import { ED25519_KEY_BYTES, ED25519_SIGNATURE_BYTES, type Ed25519Key, type Ed25519Signature } from "@typeberry/crypto";
+import {
+  ED25519_KEY_BYTES,
+  ED25519_SIGNATURE_BYTES,
+  type Ed25519Key,
+  type Ed25519Signature,
+} from "@typeberry/crypto/browser.js";
 import { HASH_SIZE } from "@typeberry/hash";
 import { Compatibility, GpVersion, seeThrough, WithDebug } from "@typeberry/utils";
 import { codecWithContext } from "./codec-utils.js";

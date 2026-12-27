@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/core/logger/options.ts#L1-L95
 title: packages/core/logger/options.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: b00bd0f2559b6e091eaaab5add2a9219556127f6ec36b220bf9224a752a02aa0
+content_sha: 6edd13f2ddd19d6e81db003b985a2ed10956cccc9354d0d7f856b08fe8894855
 language: typescript
 ---
 `packages/core/logger/options.ts` (lines 1–95)
@@ -56,7 +56,7 @@ export function findLevel(options: Options, moduleName: string): Level {
       return options.defaultLevel;
     }
 
-    parentModuleName = moduleName.substring(0, lastSlash);
+    parentModuleName = moduleName.slice(0, lastSlash);
   }
 }
 

@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/scripts/build-lib.ts#L111-L216
+  https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/scripts/build-lib.ts#L111-L219
 title: bin/lib/scripts/build-lib.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 5
-content_sha: 7bcbaeaa00f7b63f64f5cb7c91e3b93b37b9270b24297d61526d739b6732da38
+content_sha: 1fc33b034c8bef038c6705d515521b6af5010d6a1aa10d58212bc7508d713215
 language: typescript
 ---
-`bin/lib/scripts/build-lib.ts` (lines 111–216)
+`bin/lib/scripts/build-lib.ts` (lines 111–219)
 
 ```typescript
  * Reads the root package.json and discovers all workspace packages by reading each
@@ -80,45 +80,48 @@ function extractPackageName(importPath: string): string {
   return match !== null ? match[1] : importPath;
 }
 
+function rewriteImportPath(importPath: string, packageMap: Record<string, string>): string | null {
+  // Skip relative imports
+  if (importPath.startsWith(".")) {
+    return null;
+  }
+
+  // Extract the package name from the import path
+  const packageName = extractPackageName(importPath);
+
+  // Only rewrite if this package is in our workspace
+  if (packageMap[packageName] !== undefined && packageMap[packageName] !== "") {
+    // Prepend # to the import path
+    return `#${importPath}`;
+  }
+
+  // External package - leave unchanged
+  return null;
+}
+
 /**
  * Rewrite imports in a JavaScript or TypeScript declaration file
  *
- * Searches for all import/export statements and checks if they reference
- * packages in the package map. If so, rewrites them to use # prefix
- * which is resolved via package.json "imports" field.
+ * Searches for all import/export statements and inline `import("...")` type/dynamic
+ * references and checks if they reference packages in the package map. If so,
+ * rewrites them to use # prefix which is resolved via package.json "imports" field.
  *
- * Handles both import and export statements:
+ * Handles:
  * - `import { X } from "@typeberry/bytes"` → `import { X } from "#@typeberry/bytes"`
  * - `export * from "@typeberry/codec"` → `export * from "#@typeberry/codec"`
+ * - `import("@typeberry/workers-api/types.js").LousyProtocol` → `import("#@typeberry/workers-api/types.js").LousyProtocol`
  *
  * External packages not in the package map are left unchanged.
  *
  * @param filePath - Absolute path to the file to process
  * @param packageMap - Map of package names to their workspace paths
  */
-function rewriteImports(filePath: string, packageMap: Record<string, string>): void {
-  let content = fs.readFileSync(filePath, "utf-8");
+export function rewriteImportsContent(
+  input: string,
+  packageMap: Record<string, string>,
+): { content: string; modified: boolean } {
+  let content = input;
   let modified = false;
 
-  // Match: import ... from "...";
-  // Match: export ... from "...";
-  const importRegex = /((?:import|export)\s+(?:[\s\S]*?)\s+from\s+["'])([^"']+)(["'])/g;
-
-  content = content.replace(importRegex, (match, prefix, importPath, suffix) => {
-    // Skip relative imports
-    if (typeof importPath === "string" && importPath.startsWith(".")) {
-      return match;
-    }
-
-    // Extract the package name from the import path
-    const packageName = extractPackageName(importPath);
-
-    // Only rewrite if this package is in our workspace
-    if (packageMap[packageName] !== undefined && packageMap[packageName] !== "") {
-      modified = true;
-      // Prepend # to the import path
-      const newImportPath = `#${importPath}`;
-      return `${prefix}${newImportPath}${suffix}`;
-    }
-
+  const replaceSpecifiers = (regex: RegExp) => {
 ```

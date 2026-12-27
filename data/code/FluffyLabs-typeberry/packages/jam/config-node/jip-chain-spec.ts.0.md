@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/config-node/jip-chain-spec.ts#L1-L87
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/config-node/jip-chain-spec.ts#L1-L91
 title: packages/jam/config-node/jip-chain-spec.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: cbea21b364072652af12b5c83d6c62d81fd1883e097da0ec2ac057488a21d63f
+content_sha: 9807a5c6df13bab35d015f2dd085caebe7ba6e590df6df125059b2048adb5d8b
 language: typescript
 ---
-`packages/jam/config-node/jip-chain-spec.ts` (lines 1–87)
+`packages/jam/config-node/jip-chain-spec.ts` (lines 1–91)
 
 ```typescript
 import { fromJson, type JsonObject } from "@typeberry/block-json";
@@ -25,8 +25,12 @@ import { asOpaqueType, WithDebug } from "@typeberry/utils";
 export function parseBootnode(v: string): Bootnode {
   const [name, ipPort] = v.split("@");
   // spliting only by last `:` in case of IPv6
-  const ip = ipPort.substring(0, ipPort.lastIndexOf(":"));
-  const port = ipPort.substring(ipPort.lastIndexOf(":") + 1);
+  const lastColon = ipPort.lastIndexOf(":");
+  if (lastColon === -1) {
+    throw new Error(`Invalid bootnode format, expected: <name>@<ip>:<port>, got: "${v}"`);
+  }
+  const ip = ipPort.slice(0, lastColon);
+  const port = ipPort.slice(lastColon + 1);
   if (name === "" || ip === "" || port === "") {
     throw new Error(`Invalid bootnode format, expected: <name>@<ip>:<port>, got: "${v}"`);
   }

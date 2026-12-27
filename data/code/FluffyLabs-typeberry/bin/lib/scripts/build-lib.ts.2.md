@@ -2,29 +2,51 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/scripts/build-lib.ts#L210-L331
+  https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/scripts/build-lib.ts#L212-L329
 title: bin/lib/scripts/build-lib.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 2
 chunk_total: 5
-content_sha: 264f0dc67d31e700d3dfb1ea5354243a2a9c0f48288fdf12734988d3f21e2353
+content_sha: f2a73656f233e7193f5114f418e2a0e8b842802929f5807b8316c315c3a67dcb
 language: typescript
 ---
-`bin/lib/scripts/build-lib.ts` (lines 210–331)
+`bin/lib/scripts/build-lib.ts` (lines 212–329)
 
 ```typescript
-    if (packageMap[packageName] !== undefined && packageMap[packageName] !== "") {
-      modified = true;
-      // Prepend # to the import path
-      const newImportPath = `#${importPath}`;
-      return `${prefix}${newImportPath}${suffix}`;
-    }
+export function rewriteImportsContent(
+  input: string,
+  packageMap: Record<string, string>,
+): { content: string; modified: boolean } {
+  let content = input;
+  let modified = false;
 
-    // External package - leave unchanged
-    return match;
-  });
+  const replaceSpecifiers = (regex: RegExp) => {
+    content = content.replace(regex, (match, prefix, importPath, suffix) => {
+      if (typeof importPath !== "string") {
+        return match;
+      }
+      const rewritten = rewriteImportPath(importPath, packageMap);
+      if (rewritten === null) {
+        return match;
+      }
+      modified = true;
+      return `${prefix}${rewritten}${suffix}`;
+    });
+  };
+
+  // Match: import ... from "..."; and export ... from "...";
+  replaceSpecifiers(/((?:import|export)\s+(?:[\s\S]*?)\s+from\s+["'])([^"']+)(["'])/g);
+  // Match: import("...") in TypeScript type queries and dynamic imports
+  replaceSpecifiers(/(\bimport\s*\(\s*["'])([^"']+)(["']\s*\))/g);
+
+  return { content, modified };
+}
+
+function rewriteImports(filePath: string, packageMap: Record<string, string>): void {
+  const input = fs.readFileSync(filePath, "utf-8");
+  const { content, modified } = rewriteImportsContent(input, packageMap);
 
   if (modified) {
     fs.writeFileSync(filePath, content);
@@ -111,30 +133,4 @@ function buildImportsField(packageMap: Record<string, string>): Record<string, s
  *   "./bytes": "./exports/bytes.js"
  * }
  *
- * // Output exports (in dist/lib/package.json):
- * {
- *   "./bytes": {
- *     "types": "./bin/lib/exports/bytes.d.ts",
- *     "default": "./bin/lib/exports/bytes.js"
- *   }
- * }
- *
- * // Output imports:
- * {
- *   "imports": {
- *     "#@typeberry/bytes": "./packages/core/bytes/index.js",
- *     "#@typeberry/bytes/*": "./packages/core/bytes/*",
- *     ...
- *   }
- * }
- */
-function createDistPackageJson(packageMap: Record<string, string>): void {
-  const sourcePackageJsonPath = path.join(ROOT_DIR, "bin/lib/package.json");
-  const targetPackageJsonPath = path.join(DIST_DIR, "package.json");
-
-  const sourcePackageJson = JSON.parse(fs.readFileSync(sourcePackageJsonPath, "utf-8"));
-
-  // Filter out workspace dependencies
-  const filteredDeps = Object.entries(sourcePackageJson.dependencies).filter(([_key, version]) => version !== "*");
-
 ```

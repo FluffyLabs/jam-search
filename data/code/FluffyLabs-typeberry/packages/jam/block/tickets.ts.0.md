@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/tickets.ts#L1-L94
 title: packages/jam/block/tickets.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: d3cb1d2895dc4df13b72fdd29577f6f9285964e647a4bc8283ebcd24c1ece41e
+content_sha: d745965b0745d3faae6c29523d8775dd29c226e3f42692dd041a2440774171d3
 language: typescript
 ---
 `packages/jam/block/tickets.ts` (lines 1–94)
@@ -18,7 +18,7 @@ language: typescript
 import type { Bytes } from "@typeberry/bytes";
 import { type CodecRecord, codec } from "@typeberry/codec";
 import type { KnownSizeArray } from "@typeberry/collections";
-import { BANDERSNATCH_PROOF_BYTES, type BandersnatchProof } from "@typeberry/crypto/bandersnatch.js";
+import { BANDERSNATCH_PROOF_BYTES, type BandersnatchProof } from "@typeberry/crypto/browser.js";
 import { HASH_SIZE } from "@typeberry/hash";
 import { tryAsU8, type U8 } from "@typeberry/numbers";
 import { asOpaqueType, type Opaque, WithDebug } from "@typeberry/utils";

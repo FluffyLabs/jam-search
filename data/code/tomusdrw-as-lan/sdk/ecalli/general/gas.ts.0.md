@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/as-lan/blob/main/sdk/ecalli/general/gas.ts#L1-L13'
 title: sdk/ecalli/general/gas.ts
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-14T10:22:38+01:00'
-last_modified: '2026-12-14T10:22:38+01:00'
+created_at: '2026-12-24T08:00:22Z'
+last_modified: '2026-12-24T08:00:22Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 08e5f32c5b18285afa0ad021ab09ef7c8caf7ca0886aeb9eb90445fb386175c1

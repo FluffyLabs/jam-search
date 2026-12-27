@@ -2,19 +2,25 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/networking/certificate.ts#L107-L209
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/networking/certificate.ts#L103-L207
 title: packages/core/networking/certificate.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 3
-content_sha: 21400889ce641b14c51ac751b4bcd01ddd3a9c657a2a6bf1290cb46a23f957c6
+content_sha: 9ccdd9de182c07d47f534869639e19eed8651019c4756b26d9efeb57f4a6c786
 language: typescript
 ---
-`packages/core/networking/certificate.ts` (lines 107–209)
+`packages/core/networking/certificate.ts` (lines 103–207)
 
 ```typescript
+  const keyPair = await webcrypto.subtle.generateKey(
+    {
+      name: "EdDSA",
+      namedCurve: "Ed25519",
+    },
+    true,
     ["sign", "verify"],
   );
 
@@ -69,7 +75,7 @@ export async function generateCertificate({
     "SHA-256",
     await webcrypto.subtle.exportKey("spki", issuerPublicCryptoKey),
   );
-  const serialNumber = certId.toString().substring(2);
+  const serialNumber = certId.toString().slice(2);
   const subjectNodeIdEncoded = Buffer.from(subjectNodeId).toString("hex");
   const issuerNodeIdEncoded = Buffer.from(issuerNodeId).toString("hex");
   // The entire subject attributes and issuer attributes
@@ -114,8 +120,4 @@ export async function generateCertificate({
           x509.KeyUsageFlags.keyEncipherment |
           x509.KeyUsageFlags.dataEncipherment,
       ),
-      new x509.ExtendedKeyUsageExtension([]),
-      new x509.SubjectAlternativeNameExtension([
-        {
-          type: "dns",
 ```

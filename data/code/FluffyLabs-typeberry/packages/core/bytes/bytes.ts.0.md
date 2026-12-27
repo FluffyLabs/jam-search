@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/core/bytes/bytes.ts#L1-L137
 title: packages/core/bytes/bytes.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 3
-content_sha: a6ddea2ede18240163239a48529f9f1a47e918c39a7c191db88bb8a4724aa0fd
+content_sha: 2f50b1fcf5c91410a025548414f279d595fa3e008fbeb4a285f7db4465cfe8d3
 language: typescript
 ---
 `packages/core/bytes/bytes.ts` (lines 1–137)
@@ -58,7 +58,7 @@ export class BytesBlob {
     if (this.raw.length > 32) {
       const start = bytesToHexString(this.raw.subarray(0, 16));
       const end = bytesToHexString(this.raw.subarray(this.raw.length - 16));
-      return `${start}...${end.substring(2)} (${bytes})`;
+      return `${start}...${end.slice(2)} (${bytes})`;
     }
     return `${this.toString()} (${bytes})`;
   }

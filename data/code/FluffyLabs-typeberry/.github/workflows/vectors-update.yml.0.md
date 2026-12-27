@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/vectors-update.yml#L1-L99
 title: .github/workflows/vectors-update.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 3f872d2759029413786f3c7f699538fcd1bcbe92548b024e7760cb2cf1699b6a
+content_sha: b422ceaad5546bf36f1614e6e7a31b5e9118e6f8e0510eeae7559f8916f4b483
 language: yaml
 ---
 `.github/workflows/vectors-update.yml` (lines 1–99)
@@ -18,13 +18,13 @@ language: yaml
 name: VECTORS - auto update
 
 permissions:
-  contents: write       # push branch, create release
-  pull-requests: write  # open PR
+  contents: write # push branch, create release
+  pull-requests: write # open PR
 
 on:
   schedule:
     # Run every day at 09:00 UTC
-    - cron: '0 9 * * *'
+    - cron: "0 9 * * *"
   workflow_dispatch:
 
 jobs:
@@ -32,86 +32,86 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v6
-      with:
-        fetch-depth: 0
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
-    - name: Get current test vectors ref
-      id: current_ref
-      run: |
-        CURRENT_REF=$(grep "^REF=" .github/scripts/load-test-ref.sh | cut -d'=' -f2)
-        echo "current_ref=$CURRENT_REF" >> $GITHUB_OUTPUT
-        echo "Current test vectors ref: $CURRENT_REF"
+      - name: Get current test vectors ref
+        id: current_ref
+        run: |
+          CURRENT_REF=$(grep "^REF=" .github/scripts/load-test-ref.sh | cut -d'=' -f2)
+          echo "current_ref=$CURRENT_REF" >> $GITHUB_OUTPUT
+          echo "Current test vectors ref: $CURRENT_REF"
 
-    - name: Get latest test vectors ref
-      id: latest_ref
-      shell: bash
-      run: |
-        LATEST_REF=$(git ls-remote --exit-code https://github.com/FluffyLabs/test-vectors.git refs/heads/main | cut -f1)
-        if [[ ! "$LATEST_REF" =~ ^[0-9a-f]{40}$ ]]; then
-          echo "::error::Invalid commit SHA for FluffyLabs/test-vectors main"
-          exit 1
-        fi
-        echo "latest_ref=$LATEST_REF" >> "$GITHUB_OUTPUT"
-        echo "Latest test vectors ref: $LATEST_REF"
+      - name: Get latest test vectors ref
+        id: latest_ref
+        shell: bash
+        run: |
+          LATEST_REF=$(git ls-remote --exit-code https://github.com/FluffyLabs/test-vectors.git refs/heads/main | cut -f1)
+          if [[ ! "$LATEST_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Invalid commit SHA for FluffyLabs/test-vectors main"
+            exit 1
+          fi
+          echo "latest_ref=$LATEST_REF" >> "$GITHUB_OUTPUT"
+          echo "Latest test vectors ref: $LATEST_REF"
 
-    - name: Check if update is needed
-      id: check_update
-      run: |
-        if [ "${{ steps.current_ref.outputs.current_ref }}" != "${{ steps.latest_ref.outputs.latest_ref }}" ]; then
-          echo "update_needed=true" >> $GITHUB_OUTPUT
-          echo "Update needed: ${{ steps.current_ref.outputs.current_ref }} -> ${{ steps.latest_ref.outputs.latest_ref }}"
-        else
-          echo "update_needed=false" >> $GITHUB_OUTPUT
-          echo "No update needed"
-        fi
+      - name: Check if update is needed
+        id: check_update
+        run: |
+          if [ "${{ steps.current_ref.outputs.current_ref }}" != "${{ steps.latest_ref.outputs.latest_ref }}" ]; then
+            echo "update_needed=true" >> $GITHUB_OUTPUT
+            echo "Update needed: ${{ steps.current_ref.outputs.current_ref }} -> ${{ steps.latest_ref.outputs.latest_ref }}"
+          else
+            echo "update_needed=false" >> $GITHUB_OUTPUT
+            echo "No update needed"
+          fi
 
-    - name: Configure Git
-      if: steps.check_update.outputs.update_needed == 'true'
-      run: |
-        git config --global user.name "github-actions[bot]"
-        git config --global user.email "github-actions[bot]@users.noreply.github.com"
+      - name: Configure Git
+        if: steps.check_update.outputs.update_needed == 'true'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-    - name: Update test vectors ref
-      if: steps.check_update.outputs.update_needed == 'true'
-      run: |
-        NEW_REF="${{ steps.latest_ref.outputs.latest_ref }}"
-        sed -i "s/^REF=.*/REF=$NEW_REF/" .github/scripts/load-test-ref.sh
-        echo "Updated test vectors ref to: $NEW_REF"
+      - name: Update test vectors ref
+        if: steps.check_update.outputs.update_needed == 'true'
+        run: |
+          NEW_REF="${{ steps.latest_ref.outputs.latest_ref }}"
+          sed -i "s/^REF=.*/REF=$NEW_REF/" .github/scripts/load-test-ref.sh
+          echo "Updated test vectors ref to: $NEW_REF"
 
-    - name: Generate GitHub App Token
-      if: steps.check_update.outputs.update_needed == 'true'
-      id: app-token
-      uses: actions/create-github-app-token@v3
-      with:
-        app-id: ${{ vars.PR_APP_ID }}
-        private-key: ${{ secrets.PR_APP_PRIVATE_KEY }}
+      - name: Generate GitHub App Token
+        if: steps.check_update.outputs.update_needed == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.PR_APP_ID }}
+          private-key: ${{ secrets.PR_APP_PRIVATE_KEY }}
 
-    - name: Create Pull Request
-      if: steps.check_update.outputs.update_needed == 'true'
-      uses: peter-evans/create-pull-request@v8
-      id: pr
-      with:
-        token: ${{ steps.app-token.outputs.token }}
-        base: 'main'
-        branch: update-test-vectors/${{ steps.latest_ref.outputs.latest_ref }}
-        title: "Update test vectors to ${{ steps.latest_ref.outputs.latest_ref }}"
-        commit-message: "Update test vectors ref to ${{ steps.latest_ref.outputs.latest_ref }}"
-        body: |
-          ## Update Test Vectors Reference
+      - name: Create Pull Request
+        if: steps.check_update.outputs.update_needed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        id: pr
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          base: "main"
+          branch: update-test-vectors/${{ steps.latest_ref.outputs.latest_ref }}
+          title: "Update test vectors to ${{ steps.latest_ref.outputs.latest_ref }}"
+          commit-message: "Update test vectors ref to ${{ steps.latest_ref.outputs.latest_ref }}"
+          body: |
+            ## Update Test Vectors Reference
 
-          This PR updates the test vectors reference from `${{ steps.current_ref.outputs.current_ref }}` to `${{ steps.latest_ref.outputs.latest_ref }}`.
+            This PR updates the test vectors reference from `${{ steps.current_ref.outputs.current_ref }}` to `${{ steps.latest_ref.outputs.latest_ref }}`.
 
-          **Changes:**
-          - Updated `.github/scripts/load-test-ref.sh` with the latest commit hash from [FluffyLabs/test-vectors](https://github.com/FluffyLabs/test-vectors)
+            **Changes:**
+            - Updated `.github/scripts/load-test-ref.sh` with the latest commit hash from [FluffyLabs/test-vectors](https://github.com/FluffyLabs/test-vectors)
 
-          **Latest commit:** https://github.com/FluffyLabs/test-vectors/commit/${{ steps.latest_ref.outputs.latest_ref }}
+            **Latest commit:** https://github.com/FluffyLabs/test-vectors/commit/${{ steps.latest_ref.outputs.latest_ref }}
 
-          🤖 This PR was created automatically by the `update-test-vectors` workflow.
+            🤖 This PR was created automatically by the `update-test-vectors` workflow.
 
-    - name: PR created
-      if: steps.check_update.outputs.update_needed == 'true' && steps.pr.outputs.pull-request-number
-      run: |
-        echo "Pull request created: ${{ steps.pr.outputs.pull-request-url }}"
+      - name: PR created
+        if: steps.check_update.outputs.update_needed == 'true' && steps.pr.outputs.pull-request-number
+        run: |
+          echo "Pull request created: ${{ steps.pr.outputs.pull-request-url }}"
 ```

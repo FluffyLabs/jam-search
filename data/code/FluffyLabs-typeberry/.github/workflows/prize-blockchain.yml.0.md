@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/prize-blockchain.yml#L1-L51
 title: .github/workflows/prize-blockchain.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 4de634deffd6d81e2c2bd84e6cf64907f001fb346b978be18f1bd69e635fb439
+content_sha: 42be5a37dbb6bf718cdea8915dedaa99d9f46a433bcf19d6074d0e559522a440
 language: yaml
 ---
 `.github/workflows/prize-blockchain.yml` (lines 1–51)
@@ -41,17 +41,17 @@ jobs:
         node-version: [26.x]
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
-          repository: 'FluffyLabs/publish-commit'
+          repository: "FluffyLabs/publish-commit"
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
       - run: npm ci
       - name: Download previous transaction log
-        uses: dawidd6/action-download-artifact@v21
+        uses: dawidd6/action-download-artifact@v28
         with:
           name: log
           search_artifacts: true

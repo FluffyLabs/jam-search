@@ -1,17 +1,17 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/README.md#L1-L125'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/bin/lib/README.md#L1-L106'
 title: bin/lib/README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
-chunk_total: 3
-content_sha: 88df8d3ae54f2b575d3bb89aaf6bbd05a0649f73395c89a00e719b32abe3fa4b
+chunk_total: 4
+content_sha: 00efdc922d49a34d7ae0bc7bdb1f8c0ec9d55b900e052099b550d351bc73adda
 language: markdown
 ---
-`bin/lib/README.md` (lines 1–125)
+`bin/lib/README.md` (lines 1–106)
 
 ```markdown
 # @typeberry/lib
@@ -68,6 +68,7 @@ The following modules are available as subpath imports (e.g., `@typeberry/lib/bl
 - `config` - Configuration types
 - `config-node` - Node configuration utilities
 - `crypto` - Cryptographic primitives (Ed25519, Sr25519, BLS)
+- `crypto-browser` - Browser-safe cryptographic sizes and opaque data types
 - `database` - Database abstractions
 - `erasure-coding` - Erasure coding implementation
 - `fuzz-proto` - Fuzzing protocol support
@@ -77,6 +78,7 @@ The following modules are available as subpath imports (e.g., `@typeberry/lib/bl
 - `json-parser` - JSON parsing utilities
 - `logger` - Logging framework
 - `mmr` - Merkle Mountain Range implementation
+- `networking-offline` - Programmatically controlled offline JAM networking implementation
 - `numbers` - Fixed-size numeric types
 - `ordering` - Ordering and comparison utilities
 - `pvm-host-calls` - PVM host call implementations
@@ -92,51 +94,30 @@ The following modules are available as subpath imports (e.g., `@typeberry/lib/bl
 - `utils` - General utilities
 - `workers-api` - Workers API utilities
 
-## Examples
+### Browser-safe crypto metadata
 
-All examples below are extracted from actual test files in `examples/` directory, ensuring they compile and work correctly.
+Use `@typeberry/lib/crypto-browser` when browser code only needs encoded
+cryptographic sizes or opaque key and signature types:
 
-### Basic Import
-
-<!-- example-code:basic-import -->
 ```typescript
-import { Decoder } from "@typeberry/lib/codec";
-import { InMemoryState } from "@typeberry/lib/state";
-import { BytesBlob } from "@typeberry/lib/bytes";
-import { Block, tryAsServiceId } from "@typeberry/lib/block";
-
-// Import from @typeberry/lib using subpath imports
-const config = await import("@typeberry/lib/config");
-
-// create empty in-memory state representation
-const state = InMemoryState.empty(config.tinyChainSpec);
-assert.equal(state.entropy.length, 4);
-assert.equal(state.getService(tryAsServiceId(0)), null);
-
-// attempt to decode block from an empty blob
-assert.throws(() => {
-  Decoder.decodeObject(Block.Codec, BytesBlob.empty());
-});
+import { ED25519_SIGNATURE_BYTES } from "@typeberry/lib/crypto-browser";
+import type { Ed25519Signature } from "@typeberry/lib/crypto-browser";
 ```
-<!-- /example-code:basic-import -->
 
-### Working with Numbers
+This entry point does not load signing, verification, native bindings, or WASM
+initialization. Use `@typeberry/lib/crypto` when those operations are required.
 
-<!-- example-code:numbers -->
+### Offline networking controller
+
+The offline networking module is a browser-safe implementation of the standard
+networking-worker protocol. A node host can wire its `network` endpoint to an
+importer and best-header source, while callers control peer traffic through
+`offline`:
+
+<!-- example-code:networking-offline -->
 ```typescript
-import { isU8, tryAsU32, tryAsU8 } from "@typeberry/lib/numbers";
-
-// Create typed numbers
-const smallNumber = tryAsU8(42);
-const largeNumber = tryAsU32(1000000);
-
-// Type checking
-assert.ok(isU8(42));
-assert.strictEqual(smallNumber, 42);
-assert.strictEqual(largeNumber, 1000000);
-```
-<!-- /example-code:numbers -->
-
-### Hashing with Blake2b
-
+import { createAuthorshipNetworkingComms, startOfflineNetworkingWorker } from "@typeberry/lib/networking-offline";
+import { Block, emptyBlock, reencodeAsView, tryAsEpoch } from "@typeberry/lib/block";
+import { Bytes } from "@typeberry/lib/bytes";
+import { tinyChainSpec } from "@typeberry/lib/config";
 ```

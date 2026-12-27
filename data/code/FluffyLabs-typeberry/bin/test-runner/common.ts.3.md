@@ -2,19 +2,21 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/bin/test-runner/common.ts#L385-L479
+  https://github.com/FluffyLabs/typeberry/blob/main/bin/test-runner/common.ts#L383-L479
 title: bin/test-runner/common.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 3
 chunk_total: 4
-content_sha: 3868f813d992f91917fb0b84172f592f9e3543009dd408f5e1c027dae011a5b3
+content_sha: 24e24d069e8e7290d839137f6d440ee8b238ef326093b953ec48c262f702f204
 language: typescript
 ---
-`bin/test-runner/common.ts` (lines 385–479)
+`bin/test-runner/common.ts` (lines 383–479)
 
 ```typescript
+    // NOTE: this `if` statement is intended to speed up parsing of the test files
+    // instead of trying each and every runner, we make sure that the absolute
     // path to the file includes each part of our "test path" definition.
     if (!path.split("/").every((pathPart) => fullPath.includes(pathPart))) {
       continue;

@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/jamnp-s/network.ts#L1-L89
 title: packages/jam/jamnp-s/network.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 0a0d5a7ad96fe99abd8a82f14f6bfaf20d8203ed57385cad0bc31cbafd1b6df5
+content_sha: c01d45de6e33f0e244853d094974d91ed3481d2ea74007648be3247024c5668c
 language: typescript
 ---
 `packages/jam/jamnp-s/network.ts` (lines 1–89)
@@ -43,7 +43,7 @@ export async function setup(
   onNewBlocks: (blocks: BlockView[]) => Promise<void>,
 ) {
   const blake2b = await Blake2b.createHasher();
-  const genesisFirstBytes = genesisHash.toString().substring(2, 10);
+  const genesisFirstBytes = genesisHash.toString().slice(2, 10);
   const network = await Quic.setup({
     host: bind.host,
     port: bind.port,

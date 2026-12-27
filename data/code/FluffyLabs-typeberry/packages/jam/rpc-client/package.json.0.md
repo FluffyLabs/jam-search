@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/rpc-client/package.json#L1-L21
 title: packages/jam/rpc-client/package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: ea34badd17652380833bd9684552e68ca5fb6ffce803bca1316db5c803d2e886
+content_sha: 9483cb89d5d1ca230fbd9b7701c060a93fb642af7d814ec2a5f8976358143409
 language: json
 ---
 `packages/jam/rpc-client/package.json` (lines 1–21)
@@ -21,13 +21,13 @@ language: json
   "description": "A TypeScript JAM JSON-RPC client.",
   "main": "index.ts",
   "dependencies": {
-    "@opentelemetry/auto-instrumentations-node": "^0.77.0",
-    "@opentelemetry/exporter-metrics-otlp-http": "0.219.0",
-    "@opentelemetry/sdk-node": "^0.219.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.84.1",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.302.0",
+    "@opentelemetry/sdk-node": "^0.302.0",
     "@typeberry/logger": "*",
     "@typeberry/rpc-validation": "*",
-    "eventemitter3": "^5.0.1",
-    "ws": "^8.20.1"
+    "eventemitter3": "^5.0.4",
+    "ws": "^8.23.2"
   },
   "scripts": {
     "test": "tsx --test $(find . -type f -name '*.test.ts' | tr '\\n' ' ')"

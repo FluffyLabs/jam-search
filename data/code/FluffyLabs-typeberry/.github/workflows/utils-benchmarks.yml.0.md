@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/utils-benchmarks.yml#L1-L45
 title: .github/workflows/utils-benchmarks.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 47e2a73ec5b5a81eb5b0c2ca1983df11e0e6e9f2ae24c6e814e337b9ce7a9ea7
+content_sha: 45603664c331d65c7d2f18be54a82c7fbd648838a8d7077488d4151e82b9bd8c
 language: yaml
 ---
 `.github/workflows/utils-benchmarks.yml` (lines 1–45)
@@ -35,9 +35,9 @@ jobs:
         node-version: [26.x]
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
           cache: "npm"

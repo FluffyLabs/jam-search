@@ -2,21 +2,20 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/json-parser/types.ts#L1-L42
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/json-parser/types.ts#L1-L41
 title: packages/core/json-parser/types.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 42afb660b83f0158acbaee438a927ce56168b7a533b5500cba0fc9c6c0fa3c1b
+content_sha: ab3fd2c875b613fc23b73c10338553f346767c621414224abf7d60343416e636
 language: typescript
 ---
-`packages/core/json-parser/types.ts` (lines 1–42)
+`packages/core/json-parser/types.ts` (lines 1–41)
 
 ```typescript
 /** A type that can be read from a JSON-parsed object. */
-// biome-ignore lint/suspicious/noRedeclare: Biome seems to incorrectly think that the second part of the union is re-declaration. I'm not sure, but it does work so 🤷.
 export type FromJson<T> = T extends (infer U)[] | readonly (infer U)[]
   ? ["array", FromJson<U> | Parser<unknown, U[]>]
   : // parse a string from JSON into expected type

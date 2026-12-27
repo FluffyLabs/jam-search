@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/core/logger/logger.ts#L1-L116
 title: packages/core/logger/logger.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 55b17706f037433cbc8464835263f4c0aa36bda5debc357d8e792a75477d8b9a
+content_sha: 9a880de438decee351c79660dba6a24060a0ae8e3d28aac79e98bef3a76fe261
 language: typescript
 ---
 `packages/core/logger/logger.ts` (lines 1–116)
@@ -62,7 +62,7 @@ export class Logger {
     // find minimal level to optimise logging in case
     // we don't care about low-level logs.
     const minimalLevel = Array.from(options.modules.values()).reduce((level, modLevel) => {
-      return level < modLevel ? level : modLevel;
+      return Math.min(level, modLevel);
     }, options.defaultLevel);
 
     const transport = createTransport(minimalLevel, options);

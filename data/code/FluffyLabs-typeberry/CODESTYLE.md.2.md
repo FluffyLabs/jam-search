@@ -1,31 +1,30 @@
 ---
 type: page
 content_kind: code
-url: 'https://github.com/FluffyLabs/typeberry/blob/main/CODESTYLE.md#L161-L191'
+url: 'https://github.com/FluffyLabs/typeberry/blob/main/CODESTYLE.md#L164-L193'
 title: CODESTYLE.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 2
 chunk_total: 3
-content_sha: 5026488c3b35d119e931ec3b7012a22ba0d4f32af8bb694c440b82d9f8a5ae82
+content_sha: d0f71136c3ada0917341200630733d45e77918732402d67ee50db12061c3a863
 language: markdown
 ---
-`CODESTYLE.md` (lines 161–191)
+`CODESTYLE.md` (lines 164–193)
 
 ```markdown
-    the process, the **last reviewer to approve a PR is requested to merge** it immediately
-    after approval.
+   after approval.
 
 # Priorities
 
 To ensure a smooth development process and a positive experience for contributors,
 repository maintainers should follow these priorities:
 
-  1. Reviewing open Pull Requests.
-  2. Addressing review feedback in open Pull Requests.
-  3. Finishing implementation of already started issues.
-  4. Picking new issues - preferably high-priority ones.
+1. Reviewing open Pull Requests.
+2. Addressing review feedback in open Pull Requests.
+3. Finishing implementation of already started issues.
+4. Picking new issues - preferably high-priority ones.
 
 The top priority for maintainers is reviewing PRs when requested. Likewise, PR
 authors should address review comments promptly. Both reviewing and addressing

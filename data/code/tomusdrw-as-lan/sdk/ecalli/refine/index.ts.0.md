@@ -4,8 +4,8 @@ content_kind: code
 url: 'https://github.com/tomusdrw/as-lan/blob/main/sdk/ecalli/refine/index.ts#L1-L9'
 title: sdk/ecalli/refine/index.ts
 site: github.com/tomusdrw/as-lan
-created_at: '2026-12-14T10:22:38+01:00'
-last_modified: '2026-12-14T10:22:38+01:00'
+created_at: '2026-12-24T08:00:22Z'
+last_modified: '2026-12-24T08:00:22Z'
 chunk_index: 0
 chunk_total: 1
 content_sha: 7e481d0a688d318d8639b09b4f888a9e572c6a220fa9165dd54b7910292537ca

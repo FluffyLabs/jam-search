@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/misc/benchmark/package.json#L1-L18
 title: packages/misc/benchmark/package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 0bc3a6b21f9a903d44c5e358239a0fe08fcd957bc6bb7be9162b3f3b2863cd69
+content_sha: bcdc4b8ebc8518aa3c90f96d3f95bd3da3e00fa9601de9622f891fd025c0c06b
 language: json
 ---
 `packages/misc/benchmark/package.json` (lines 1–18)
@@ -29,7 +29,7 @@ language: json
   "dependencies": {
     "@typeberry/logger": "*",
     "benny": "3.7.1",
-    "chalk": "4.1.2"
+    "chalk": "6.0.1"
   },
   "type": "module"
 }

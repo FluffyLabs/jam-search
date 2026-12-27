@@ -4,11 +4,11 @@ content_kind: code
 url: 'https://github.com/FluffyLabs/typeberry/blob/main/README.md#L1-L112'
 title: README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 3
-content_sha: 35f6efeaa781f8d0fafe5fdc836384367a727b506ac0de108d41817ab78d978a
+content_sha: c9b8db2d76f00b81b43efe1c114d9c9451c054bb03b0e0195576ef70b1b5ba48
 language: markdown
 ---
 `README.md` (lines 1–112)
@@ -41,15 +41,15 @@ Gray Paper compliance can be controlled via `GP_VERSION` environment variable.
 JAM Prize requirements
 
 - [x] Milestone 1
-    - [x] Block import
-    - [x] W3F test vectors
-    - [x] JAM Conformance Fuzzer
-    - [x] Performance optimisations
+  - [x] Block import
+  - [x] W3F test vectors
+  - [x] JAM Conformance Fuzzer
+  - [x] Performance optimisations
 - [ ] Milestone 2
-    - [x] Networking (partial)
-    - [x] Fast PVM (ananas)
+  - [x] Networking (partial)
+  - [x] Fast PVM (ananas)
 - [ ] Milestone 3
-    - [ ] PVM Recompiler
+  - [ ] PVM Recompiler
 - [ ] Milestone 4
 - [ ] Milestone 5
 
@@ -103,7 +103,7 @@ $ docker run -e JAM_LOG=trace GP_VERSION=0.7.2 typeberry
 $ docker run -v $(pwd)/database:/app/database typeberry
 ```
 
-This is a two-stage build on `node:26-bookworm-slim`: the first stage compiles the
+This is a two-stage build on `node:26-trixie-slim`: the first stage compiles the
 project into a single bundle (one per worker thread) and the final image runs that
 bundle directly via the `index.js` entrypoint, forwarding all arguments to it.
 
@@ -122,7 +122,7 @@ $ npm start -w @typeberry/rpc
 - [@typeberry/convert](bin/convert/README.md) - convert common JAM formats
 - [@typeberry/jam](bin/jam/README.md) - main typeberry/jam node binary
 - [@typeberry/lib](bin/lib/README.md) - typeberry-as-library. All utilities exposed as ESM, browser-compatible
-    library.
+  library.
 - [JAM search](https://github.com/fluffylabs/jam-search) - search across all public JAM-related channels
 - [State Viewer](https://github.com/fluffylabs/state-viewer) - load & inspect state of test vectors
 - [PVM Debugger](https://github.com/fluffylabs/pvm-debugger) - load & inspect a PVM program

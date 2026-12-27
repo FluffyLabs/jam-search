@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/node/main.ts#L348-L387
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/node/main.ts#L348-L397
 title: packages/jam/node/main.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 3
 chunk_total: 4
-content_sha: 0c3d355b0d5102f8e39aaed55242a03f8f3d1c0c896ae5cffba72c3b0c44263d
+content_sha: f0cdbfa402076580726174e7d40802f6c394c9c69ec9dcbfe43183cef9340d98
 language: typescript
 ---
-`packages/jam/node/main.ts` (lines 348–387)
+`packages/jam/node/main.ts` (lines 348–397)
 
 ```typescript
           ...baseConfig,
@@ -38,11 +38,21 @@ language: typescript
   });
 
   // relay newly imported headers to trigger network announcements
-  bestHeader.on((header) => {
-    network.sendNewHeader(header);
-  });
+  const onBestHeader = (header: WithHash<HeaderHash, HeaderView>) => {
+    network.sendNewHeader(header).catch((e) => {
+      logger.warn`Failed to relay best header to networking worker: ${e}`;
+    });
+  };
+  bestHeader.on(onBestHeader);
 
-  return { closeNetwork: finish, networkApi: network, networkWorker: worker };
+  return {
+    closeNetwork: async () => {
+      bestHeader.off(onBestHeader);
+      await finish();
+    },
+    networkApi: network,
+    networkWorker: worker,
+  };
 };
 
 function createPersistentWorkerConfig<T>(params: {

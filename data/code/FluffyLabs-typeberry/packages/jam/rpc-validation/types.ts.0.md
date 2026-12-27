@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/rpc-validation/types.ts#L1-L118
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/rpc-validation/types.ts#L1-L117
 title: packages/jam/rpc-validation/types.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 1f5e3e7ead425363d04e1f4e51be9d5c525cdfab2a8225125f78f190f3695fe2
+content_sha: bb98b6d72d0dbd533b443cd0c7fce140d42654fd0c630ce5f7a30520c85e8c41
 language: typescript
 ---
-`packages/jam/rpc-validation/types.ts` (lines 1–118)
+`packages/jam/rpc-validation/types.ts` (lines 1–117)
 
 ```typescript
 import type { ChainSpec, PvmBackend } from "@typeberry/config";
@@ -62,8 +62,7 @@ interface JsonRpcSubscriptionErrorNotification extends JsonRpcNotification {
 }
 
 export type JsonRpcSubscriptionNotification =
-  | JsonRpcSubscriptionResultNotification
-  | JsonRpcSubscriptionErrorNotification;
+  JsonRpcSubscriptionResultNotification | JsonRpcSubscriptionErrorNotification;
 
 export type JsonRpcResponse = JsonRpcSuccessResponse | JsonRpcErrorResponse;
 

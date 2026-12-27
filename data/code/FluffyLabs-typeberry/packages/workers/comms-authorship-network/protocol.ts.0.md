@@ -2,21 +2,22 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/comms-authorship-network/protocol.ts#L1-L42
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/comms-authorship-network/protocol.ts#L1-L43
 title: packages/workers/comms-authorship-network/protocol.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 55310422f7958b8fcb8e45f83c0a1a16296bb4c4f3196452ecf45384e003c38d
+content_sha: 3430cb4dab7d78944a01fd3a86d8b398a686c5d49fb968a57269fa94b504ef30
 language: typescript
 ---
-`packages/workers/comms-authorship-network/protocol.ts` (lines 1–42)
+`packages/workers/comms-authorship-network/protocol.ts` (lines 1–43)
 
 ```typescript
 import { codec } from "@typeberry/codec";
-import { type Api, createProtocol, type Internal } from "@typeberry/workers-api";
+import { createProtocol } from "@typeberry/workers-api/protocol.js";
+import type { Api, Internal } from "@typeberry/workers-api/types.js";
 import { TicketsMessage } from "./tickets-message.js";
 
 /**

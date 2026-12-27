@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/assurances.ts#L1-L75
 title: packages/jam/block/assurances.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 0b9512d6b1c130bd1bf94ef553851bea833234e0b1694b5106438d0271a8698d
+content_sha: 42d3706e5bb227a5cfa121f006ae02e23fdc778ae38b75c7b8916149faf977a6
 language: typescript
 ---
 `packages/jam/block/assurances.ts` (lines 1–75)
@@ -18,7 +18,7 @@ language: typescript
 import type { BitVec } from "@typeberry/bytes";
 import { type CodecRecord, codec, type DescribedBy } from "@typeberry/codec";
 import type { KnownSizeArray } from "@typeberry/collections";
-import { ED25519_SIGNATURE_BYTES, type Ed25519Signature } from "@typeberry/crypto";
+import { ED25519_SIGNATURE_BYTES, type Ed25519Signature } from "@typeberry/crypto/browser.js";
 import { HASH_SIZE } from "@typeberry/hash";
 import { WithDebug } from "@typeberry/utils";
 import { codecKnownSizeArray, codecWithContext } from "./codec-utils.js";

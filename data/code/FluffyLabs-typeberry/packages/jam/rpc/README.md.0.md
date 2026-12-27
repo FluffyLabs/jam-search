@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/rpc/README.md#L1-L108
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/rpc/README.md#L1-L111
 title: packages/jam/rpc/README.md
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 5df3273f0f6d5bca5551db8593d996a3a4b63444df8d55d70682b3777bf809a0
+content_sha: e09742c700c290d1dbcba200dbe1c9a8fcd9ea7a31db636018cc110b9413cef5
 language: markdown
 ---
-`packages/jam/rpc/README.md` (lines 1–108)
+`packages/jam/rpc/README.md` (lines 1–111)
 
 ```markdown
 # @typeberry/rpc
@@ -70,22 +70,24 @@ The following JSON-RPC methods are available according to the JIP-2 specificatio
 ### JavaScript/TypeScript
 
 ```javascript
-import WebSocket from 'ws';
+import WebSocket from "ws";
 
-const ws = new WebSocket('ws://localhost:19800');
+const ws = new WebSocket("ws://localhost:19800");
 
-ws.on('open', () => {
-  ws.send(JSON.stringify({
-    jsonrpc: '2.0',
-    id: 1,
-    method: 'bestBlock',
-    params: []
-  }));
+ws.on("open", () => {
+  ws.send(
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "bestBlock",
+      params: [],
+    }),
+  );
 });
 
-ws.on('message', (data) => {
+ws.on("message", (data) => {
   const response = JSON.parse(data);
-  console.log('Best block:', response.result);
+  console.log("Best block:", response.result);
 });
 ```
 
@@ -118,6 +120,7 @@ The server returns standard JSON-RPC 2.0 error responses:
 ```
 
 Common error codes:
+
 - `-32700` - Parse error
 - `-32600` - Invalid request
 - `-32601` - Method not found

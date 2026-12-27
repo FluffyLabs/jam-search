@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/.github/workflows/vectors-test-suites.yml#L1-L117
 title: .github/workflows/vectors-test-suites.yml
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 59a87bbf647f6f9789aa999efba9cf322c919676a310a6d3ac30f396abe0fb0d
+content_sha: c5bbf8a4da8c5da026439ac8dfbc749c15bdbb690ae4ae42671f01bd141ecb2c
 language: yaml
 ---
 `.github/workflows/vectors-test-suites.yml` (lines 1–117)
@@ -20,7 +20,7 @@ name: VECTORS - test suites
 on:
   workflow_dispatch:
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   #merge_group: skip test vectors in merge queue, because it's pretty slow
 
 concurrency:
@@ -88,12 +88,12 @@ jobs:
       GP_VERSION: ${{ matrix.gp_version }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Load test ref
         run: .github/scripts/load-test-ref.sh
       - name: Checkout JAM test vectors
         if: ${{ matrix.submodule != '' }}
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: fluffylabs/test-vectors
           path: "./test-vectors"
@@ -106,7 +106,7 @@ jobs:
           git submodule sync ${{ matrix.submodule }}
           git submodule update --init --depth 1 ${{ matrix.submodule }}
       - name: Use Node.js ${{ env.NODE_VERSION }}
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"

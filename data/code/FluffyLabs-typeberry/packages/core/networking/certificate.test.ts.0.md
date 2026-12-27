@@ -2,19 +2,20 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/networking/certificate.test.ts#L1-L72
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/networking/certificate.test.ts#L1-L73
 title: packages/core/networking/certificate.test.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: 0d7f2738f2f92307bb7b14c1b6fcb8ee9c98e0119e2b1a490586a174ad533b01
+content_sha: dffa7bb385ddaab75afafc36d20cd1ea57ea05f6d65117ceba983e71eb4ff727
 language: typescript
 ---
-`packages/core/networking/certificate.test.ts` (lines 1–72)
+`packages/core/networking/certificate.test.ts` (lines 1–73)
 
 ```typescript
+import "reflect-metadata";
 import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";

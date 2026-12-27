@@ -2,21 +2,22 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/channel.ts#L1-L117
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/api/channel.ts#L1-L113
 title: packages/workers/api/channel.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 2
-content_sha: 54bcba556c05db2156fef863e5cfec90ec0e277e40706559fb682227f444f36b
+content_sha: f47edc6946002dc0aeccce26fa7442fde80f5b7e32e5b5074b7b85b13a1dd57b
 language: typescript
 ---
-`packages/workers/api/channel.ts` (lines 1–117)
+`packages/workers/api/channel.ts` (lines 1–113)
 
 ```typescript
+import { codec } from "@typeberry/codec";
 import { Logger } from "@typeberry/logger";
-import { check } from "@typeberry/utils";
+import { check } from "@typeberry/utils/debug.js";
 import type { Port } from "./port.js";
 import type {
   Destroy,
@@ -81,15 +82,18 @@ export class Channel {
   }
 
   private nextResponseId = 0;
+  private closeError: Error | null = null;
   private readonly pendingPromises: Set<(err: Error) => void> = new Set();
 
   private constructor(private readonly port: Port) {
     // add general error handler that will reject all pending promises.
     port.onClose((e: Error) => {
-      for (const pending of this.pendingPromises) {
-        pending(e);
-      }
+      this.closeError = e;
+      const pending = Array.from(this.pendingPromises);
       this.pendingPromises.clear();
+      for (const rejectPending of pending) {
+        rejectPending(e);
+      }
     });
   }
 
@@ -113,23 +117,15 @@ export class Channel {
           });
         } catch (e) {
           logger.error`Error while handling ${key} (${responseId}): ${e}`;
-          throw e;
+          const message = e instanceof Error ? e.message : String(e);
+          try {
+            this.port.postMessage(`${responseId}:error`, codec.string, {
+              responseId,
+              data: message,
+            });
+          } catch (postError) {
+            logger.error`Error while sending error response for ${key} (${responseId}): ${postError}`;
+          }
         }
       });
-    };
-  }
-
-  _createSender(key: string, val: MessageCodecs<unknown, unknown>) {
-    return (data: unknown): Promise<unknown> => {
-      this.nextResponseId++;
-      const responseId = `${key}:${this.nextResponseId}`;
-
-      return new Promise((resolve, reject) => {
-        this.pendingPromises.add(reject);
-        // attach response listener first
-        this.port.once(responseId, val.response, (msg) => {
-          // we got response, so will resolve
-          this.pendingPromises.delete(reject);
-
-          resolve(msg.data);
 ```

@@ -5,11 +5,11 @@ url: >-
   https://github.com/FluffyLabs/typeberry/blob/main/packages/workers/block-authorship/package.json#L1-L36
 title: packages/workers/block-authorship/package.json
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 0
 chunk_total: 1
-content_sha: f22600fe3cc2556d7dae42f029f0d1d6446b0c009bde5677bd85453514f8beed
+content_sha: 67f9e5a1c316f44cdcbbfa4e0c528d1eb7361c7dfba8158a58dc3142fd2ddade
 language: json
 ---
 `packages/workers/block-authorship/package.json` (lines 1–36)
@@ -21,7 +21,7 @@ language: json
   "description": "A test block generator simulating blocks received over the network.",
   "main": "index.ts",
   "dependencies": {
-    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/api": "1.10.0",
     "@typeberry/block": "*",
     "@typeberry/bytes": "*",
     "@typeberry/codec": "*",

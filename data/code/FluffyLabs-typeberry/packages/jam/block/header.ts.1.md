@@ -2,17 +2,17 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/header.ts#L112-L196
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/jam/block/header.ts#L118-L202
 title: packages/jam/block/header.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 1
 chunk_total: 2
 content_sha: 2b69a24a0146b4b73c08103107d52146698f116a3040a82ced3a3f7c141f530a
 language: typescript
 ---
-`packages/jam/block/header.ts` (lines 112–196)
+`packages/jam/block/header.ts` (lines 118–202)
 
 ```typescript
 export class Header extends WithDebug {

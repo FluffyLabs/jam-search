@@ -2,19 +2,29 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/bin/test-runner/common.ts#L282-L389
+  https://github.com/FluffyLabs/typeberry/blob/main/bin/test-runner/common.ts#L276-L385
 title: bin/test-runner/common.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 2
 chunk_total: 4
-content_sha: 575bee083ef9aa78700653da4d82997d1eedf0aeefd34926ad406cc3673f89e1
+content_sha: 404adecb3fbfe7ca952841c5cda4810e63ba6f3eeba691680f9895fd7d944a9d
 language: typescript
 ---
-`bin/test-runner/common.ts` (lines 282–389)
+`bin/test-runner/common.ts` (lines 276–385)
 
 ```typescript
+      const content = await fs.readFile(absolutePath, "utf8");
+      testFileContent = {
+        kind: testFile.json,
+        content: JSON.parse(content),
+      };
+    }
+
+    // we accept a test file when:
+    // 1. No explicit `accepted` is defined
+    const isAccepted =
       accepted === undefined ||
       // 2. No explicit `accepted` for the file kind is defined
       accepted[testFileContent.kind] === undefined ||
@@ -54,25 +64,21 @@ language: typescript
         const testName = `${testGroupName} tests [${i + 1}/${totalBatches}]`;
         logger.info`Running ${testName}`;
         const timeout = 5 * 60 * 1000;
-        test.describe(
-          testName,
-          {
-            concurrency: 100,
-            timeout,
-          },
-          () => {
-            const runnersBatch = testRunners.slice(i * batchSize, (i + 1) * batchSize);
-            for (const runner of runnersBatch) {
-              const fileName = runner.file.replace(pathToReplace, "");
-              const testCase = `${runner.variant}` !== "" ? `[${runner.variant}] ${fileName}` : fileName;
-              if (runner.shouldSkip) {
-                test.it.skip(testCase, runner.test);
-              } else {
-                test.it(testCase, { timeout }, runner.test);
-              }
+        test.describe(testName, {
+          concurrency: 100,
+          timeout,
+        }, () => {
+          const runnersBatch = testRunners.slice(i * batchSize, (i + 1) * batchSize);
+          for (const runner of runnersBatch) {
+            const fileName = runner.file.replace(pathToReplace, "");
+            const testCase = `${runner.variant}` !== "" ? `[${runner.variant}] ${fileName}` : fileName;
+            if (runner.shouldSkip) {
+              test.it.skip(testCase, runner.test);
+            } else {
+              test.it(testCase, { timeout }, runner.test);
             }
-          },
-        );
+          }
+        });
       });
     }
   }
@@ -119,8 +125,4 @@ function prepareTest<T, V>(
     // NOTE: this `if` statement is intended to speed up parsing of the test files
     // instead of trying each and every runner, we make sure that the absolute
     // path to the file includes each part of our "test path" definition.
-    if (!path.split("/").every((pathPart) => fullPath.includes(pathPart))) {
-      continue;
-    }
-    const specs = chainSpecs.length > 0 ? chainSpecs : [tinyChainSpec];
 ```

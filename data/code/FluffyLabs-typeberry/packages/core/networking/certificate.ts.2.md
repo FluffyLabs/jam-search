@@ -2,19 +2,22 @@
 type: page
 content_kind: code
 url: >-
-  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/networking/certificate.ts#L203-L281
+  https://github.com/FluffyLabs/typeberry/blob/main/packages/core/networking/certificate.ts#L202-L283
 title: packages/core/networking/certificate.ts
 site: github.com/FluffyLabs/typeberry
-created_at: '2026-12-16T23:30:22Z'
-last_modified: '2026-12-16T23:30:22Z'
+created_at: '2026-12-26T00:27:49Z'
+last_modified: '2026-12-26T00:27:49Z'
 chunk_index: 2
 chunk_total: 3
-content_sha: fbff8a0c9b7c600d77564f94bc501efaf2e614ae43ddd0bc4333a75a05d3de93
+content_sha: 781d1ed636301629ca3d504eeceda46e3d0b1d8ad0980327ca768d60db7223da
 language: typescript
 ---
-`packages/core/networking/certificate.ts` (lines 203–281)
+`packages/core/networking/certificate.ts` (lines 202–283)
 
 ```typescript
+          x509.KeyUsageFlags.digitalSignature |
+          x509.KeyUsageFlags.nonRepudiation |
+          x509.KeyUsageFlags.keyAgreement |
           x509.KeyUsageFlags.keyEncipherment |
           x509.KeyUsageFlags.dataEncipherment,
       ),
