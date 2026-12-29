@@ -3,8 +3,8 @@ type: page
 url: 'https://graypaper.com/prize/'
 title: JAM Prize
 site: graypaper.com
-created_at: '2026-12-25T03:02:42.474Z'
-last_modified: '2026-12-25T03:02:42.474Z'
+created_at: '2026-12-29T03:02:41.498Z'
+last_modified: '2026-12-29T03:02:41.498Z'
 ---
 ## 10 Million DOT Prize
 
