@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/dao/'
 title: JAM Implementers DAO | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-29T03:02:26.129Z'
-last_modified: '2026-12-29T03:02:26.129Z'
+created_at: '2027-01-01T03:02:03.953Z'
+last_modified: '2027-01-01T03:02:03.953Z'
 ---
 ## Background[​](#background "Direct link to Background")
 

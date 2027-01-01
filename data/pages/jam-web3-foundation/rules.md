@@ -3,8 +3,8 @@ type: page
 url: 'https://jam.web3.foundation/rules'
 title: Decentralized JAM
 site: jam.web3.foundation
-created_at: '2026-12-29T03:02:43.406Z'
-last_modified: '2026-12-29T03:02:43.406Z'
+created_at: '2027-01-01T03:02:19.428Z'
+last_modified: '2027-01-01T03:02:19.428Z'
 ---
 # The Rules of the JAM Prize
 

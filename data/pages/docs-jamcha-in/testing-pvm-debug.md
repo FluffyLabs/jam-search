@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/testing/pvm-debug'
 title: PVM Debugging | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-29T03:02:33.717Z'
-last_modified: '2026-12-29T03:02:33.717Z'
+created_at: '2027-01-01T03:02:10.850Z'
+last_modified: '2027-01-01T03:02:10.850Z'
 ---
 Tools to help test PolkaVM blobs (custom format) and JAM services (GP format).
 

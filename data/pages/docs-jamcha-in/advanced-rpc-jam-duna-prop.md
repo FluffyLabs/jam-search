@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/advanced/rpc/jam-duna-prop'
 title: JSON RPC | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-29T03:02:19.175Z'
-last_modified: '2026-12-29T03:02:19.175Z'
+created_at: '2027-01-01T03:01:57.636Z'
+last_modified: '2027-01-01T03:01:57.636Z'
 ---
 warning
 

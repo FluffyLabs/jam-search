@@ -3,8 +3,8 @@ type: page
 url: 'https://docs.jamcha.in/testing/suite'
 title: Test Suite | JAM Docs
 site: docs.jamcha.in
-created_at: '2026-12-29T03:02:34.380Z'
-last_modified: '2026-12-29T03:02:34.380Z'
+created_at: '2027-01-01T03:02:11.457Z'
+last_modified: '2027-01-01T03:02:11.457Z'
 ---
 Beyond the "importblocks" test, here is a _wishlist_ of a broader range of JAM testing and benchmarking tools:
 
